@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tazki · Iftar board, 5 versions</title>
+<style>
+@font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/CormorantGaramond.ttf') format('truetype'); font-weight: 300 700; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/CormorantGaramond-Italic.ttf') format('truetype'); font-style: italic; font-weight: 300 700; }
+@font-face { font-family: 'Amiri Quran'; src: url('/fonts/AmiriQuran.ttf') format('truetype'); }
+:root {
+  --bg: #121212; --bg-deep: #0A0A0A; --card: #1B1A19; --card-top: #232220; --chip: #1E1D1C; --chip-top: #2A2826;
+  --ink: #F1ECE4; --muted: #BDB6AD; --faint: #8F897F; --brass: #CFAB83; --button: #C9A47A; --on-button: #141312;
+  --hair: rgba(255,235,217,.08); --edge: rgba(255,255,255,.09); --sheen: rgba(255,255,255,.035);
+  --bevel: rgba(0,0,0,.45); --shadow: rgba(0,0,0,.55); --frame: rgba(207,171,131,.16); --lamp: #F2C879;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 19px; line-height: 1.4; color: var(--ink);
+  background: linear-gradient(180deg, var(--bg), var(--bg-deep)) fixed; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::after { content: ''; position: fixed; inset: 0; pointer-events: none; background-color: rgba(207,171,131,.05);
+  -webkit-mask: var(--star) 0 0 / 64px 64px, linear-gradient(#000, transparent 50%); -webkit-mask-composite: source-in;
+  mask: var(--star) 0 0 / 64px 64px, linear-gradient(#000, transparent 50%); mask-composite: intersect; }
+.grain { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: var(--grain) 0 0 / 90px; opacity: .2; mix-blend-mode: overlay; z-index: 0; }
+.page { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 40px clamp(18px, 4vw, 56px) 120px; }
+
+.surface { position: relative; isolation: isolate; border-radius: 28px;
+  background: linear-gradient(180deg, var(--sheen), transparent 45%), linear-gradient(180deg, var(--card-top), var(--card));
+  box-shadow: inset 0 -1.5px 0 var(--bevel), 0 14px 26px -6px var(--shadow), 0 1px 1.5px var(--shadow); }
+.surface::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; border: 1.2px solid var(--edge); z-index: 5;
+  -webkit-mask: linear-gradient(#000, rgba(0,0,0,.15) 25%, transparent 60%); mask: linear-gradient(#000, rgba(0,0,0,.15) 25%, transparent 60%); }
+.eyebrow { font-size: 14px; letter-spacing: .24em; text-transform: uppercase; color: var(--brass); font-weight: 600; }
+
+/* Page header + time controls */
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+.head h1 { font-size: clamp(38px, 5vw, 56px); font-weight: 500; margin: 6px 0 0; line-height: 1; }
+.head p { color: var(--muted); margin: 10px 0 0; max-width: 34em; }
+.controls { display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px;
+  background: linear-gradient(180deg, #1f1e1c, #161514); box-shadow: inset 0 1px 0 var(--edge), 0 12px 26px -6px rgba(0,0,0,.8); }
+.controls button { border: 0; border-radius: 999px; padding: 10px 18px; font: 600 17px 'Cormorant Garamond', serif; color: var(--faint); background: none; cursor: pointer; }
+.controls button.on { color: var(--on-button); background: var(--button); }
+.controls .clock { align-self: center; padding: 0 14px 0 8px; color: var(--muted); font-size: 17px; white-space: nowrap; }
+.sticky-wrap { position: fixed; right: 22px; bottom: 22px; z-index: 20; }
+.sticky-wrap .controls { pointer-events: auto; }
+
+.version { margin-top: 70px; }
+.vhead { display: flex; align-items: baseline; gap: 18px; margin-bottom: 18px; }
+.vnum { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(207,171,131,.35); color: var(--brass); font-size: 22px; transform: translateY(6px); }
+.vhead h2 { margin: 0; font-size: 36px; font-weight: 500; line-height: 1.1; }
+.vhead p { margin: 4px 0 0; color: var(--muted); font-size: 20px; }
+
+/* ============ 1. Split-flap board ============ */
+.flap { padding: 26px 28px 22px; }
+.flap-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--hair); }
+.flap-title { font-size: 34px; letter-spacing: .3em; color: var(--brass); }
+.flap-title span { font-family: 'Amiri Quran', serif; letter-spacing: 0; margin-left: 10px; font-size: 30px; }
+.tiles { display: inline-flex; align-items: center; gap: 4px; perspective: 300px; }
+.tiles em { font-style: normal; color: var(--faint); margin: 0 3px; font-family: var(--mono); }
+.tile { position: relative; display: inline-grid; place-items: center; width: 30px; height: 42px; border-radius: 6px; font: 600 24px var(--mono); color: #efe6d8;
+  background: linear-gradient(180deg, #262422 0 50%, #1d1b1a 50% 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 3px 6px rgba(0,0,0,.5); }
+.tile::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.65); }
+.tile.big { width: 46px; height: 62px; font-size: 36px; }
+.flip { animation: flip .55s cubic-bezier(.3,.7,.3,1) both; }
+@keyframes flip { 0% { transform: rotateX(-95deg); filter: brightness(1.8); } 70% { transform: rotateX(8deg); } 100% { transform: rotateX(0); } }
+.flap-cols, .fr { display: grid; grid-template-columns: 1fr auto 190px; gap: 20px; align-items: center; }
+.flap-cols { padding: 16px 18px 8px; font-size: 13px; letter-spacing: .22em; color: var(--faint); font-weight: 600; text-transform: uppercase; }
+.flap-cols span:nth-child(2) { width: 140px; text-align: center; } .flap-cols span:last-child { text-align: right; }
+.fr { padding: 9px 18px; margin: 6px 0; border-radius: 14px; background: rgba(0,0,0,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.03); }
+.fc { display: flex; align-items: baseline; gap: 12px; overflow: hidden; white-space: nowrap; }
+.fc b { font: 700 21px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.fc span { font: 500 13px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+.fc.flip { animation-name: flipName; }
+@keyframes flipName { 0% { transform: translateY(-60%); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.fs { text-align: right; }
+.fs span { display: inline-block; min-width: 170px; text-align: center; padding: 9px 12px; border-radius: 9px; font: 700 13px var(--mono); letter-spacing: .16em; color: var(--muted);
+  border: 1px solid rgba(255,255,255,.07); background: rgba(0,0,0,.25); }
+.fs span.lit { color: #1a1410; background: linear-gradient(180deg, #e3c08f, #c79f6c); border-color: transparent; box-shadow: 0 4px 14px -4px rgba(226,180,110,.5); }
+.fr.nowrow { display: flex; align-items: center; gap: 14px; background: none; box-shadow: none; padding: 4px 18px; color: var(--brass); font: 700 12px var(--mono); letter-spacing: .3em; }
+.fr.nowrow::before, .fr.nowrow::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(207,171,131,.5), transparent); }
+
+/* ============ 2. Arch windows ============ */
+.arches { padding: 30px 26px 26px; }
+.arch-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; }
+.arch { text-align: center; }
+.arch svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgba(0,0,0,.55)); }
+.arch b { display: block; margin-top: 12px; font-size: 21px; font-weight: 600; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arch span { display: block; font-size: 16px; color: var(--faint); margin-top: 2px; }
+.arch.lit span { color: var(--lamp); }
+.arch.focus b { color: var(--brass); }
+.arch-foot { display: flex; justify-content: space-between; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--hair); color: var(--faint); font-size: 16px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+
+/* ============ 3. Lantern string ============ */
+.lanterns { padding: 26px 0 0; overflow: hidden; }
+.lan-stage { position: relative; height: 430px; }
+.rope { position: absolute; left: 0; top: 0; width: 100%; height: 70px; }
+.lan { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; transform-origin: top center; }
+.lan .swing { display: flex; flex-direction: column; align-items: center; transform-origin: top center; animation: sway 5s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+.lan .cord { width: 1px; background: rgba(207,171,131,.45); }
+.lan svg { width: 62px; height: auto; transition: filter .6s; }
+.lan.lit svg { filter: drop-shadow(0 0 16px rgba(242,190,100,.65)) drop-shadow(0 0 40px rgba(242,170,80,.25)); }
+.lan.ignite svg { animation: ignite 1.6s ease-out; }
+@keyframes ignite { 0% { filter: brightness(3) drop-shadow(0 0 40px #ffd590); } 100% { filter: drop-shadow(0 0 16px rgba(242,190,100,.65)); } }
+.lan .tag { margin-top: 10px; text-align: center; white-space: nowrap; }
+.lan .tag b { display: block; font-size: 20px; font-weight: 600; line-height: 1.1; }
+.lan .tag span { font-size: 15px; color: var(--faint); }
+.lan.lit .tag span { color: var(--lamp); }
+.lan-foot { display: flex; justify-content: space-between; padding: 16px 28px 20px; border-top: 1px solid var(--hair); color: var(--muted); font-size: 18px; }
+.lan-foot b { color: var(--ink); font-weight: 600; }
+
+/* ============ 4. Iftar clock ============ */
+.dialcard { padding: 30px; display: grid; grid-template-columns: minmax(0, 470px) 1fr; gap: 40px; align-items: center; }
+.dialwrap { position: relative; }
+.dialwrap svg { width: 100%; height: auto; display: block; }
+.dial-center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; }
+.dial-center .k { font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--brass); font-weight: 600; }
+.dial-center .c { font-size: 36px; line-height: 1.05; margin: 6px 0 2px; }
+.dial-center .s { font-size: 17px; color: var(--lamp); }
+.dial-side h3 { margin: 0 0 6px; font-size: 30px; font-weight: 500; }
+.dial-side p { margin: 0 0 20px; color: var(--muted); }
+.legend-row { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; font-size: 17px; color: var(--muted); }
+.legend-row i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+.side-list .row { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--hair); font-size: 20px; }
+.side-list .row span:last-child { color: var(--faint); font-size: 18px; }
+.side-list .row.lit span:last-child { color: var(--lamp); }
+
+/* ============ 5. Live feed ============ */
+.feed { display: grid; grid-template-columns: 1.15fr 1fr; overflow: hidden; }
+.feed-main { padding: 34px 34px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 30px;
+  background: radial-gradient(80% 80% at 0% 100%, rgba(214,146,92,.16), transparent 70%); }
+.feed-main .k { display: flex; align-items: center; gap: 10px; }
+.pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--lamp); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(242,200,121,.55); } 50% { box-shadow: 0 0 0 7px rgba(242,200,121,0); } }
+.feed-city { font-size: clamp(54px, 6.4vw, 84px); line-height: .98; margin: 14px 0 6px; transition: opacity .45s, transform .45s; }
+.feed-city.out { opacity: 0; transform: translateY(10px); }
+.feed-country { font-size: 24px; color: var(--muted); transition: opacity .45s; }
+.feed-more { color: var(--muted); font-size: 20px; }
+.next-bar { padding-top: 18px; border-top: 1px solid var(--hair); }
+.next-bar .l { display: flex; justify-content: space-between; font-size: 21px; }
+.next-bar .l span:last-child { color: var(--brass); }
+.bar { height: 6px; border-radius: 9px; background: rgba(255,255,255,.06); margin-top: 10px; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8f6c45, var(--lamp)); transition: width 1s linear; }
+.feed-log { padding: 30px 30px 24px; border-left: 1px solid var(--hair); background: rgba(0,0,0,.14); }
+.feed-log h3 { margin: 0 0 10px; }
+.ev { display: grid; grid-template-columns: 62px 1fr auto; gap: 12px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--hair); animation: evIn .6s ease both; }
+.ev:first-of-type { border-top: 0; }
+.ev .t { font: 600 15px var(--mono); color: var(--faint); }
+.ev .n { font-size: 22px; } .ev .n small { color: var(--faint); font-size: 16px; margin-left: 6px; }
+.ev .a { font-size: 16px; color: var(--faint); white-space: nowrap; }
+.ev.newest .n { color: var(--lamp); } .ev.newest .t { color: var(--brass); }
+@keyframes evIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* ============ phone ============ */
+@media (max-width: 760px) {
+  .flap { padding: 18px 14px; } .flap-title { font-size: 24px; letter-spacing: .2em; } .flap-title span { font-size: 22px; }
+  .tile.big { width: 32px; height: 44px; font-size: 24px; }
+  .flap-cols { display: none; }
+  .fr { grid-template-columns: 1fr auto; gap: 8px 10px; padding: 10px 12px; }
+  .fs { grid-column: 1 / -1; text-align: left; } .fs span { min-width: 0; padding: 6px 10px; }
+  .fc span { display: none; } .fc b { font-size: 17px; }
+  .tile { width: 24px; height: 34px; font-size: 19px; }
+  .arch-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .arch { flex: 0 0 108px; scroll-snap-align: start; }
+  .lan-stage { overflow-x: auto; } .lan-inner { width: 760px; position: relative; height: 100%; }
+  .dialcard { grid-template-columns: 1fr; padding: 22px; gap: 20px; }
+  .feed { grid-template-columns: 1fr; } .feed-log { border-left: 0; border-top: 1px solid var(--hair); }
+  .vhead h2 { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="head">
+    <div>
+      <div class="eyebrow">Tazki · Iftar board</div>
+      <h1>Five different versions</h1>
+      <p>Every version runs on real sunset times for about 75 cities. Press <b>Fast-forward</b> to watch an hour pass in a minute.</p>
+    </div>
+  </header>
+  <div class="sticky-wrap"><div class="controls">
+    <button id="bLive" class="on">Live</button><button id="bFast">Fast-forward ×60</button><span class="clock" id="simClock"></span>
+  </div></div>
+
+  <!-- 1 -->
+  <section class="version">
+    <div class="vhead"><div class="vnum">1</div><div><h2>Split-flap board</h2><p>Airport departures, but for iftar. The digits really flip when a city's moment arrives.</p></div></div>
+    <div class="surface flap">
+      <span class="grain"></span>
+      <div class="flap-top">
+        <div class="flap-title">IFTAR<span>الإفطار</span></div>
+        <div class="tiles" id="flapClock"><i class="tile big"></i><i class="tile big"></i><em>:</em><i class="tile big"></i><i class="tile big"></i></div>
+      </div>
+      <div class="flap-cols"><span>City</span><span>Iftar time</span><span>Status</span></div>
+      <div id="flapRows"></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="version">
+    <div class="vhead"><div class="vnum">2</div><div><h2>Arch windows</h2><p>Seven Persian windows, seven cities. Each one shows that city's sky right now: the sun going down, house lights coming on, the crescent rising.</p></div></div>
+    <div class="surface arches">
+      <span class="grain"></span>
+      <div class="arch-row" id="archRow"></div>
+      <div class="arch-foot"><span>‹ Breaking fast</span><span>Sunset coming ›</span></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="version">
+    <div class="vhead"><div class="vnum">3</div><div><h2>Lantern string</h2><p>A string of Ramadan lanterns. One lights up the moment its city breaks its fast.</p></div></div>
+    <div class="surface lanterns">
+      <span class="grain"></span>
+      <div class="lan-stage"><div class="lan-inner" id="lanStage"></div></div>
+      <div class="lan-foot"><span id="lanLit"></span><span id="lanNext"></span></div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="version">
+    <div class="vhead"><div class="vnum">4</div><div><h2>Iftar clock</h2><p>One dial is the whole day. The hand is the sun going round the earth. Every dot is a city's iftar.</p></div></div>
+    <div class="surface dialcard">
+      <span class="grain"></span>
+      <div class="dialwrap"><svg id="dial" viewBox="-240 -240 480 480"></svg>
+        <div class="dial-center"><div><div class="k">Right now</div><div class="c" id="dialCity"></div><div class="s" id="dialSub"></div></div></div>
+      </div>
+      <div class="dial-side">
+        <h3>The sun never stops setting</h3>
+        <p>Somewhere, at every minute of the day, Muslims are breaking their fast. The glowing slice is the last hour.</p>
+        <div class="legend-row"><span><i style="background:var(--lamp)"></i>Breaking fast</span><span><i style="border:1px solid var(--brass)"></i>Coming up</span><span><i style="background:#5a544c"></i>Later today</span></div>
+        <div class="side-list" id="dialList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="version">
+    <div class="vhead"><div class="vnum">5</div><div><h2>Live feed</h2><p>Big and plain. Which city is breaking its fast this minute, and the ones just before it.</p></div></div>
+    <div class="surface feed">
+      <span class="grain"></span>
+      <div class="feed-main">
+        <div>
+          <div class="k eyebrow"><i class="pulse"></i>Breaking fast right now in</div>
+          <div class="feed-city" id="feedCity"></div>
+          <div class="feed-country" id="feedCountry"></div>
+        </div>
+        <div class="feed-more" id="feedMore"></div>
+        <div class="next-bar"><div class="l"><span id="nextName"></span><span id="nextIn"></span></div><div class="bar"><i id="nextBar"></i></div></div>
+      </div>
+      <div class="feed-log"><h3 class="eyebrow">Just broke their fast · your time</h3><div id="feedLog"></div></div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ---------- Deen textures ----------
+function starPoly(cx, cy, R) { const p = []; for (let k = 0; k < 16; k++) { const a = (k*22.5-90)*Math.PI/180, r = k%2===0 ? R : R*.7654; p.push(`${(cx+r*Math.cos(a)).toFixed(2)},${(cy+r*Math.sin(a)).toFixed(2)}`); } return `<polygon points="${p.join(' ')}"/>`; }
+function starTile(s) { const d = s*.84, R = d/2, c = d*.17; let g = ''; for (const [x,y] of [[0,0],[s,0],[0,s],[s,s],[s/2,s/2]]) { g += starPoly(x,y,R) + `<circle cx="${x}" cy="${y}" r="${c}"/>` + `<path d="M${x+d*.36} ${y}H${x+s-d*.36}" opacity=".7"/>`; } return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><g fill="none" stroke="#000" stroke-width="1">${g}</g></svg>`; }
+const noise = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.25"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>`;
+const uri = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const rs = document.documentElement.style;
+rs.setProperty('--star', uri(starTile(64))); rs.setProperty('--star-sm', uri(starTile(46))); rs.setProperty('--grain', uri(noise));
+
+// ---------- Real sunset times ----------
+const CITIES = [
+  ['Auckland','New Zealand',-36.85,174.76,'Pacific/Auckland'],['Suva','Fiji',-18.14,178.44,'Pacific/Fiji'],['Sydney','Australia',-33.87,151.21,'Australia/Sydney'],
+  ['Melbourne','Australia',-37.81,144.96,'Australia/Melbourne'],['Tokyo','Japan',35.68,139.69,'Asia/Tokyo'],['Seoul','South Korea',37.57,126.98,'Asia/Seoul'],
+  ['Makassar','Indonesia',-5.15,119.43,'Asia/Makassar'],['Manila','Philippines',14.6,120.98,'Asia/Manila'],['Perth','Australia',-31.95,115.86,'Australia/Perth'],
+  ['Brunei','Brunei',4.89,114.94,'Asia/Brunei'],['Beijing','China',39.9,116.4,'Asia/Shanghai'],['Jakarta','Indonesia',-6.2,106.85,'Asia/Jakarta'],
+  ['Singapore','Singapore',1.35,103.82,'Asia/Singapore'],['Kuala Lumpur','Malaysia',3.14,101.69,'Asia/Kuala_Lumpur'],['Bangkok','Thailand',13.76,100.5,'Asia/Bangkok'],
+  ['Dhaka','Bangladesh',23.81,90.41,'Asia/Dhaka'],['Kathmandu','Nepal',27.72,85.32,'Asia/Kathmandu'],['Colombo','Sri Lanka',6.93,79.86,'Asia/Colombo'],
+  ['Hyderabad','India',17.39,78.49,'Asia/Kolkata'],['Delhi','India',28.61,77.21,'Asia/Kolkata'],['Srinagar','Kashmir',34.08,74.8,'Asia/Kolkata'],
+  ['Lahore','Pakistan',31.55,74.34,'Asia/Karachi'],['Malé','Maldives',4.18,73.51,'Indian/Maldives'],['Mumbai','India',19.08,72.88,'Asia/Kolkata'],
+  ['Tashkent','Uzbekistan',41.3,69.24,'Asia/Tashkent'],['Kabul','Afghanistan',34.53,69.17,'Asia/Kabul'],['Karachi','Pakistan',24.86,67.0,'Asia/Karachi'],
+  ['Muscat','Oman',23.59,58.41,'Asia/Muscat'],['Dubai','UAE',25.2,55.27,'Asia/Dubai'],['Doha','Qatar',25.29,51.53,'Asia/Qatar'],
+  ['Tehran','Iran',35.69,51.39,'Asia/Tehran'],['Baku','Azerbaijan',40.41,49.87,'Asia/Baku'],['Kazan','Russia',55.79,49.12,'Europe/Moscow'],
+  ['Riyadh','Saudi Arabia',24.71,46.68,'Asia/Riyadh'],['Mogadishu','Somalia',2.05,45.32,'Africa/Mogadishu'],['Baghdad','Iraq',33.31,44.36,'Asia/Baghdad'],
+  ['Makkah','Saudi Arabia',21.39,39.86,'Asia/Riyadh'],['Madinah','Saudi Arabia',24.47,39.61,'Asia/Riyadh'],['Moscow','Russia',55.76,37.62,'Europe/Moscow'],
+  ['Nairobi','Kenya',-1.29,36.82,'Africa/Nairobi'],['Damascus','Syria',33.51,36.28,'Asia/Damascus'],['Amman','Jordan',31.95,35.93,'Asia/Amman'],
+  ['Beirut','Lebanon',33.89,35.5,'Asia/Beirut'],['Jerusalem','Palestine',31.77,35.21,'Asia/Jerusalem'],['Ankara','Turkey',39.93,32.86,'Europe/Istanbul'],
+  ['Khartoum','Sudan',15.5,32.56,'Africa/Khartoum'],['Cairo','Egypt',30.04,31.24,'Africa/Cairo'],['Istanbul','Turkey',41.01,28.98,'Europe/Istanbul'],
+  ['Johannesburg','South Africa',-26.2,28.05,'Africa/Johannesburg'],['Cape Town','South Africa',-33.92,18.42,'Africa/Johannesburg'],['Sarajevo','Bosnia',43.86,18.41,'Europe/Sarajevo'],
+  ['Berlin','Germany',52.52,13.4,'Europe/Berlin'],['Tripoli','Libya',32.89,13.19,'Africa/Tripoli'],['Tunis','Tunisia',36.81,10.18,'Africa/Tunis'],
+  ['Kano','Nigeria',12.0,8.52,'Africa/Lagos'],['Lagos','Nigeria',6.52,3.38,'Africa/Lagos'],['Algiers','Algeria',36.75,3.06,'Africa/Algiers'],
+  ['Paris','France',48.86,2.35,'Europe/Paris'],['London','UK',51.51,-0.13,'Europe/London'],['Casablanca','Morocco',33.57,-7.59,'Africa/Casablanca'],
+  ['Dakar','Senegal',14.72,-17.47,'Africa/Dakar'],['São Paulo','Brazil',-23.55,-46.63,'America/Sao_Paulo'],['Buenos Aires','Argentina',-34.6,-58.38,'America/Argentina/Buenos_Aires'],
+  ['New York','USA',40.71,-74.0,'America/New_York'],['Bogotá','Colombia',4.71,-74.07,'America/Bogota'],['Lima','Peru',-12.05,-77.04,'America/Lima'],
+  ['Toronto','Canada',43.65,-79.38,'America/Toronto'],['Chicago','USA',41.88,-87.63,'America/Chicago'],['Houston','USA',29.76,-95.37,'America/Chicago'],
+  ['Mexico City','Mexico',19.43,-99.13,'America/Mexico_City'],['Denver','USA',39.74,-104.99,'America/Denver'],['Los Angeles','USA',34.05,-118.24,'America/Los_Angeles'],
+  ['Vancouver','Canada',49.28,-123.12,'America/Vancouver'],['Anchorage','USA',61.22,-149.9,'America/Anchorage'],['Honolulu','USA',21.31,-157.86,'Pacific/Honolulu'],
+];
+const rad = Math.PI / 180;
+function sunsetMs(n, lat, lon) {
+  const J = n - lon / 360, M = (357.5291 + 0.98560028 * J) % 360;
+  const C = 1.9148*Math.sin(M*rad) + 0.02*Math.sin(2*M*rad) + 0.0003*Math.sin(3*M*rad);
+  const L = (M + C + 180 + 102.9372) % 360;
+  const transit = 2451545 + J + 0.0053*Math.sin(M*rad) - 0.0069*Math.sin(2*L*rad);
+  const dec = Math.asin(Math.sin(L*rad) * Math.sin(23.4397*rad));
+  const cosW = (Math.sin(-0.833*rad) - Math.sin(lat*rad)*Math.sin(dec)) / (Math.cos(lat*rad)*Math.cos(dec));
+  if (cosW < -1 || cosW > 1) return null;
+  return (transit + Math.acos(cosW)/rad/360 - 2440587.5) * 86400000;
+}
+function nearestSunset(now, lat, lon) {
+  const n = Math.round(now/86400000 + 2440587.5 - 2451545); let best = null;
+  for (const d of [-1,0,1]) { const t = sunsetMs(n+d, lat, lon); if (t != null && (best == null || Math.abs(t-now) < Math.abs(best-now))) best = t; }
+  return best;
+}
+const snapshot = now => CITIES.map(([n,c,la,lo,tz]) => { const t = nearestSunset(now, la, lo); return { n, c, tz, t, d: (t-now)/60000 }; }).filter(x => x.t != null);
+const pastOf = (all, k) => all.filter(x => x.d <= 0).sort((a,b) => b.d - a.d).slice(0, k);   // newest first
+const nextOf = (all, k) => all.filter(x => x.d > 0).sort((a,b) => a.d - b.d).slice(0, k);
+const fc = {}; const hm = (ms, tz) => (fc[tz||'_'] ||= new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', ...(tz ? { timeZone: tz } : {}) })).format(ms);
+const agoTxt = m => m < 1 ? 'just now' : m < 60 ? `${Math.round(m)} min ago` : `${Math.floor(m/60)} h ${Math.round(m%60)} min ago`;
+const inTxt = m => m < 1 ? 'in under a minute' : m < 60 ? `in ${Math.ceil(m)} min` : `in ${Math.floor(m/60)} h ${Math.round(m%60)} min`;
+
+// ---------- simulated clock ----------
+let sim = 0, fast = false;
+const NOW = () => Date.now() + sim;
+document.getElementById('bLive').onclick = () => { fast = false; sim = 0; bLive.classList.add('on'); bFast.classList.remove('on'); tick(); };
+document.getElementById('bFast').onclick = () => { fast = true; bFast.classList.add('on'); bLive.classList.remove('on'); };
+
+// ---------- 1. Split-flap ----------
+function setTile(el, ch, delay) { if (el.textContent !== ch) { el.textContent = ch; el.style.animationDelay = delay + 'ms'; el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); } }
+const flapRows = document.getElementById('flapRows');
+const rowHTML = `<div class="fc"><b></b><span></span></div><div class="tiles"><i class="tile"></i><i class="tile"></i><em>:</em><i class="tile"></i><i class="tile"></i></div><div class="fs"><span></span></div>`;
+const flapSlots = [];
+for (let i = 0; i < 9; i++) {
+  const r = document.createElement('div');
+  if (i === 4) { r.className = 'fr nowrow'; r.textContent = 'NOW'; } else { r.className = 'fr'; r.innerHTML = rowHTML; flapSlots.push(r); }
+  flapRows.appendChild(r);
+}
+function renderFlap(now, all) {
+  const rows = [...pastOf(all, 4).reverse(), ...nextOf(all, 4)];
+  rows.forEach((c, i) => {
+    const r = flapSlots[i], name = r.querySelector('.fc');
+    if (r.dataset.k !== c.n) { r.dataset.k = c.n; name.querySelector('b').textContent = c.n; name.querySelector('span').textContent = c.c; name.classList.remove('flip'); void name.offsetWidth; name.classList.add('flip'); }
+    const t = hm(c.t, c.tz).replace(':', '');
+    r.querySelectorAll('.tile').forEach((el, j) => setTile(el, t[j], i*70 + j*45));
+    const s = r.querySelector('.fs span');
+    const lit = c.d <= 0;
+    s.className = lit && c.d > -20 ? 'lit' : '';
+    s.textContent = lit ? (c.d > -20 ? 'BREAKING FAST' : agoTxt(-c.d).toUpperCase()) : inTxt(c.d).toUpperCase();
+  });
+  const t = hm(now).replace(':', '');
+  document.querySelectorAll('#flapClock .tile').forEach((el, j) => setTile(el, t[j], j*60));
+}
+
+// ---------- 2. Arch windows ----------
+const SKY = [[150,'#3d4a5c','#a39073'],[45,'#3d3546','#cf9058'],[8,'#2e2236','#c66b4b'],[-6,'#1d1629','#7a3a48'],[-25,'#100e18','#2c2033'],[-60,'#0a0910','#17131d']];
+const mix = (a, b, t) => '#' + [0,2,4].map(i => Math.round(parseInt(a.substr(i+1,2),16)*(1-t) + parseInt(b.substr(i+1,2),16)*t).toString(16).padStart(2,'0')).join('');
+function skyAt(d) {
+  if (d >= SKY[0][0]) return [SKY[0][1], SKY[0][2]];
+  for (let i = 0; i < SKY.length - 1; i++) { const [d1,t1,b1] = SKY[i], [d2,t2,b2] = SKY[i+1]; if (d <= d1 && d >= d2) { const t = (d1-d)/(d1-d2); return [mix(t1,t2,t), mix(b1,b2,t)]; } }
+  return [SKY.at(-1)[1], SKY.at(-1)[2]];
+}
+const ARCH = 'M4 156 V66 C4 38 24 20 50 4 C76 20 96 38 96 66 V156 Z';
+function archSVG(c, i) {
+  const [top, bot] = skyAt(c.d), H = 120;
+  const sunY = H - c.d * 1.1, night = Math.max(0, Math.min(1, (-c.d - 4) / 22));
+  const lamps = c.d <= 0 ? Math.min(1, -c.d / 6 + .35) : 0;
+  let stars = ''; if (night > 0) for (let k = 0; k < 9; k++) stars += `<circle cx="${12 + (k*37)%78}" cy="${26 + (k*23)%58}" r="${k%3 ? .6 : 1}" fill="#f6ecd8" opacity="${night * (k%2 ? .6 : .9)}"/>`;
+  return `<svg viewBox="0 0 100 160"><defs>
+    <clipPath id="ac${i}"><path d="${ARCH}"/></clipPath>
+    <linearGradient id="ag${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset=".78" stop-color="${bot}"/></linearGradient>
+    <radialGradient id="sg${i}"><stop offset="0" stop-color="#f8dfa8"/><stop offset="1" stop-color="#e09a5a"/></radialGradient></defs>
+    <g clip-path="url(#ac${i})">
+      <rect width="100" height="160" fill="url(#ag${i})"/>${stars}
+      ${sunY < H + 12 ? `<circle cx="50" cy="${sunY}" r="22" fill="#f0b070" opacity=".18"/><circle cx="50" cy="${sunY}" r="9" fill="url(#sg${i})"/>` : ''}
+      ${night > 0 ? `<path d="M72 30a10 10 0 1 0 9 15 8 8 0 1 1-9-15z" fill="#f3e6c8" opacity="${night}"/>` : ''}
+      <path d="M0 ${H} H100 V160 H0Z" fill="#121110"/>
+      <path d="M22 ${H} v-12 q12 -18 24 0 v12z M60 ${H} v-26 h5 v26z M58.5 ${H-26} l4 -6 l4 6z M70 ${H} v-8 h20 v8z" fill="#121110"/>
+      ${lamps ? `<rect x="31" y="${H-7}" width="3" height="4" fill="#f2c879" opacity="${lamps}"/><rect x="38" y="${H-7}" width="3" height="4" fill="#f2c879" opacity="${lamps}"/><rect x="75" y="${H-6}" width="3" height="3" fill="#f2c879" opacity="${lamps}"/><rect x="82" y="${H-6}" width="3" height="3" fill="#f2c879" opacity="${lamps*.8}"/>` : ''}
+      <path d="M0 ${H} H100" stroke="rgba(207,171,131,.35)" stroke-width=".6"/>
+    </g>
+    <path d="${ARCH}" fill="none" stroke="rgba(207,171,131,.6)" stroke-width="1.4"/>
+    <path d="M9 156 V67 C9 42 27 26 50 11 C73 26 91 42 91 67 V156" fill="none" stroke="rgba(207,171,131,.22)" stroke-width=".7"/>
+  </svg>`;
+}
+function renderArches(now, all) {
+  const list = [...pastOf(all, 3).reverse(), ...nextOf(all, 4)];
+  document.getElementById('archRow').innerHTML = list.map((c, i) => `<div class="arch ${c.d <= 0 ? 'lit' : ''} ${i === 2 ? 'focus' : ''}">${archSVG(c, i)}
+    <b>${c.n}</b><span>${c.d <= 0 ? (c.d > -20 ? 'Breaking fast' : agoTxt(-c.d)) : inTxt(c.d)}</span></div>`).join('');
+}
+
+// ---------- 3. Lanterns ----------
+const LANTERN = (lit, id) => `<svg viewBox="0 0 60 112"><defs><radialGradient id="lg${id}" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="${lit ? '#fff1c4' : '#2b2723'}"/><stop offset="1" stop-color="${lit ? '#e19a4c' : '#1b1917'}"/></radialGradient></defs>
+  <circle cx="30" cy="5" r="3.5" fill="none" stroke="#9c7a52" stroke-width="1.5"/>
+  <path d="M17 20 L30 9 L43 20 Z" fill="#6e5538" stroke="#b08a5c" stroke-width="1"/>
+  <rect x="15" y="20" width="30" height="4" rx="1" fill="#8a6b45"/>
+  <path d="M16 24 L11 44 L16 80 L44 80 L49 44 L44 24 Z" fill="url(#lg${id})" stroke="#b08a5c" stroke-width="1.3"/>
+  <path d="M23 24 L20 44 L23 80 M30 24 V80 M37 24 L40 44 L37 80 M11 44 H49" stroke="#8a6b45" stroke-width="1.1" fill="none" opacity=".9"/>
+  <path d="M16 80 L22 90 L38 90 L44 80 Z" fill="#6e5538" stroke="#b08a5c" stroke-width="1"/>
+  <path d="M30 90 V102" stroke="#b08a5c" stroke-width="1.2"/><circle cx="30" cy="104" r="2.6" fill="#b08a5c"/></svg>`;
+const lanStage = document.getElementById('lanStage');
+const lanSlots = [];
+for (let i = 0; i < 8; i++) {
+  const el = document.createElement('div'); el.className = 'lan';
+  el.innerHTML = `<div class="swing" style="animation-delay:${-i*0.7}s;animation-duration:${4.4 + (i%3)*.7}s"><i class="cord"></i><div class="lantern"></div><div class="tag"><b></b><span></span></div></div>`;
+  lanStage.appendChild(el); lanSlots.push(el);
+}
+function renderLanterns(now, all) {
+  const W = lanStage.clientWidth;
+  const ropeY = x => 14 + 52 * 4 * x * (1 - x);
+  if (!lanStage.querySelector('.rope')) lanStage.insertAdjacentHTML('afterbegin', `<svg class="rope" viewBox="0 0 1000 80" preserveAspectRatio="none"><path d="M0 14 Q500 118 1000 14" fill="none" stroke="rgba(207,171,131,.5)" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>`);
+  const list = [...pastOf(all, 4).reverse(), ...nextOf(all, 4)];
+  list.forEach((c, i) => {
+    const el = lanSlots[i], x = .07 + i * (.86 / 7), lit = c.d <= 0;
+    el.style.left = (x*100) + '%'; el.style.top = ropeY(x) + 'px';
+    el.querySelector('.cord').style.height = (26 + ((i*5)%3) * 30) + 'px';
+    const was = el.dataset.lit === '1', same = el.dataset.k === c.n;
+    if (!same || was !== lit) el.querySelector('.lantern').innerHTML = LANTERN(lit, i);
+    el.classList.toggle('lit', lit);
+    if (same && lit && !was) { el.classList.remove('ignite'); void el.offsetWidth; el.classList.add('ignite'); }
+    el.dataset.lit = lit ? '1' : '0'; el.dataset.k = c.n;
+    el.querySelector('.tag b').textContent = c.n;
+    el.querySelector('.tag span').textContent = lit ? `Iftar ${hm(c.t, c.tz)}` : inTxt(c.d);
+  });
+  const p = pastOf(all, 1)[0], n = nextOf(all, 1)[0];
+  document.getElementById('lanLit').innerHTML = `Last lit: <b>${p.n}</b>, ${agoTxt(-p.d)}`;
+  document.getElementById('lanNext').innerHTML = `Next: <b>${n.n}</b> ${inTxt(n.d)}`;
+}
+
+// ---------- 4. Iftar clock ----------
+const ang = ms => ((((ms % 86400000) + 86400000) % 86400000) / 86400000) * 2 * Math.PI - Math.PI / 2;
+const P = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
+function renderDial(now, all) {
+  const R = 172, an = ang(now);
+  let g = `<circle r="200" fill="none" stroke="rgba(207,171,131,.25)"/><circle r="146" fill="none" stroke="rgba(255,235,217,.06)"/><circle r="${R}" fill="none" stroke="rgba(255,235,217,.05)" stroke-width="36"/>`;
+  const a0 = ang(now - 3600000), [x1,y1] = P(a0, 192), [x2,y2] = P(an, 192), [x3,y3] = P(an, 152), [x4,y4] = P(a0, 152);
+  g += `<path d="M${x1} ${y1} A192 192 0 0 1 ${x2} ${y2} L${x3} ${y3} A152 152 0 0 0 ${x4} ${y4}Z" fill="rgba(242,200,121,.16)"/>`;
+  const day0 = now - (now % 3600000);
+  for (let h = 0; h < 24; h++) {
+    const t = day0 + h * 3600000, a = ang(t), [ax, ay] = P(a, 200), [bx, by] = P(a, h % 3 ? 194 : 188);
+    g += `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="rgba(207,171,131,.45)"/>`;
+    if (h % 3 === 0) { const [lx, ly] = P(a, 222); g += `<text x="${lx}" y="${ly + 5}" text-anchor="middle" fill="#8f897f" font-size="14" font-family="Cormorant Garamond">${hm(t).slice(0,2)}:00</text>`; }
+  }
+  for (const c of all) {
+    const [x, y] = P(ang(c.t), R);
+    if (c.d <= 0 && c.d > -60) g += `<circle cx="${x}" cy="${y}" r="9" fill="#f2c879" opacity=".25"/><circle cx="${x}" cy="${y}" r="4.6" fill="#f2c879"/>`;
+    else if (c.d > 0 && c.d < 120) g += `<circle cx="${x}" cy="${y}" r="4" fill="#1c1a18" stroke="#cfab83" stroke-width="1.3"/>`;
+    else g += `<circle cx="${x}" cy="${y}" r="2.4" fill="#5a544c"/>`;
+  }
+  const [hx, hy] = P(an, 206), [tx, ty] = P(an, 140);
+  g += `<line x1="${tx}" y1="${ty}" x2="${hx}" y2="${hy}" stroke="#cfab83" stroke-width="2"/><circle cx="${hx}" cy="${hy}" r="20" fill="#f0b070" opacity=".2"/><circle cx="${hx}" cy="${hy}" r="10" fill="#f3c98a"/>`;
+  document.getElementById('dial').innerHTML = g;
+  const p = pastOf(all, 1)[0], nx = nextOf(all, 4);
+  document.getElementById('dialCity').textContent = p.n;
+  document.getElementById('dialSub').textContent = `broke their fast ${agoTxt(-p.d)}`;
+  document.getElementById('dialList').innerHTML = [...pastOf(all, 2).reverse().map(c => `<div class="row lit"><span>${c.n}</span><span>${agoTxt(-c.d)}</span></div>`),
+    ...nx.map(c => `<div class="row"><span>${c.n}</span><span>${inTxt(c.d)}</span></div>`)].join('');
+}
+
+// ---------- 5. Live feed ----------
+let feedIdx = 0, feedLast = 0, feedTop = '';
+function renderFeed(now, all) {
+  const recent = all.filter(c => c.d <= 0 && c.d > -20).sort((a, b) => b.d - a.d);
+  const pool = recent.length ? recent : pastOf(all, 1);
+  if (Date.now() - feedLast > 4000) {
+    feedLast = Date.now(); feedIdx = (feedIdx + 1) % pool.length;
+    const c = pool[feedIdx % pool.length], el = document.getElementById('feedCity');
+    el.classList.add('out');
+    setTimeout(() => { el.textContent = c.n; document.getElementById('feedCountry').textContent = c.c + ' · iftar at ' + hm(c.t, c.tz); el.classList.remove('out'); }, 450);
+  }
+  document.getElementById('feedMore').textContent = recent.length > 1 ? `and ${recent.length - 1} other ${recent.length - 1 === 1 ? 'city' : 'cities'} in the last 20 minutes` : 'Sunset is moving west, city by city';
+  const log = pastOf(all, 7);
+  if (log[0].n !== feedTop) {
+    feedTop = log[0].n;
+    document.getElementById('feedLog').innerHTML = log.map((c, i) => `<div class="ev ${i === 0 ? 'newest' : ''}" style="animation-delay:${i*50}ms"><span class="t">${hm(c.t)}</span><span class="n">${c.n}<small>${c.c}</small></span><span class="a" data-t="${c.t}"></span></div>`).join('');
+  }
+  document.querySelectorAll('#feedLog .a').forEach(el => el.textContent = agoTxt((now - +el.dataset.t) / 60000));
+  const n = nextOf(all, 1)[0], prev = pastOf(all, 1)[0];
+  document.getElementById('nextName').textContent = 'Next · ' + n.n;
+  document.getElementById('nextIn').textContent = inTxt(n.d);
+  document.getElementById('nextBar').style.width = Math.max(2, (1 - n.d / (n.d - prev.d)) * 100) + '%';
+}
+
+function tick() {
+  const now = NOW(), all = snapshot(now);
+  document.getElementById('simClock').textContent = (fast ? 'Showing ' : 'Your time ') + hm(now);
+  renderFlap(now, all); renderArches(now, all); renderLanterns(now, all); renderDial(now, all); renderFeed(now, all);
+}
+tick();
+setInterval(() => { if (fast) sim += 59000; tick(); }, 1000);
+addEventListener('resize', tick);
+</script>
+</body>
+</html>

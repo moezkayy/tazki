@@ -1,0 +1,42 @@
+/* ---------- Profile: you, then settings rows ---------- */
+@media (min-width: 1100px) { .screen:has(.pr) { max-width: 1180px; margin: 0 auto; } }
+.pr { color: var(--ink); }
+.pr-h1 { margin: 6px 0 0; font-size: 56px; line-height: 1; font-weight: 500; }
+.pr-card { border-radius: 22px; background: linear-gradient(180deg, var(--card-top), var(--card)); box-shadow: inset 0 0 0 1px var(--hair), 0 14px 28px -18px rgba(0,0,0,.8); }
+.pr-me { margin-top: 24px; display: flex; align-items: center; gap: 22px; padding: 24px 28px; }
+.pr-av { width: 76px; height: 76px; border-radius: 50%; flex: none; display: grid; place-items: center; color: #2a1a08; background: radial-gradient(circle at 35% 30%, #E7C99A, #C2935A 50%, #8C5E2E); box-shadow: inset 0 2px 3px rgba(255,255,255,.45), 0 10px 20px -10px rgba(0,0,0,.8); }
+.pr-av svg { width: 34px; height: 34px; }
+.pr-t { flex: 1; min-width: 0; } .pr-t b { display: block; font-size: 30px; font-weight: 500; line-height: 1.1; } .pr-t span { color: var(--muted); font-size: 18px; }
+.pr-tag { color: var(--faint); font-size: 16px; text-align: right; max-width: 260px; line-height: 1.35; }
+.pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; align-items: start; }
+.pr-col { display: flex; flex-direction: column; gap: 22px; }
+.pr-gl { font-size: 13px; letter-spacing: .24em; text-transform: uppercase; color: var(--brass); font-weight: 600; margin: 0 0 8px 6px; }
+.pr-gap { margin-top: 22px; }
+.pr-rows { padding: 4px 0; overflow: hidden; }
+.pr-row { width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 22px; border: 0; background: none; color: var(--ink); text-align: left; font: inherit; cursor: pointer; position: relative; }
+.pr-row + .pr-row::before { content: ''; position: absolute; top: 0; left: 22px; right: 22px; height: 1px; background: var(--hair); }
+.pr-rows > .pr-row:has(.pr-ic) + .pr-row::before { left: 68px; }
+.pr-row:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); }
+.pr-static { cursor: default; } .pr-static:hover { background: none; }
+.pr-ic { width: 30px; height: 30px; flex: none; display: grid; place-items: center; color: var(--brass); } .pr-ic svg { width: 22px; height: 22px; }
+.pr-n { flex: 1; min-width: 0; font-size: 21px; } .pr-n small { display: block; color: var(--faint); font-size: 16px; margin-top: 1px; }
+.pr-v { color: var(--muted); font-size: 18px; white-space: nowrap; }
+.pr-chev { color: var(--faint); font-size: 22px; line-height: 1; margin-left: 2px; }
+.pr-add .pr-n { color: var(--brass); }
+.pr-sel .pr-n { color: var(--brass); }
+.pr-seg { display: inline-flex; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--bg-deep) 60%, transparent); box-shadow: inset 0 0 0 1px var(--hair); }
+.pr-seg button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 17px; padding: 6px 16px; border-radius: 999px; cursor: pointer; }
+.pr-seg button.on { color: #17120c; background: linear-gradient(180deg, #DCBE95, #C49F70); font-weight: 600; }
+.pr-p { color: var(--muted); font-size: 18px; margin: 0 0 16px; }
+.pr-pick { margin-top: 12px; max-height: 60vh; overflow-y: auto; }
+.pr-wide { width: 100%; }
+.pr-list { list-style: none; margin: 0 0 14px; padding: 0; }
+.pr-list li { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--hair); font-size: 19px; } .pr-list li span { flex: 1; }
+.pr-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 14px; font-size: 19px; line-height: 1.45; color: var(--muted); } .pr-steps b { color: var(--ink); font-weight: 600; }
+@media (max-width: 1099px) {
+  .pr-h1 { font-size: 40px; }
+  .pr-me { padding: 18px; gap: 16px; } .pr-av { width: 60px; height: 60px; } .pr-t b { font-size: 24px; } .pr-t span { font-size: 16px; } .pr-tag { display: none; }
+  .pr-grid { grid-template-columns: 1fr; gap: 18px; margin-top: 18px; } .pr-col { gap: 18px; }
+  .pr-row { padding: 14px 16px; gap: 14px; } .pr-row + .pr-row::before { left: 16px; right: 16px; } .pr-rows > .pr-row:has(.pr-ic) + .pr-row::before { left: 60px; }
+  .pr-n { font-size: 19px; } .pr-v { font-size: 16px; }
+}

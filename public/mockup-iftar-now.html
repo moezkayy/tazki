@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Iftar now: three options</title>
+<style>
+  @font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/CormorantGaramond.ttf') format('truetype'); font-weight: 300 700; }
+  :root { --bg: #141210; --card: #1f1c19; --line: #35302a; --ink: #f4efe7; --muted: #cfc6b9; --faint: #9b9286; --gold: #e2b56b; --on: #17130f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 19px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  .page { max-width: 720px; margin: 0 auto; padding: 24px 20px 60px; }
+  .note { background: #2a2419; color: #f0d9a8; border-radius: 12px; padding: 10px 14px; font-size: 15px; margin-bottom: 26px; }
+  .opt { font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin: 34px 0 6px; }
+  .why { color: var(--faint); font-size: 16px; margin: 0 0 12px; }
+  .card { background: var(--card); border-radius: 18px; padding: 22px; box-shadow: inset 0 0 0 1px var(--line); }
+  h2 { font-size: 22px; margin: 0 0 14px; font-weight: 650; }
+
+  /* A: Now / Next, like a train or a ride */
+  .now-big { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; line-height: 1.05; font-weight: 600; margin: 2px 0 4px; }
+  .now-big .g { color: var(--gold); }
+  .also { color: var(--muted); margin: 0 0 18px; }
+  .route { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-top: 30px; }
+  .route::before { content: ''; position: absolute; left: 6%; right: 6%; top: 37px; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, #6b5a3c 0 18%, var(--gold) 18% 40%, #4a4239 40% 100%); }
+  .stop { position: relative; text-align: center; font-size: 17px; }
+  .stop i { display: block; width: 16px; height: 16px; border-radius: 50%; margin: 0 auto 10px; background: var(--bg); border: 2.5px solid #4a4239; position: relative; z-index: 1; }
+  .stop.done i { border-color: #6b5a3c; background: #6b5a3c; }
+  .stop.now i { width: 22px; height: 22px; margin-top: -3px; margin-bottom: 7px; border-color: var(--gold); background: var(--gold); box-shadow: 0 0 0 5px rgba(226,181,107,.25), 0 0 16px var(--gold); }
+  .stop.you i { border-color: #fff; }
+  .stop b { display: block; font-size: 18px; }
+  .stop span { color: var(--muted); font-size: 15px; }
+  .stop.now span { color: var(--gold); font-weight: 600; }
+  .stop.done b, .stop.done span { color: var(--faint); }
+  .tag { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 700; white-space: nowrap; }
+  .stop.you .tag { color: #fff; }
+
+  /* B: Iftar board, like an airport departures board */
+  table { width: 100%; border-collapse: collapse; font-size: 19px; }
+  th { text-align: left; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); font-weight: 700; padding: 0 0 8px; }
+  td { padding: 12px 0; border-top: 1px solid var(--line); }
+  td.t { font-variant-numeric: tabular-nums; color: var(--muted); }
+  td small { color: var(--faint); font-size: 15px; display: block; }
+  .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 15px; font-weight: 650; white-space: nowrap; }
+  .pill.now { background: var(--gold); color: var(--on); }
+  .pill.soon { box-shadow: inset 0 0 0 1.5px var(--gold); color: var(--gold); }
+  .pill.done { color: var(--faint); box-shadow: inset 0 0 0 1px var(--line); }
+  tr.you td { background: rgba(255,255,255,.035); }
+  tr.you td:first-child { box-shadow: inset 3px 0 0 #fff; padding-left: 10px; }
+  .num { text-align: right; }
+
+  /* C: One sentence + a moving band */
+  .headline { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; line-height: 1.15; font-weight: 600; margin: 0 0 6px; }
+  .headline .g { color: var(--gold); }
+  .count { color: var(--muted); margin: 0 0 18px; }
+  .band { position: relative; height: 74px; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(90deg, #0d0b0a 0%, #0d0b0a 46%, var(--gold) 50%, #6b5636 53%, #3a3128 70%, #4a4034 100%); }
+  .band .lbl { position: absolute; top: 10px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+  .band .east { left: 14px; color: var(--faint); } .band .sun { left: 50%; transform: translateX(-50%); color: var(--on); background: var(--gold); padding: 2px 8px; border-radius: 6px; }
+  .band .west { right: 14px; color: #e9dcc6; }
+  .band .cities { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 14px; font-size: 15px; }
+  .band .cities span:nth-child(1) { color: var(--faint); } .band .cities span:nth-child(2) { color: #fff; font-weight: 700; } .band .cities span:nth-child(3) { color: #e9dcc6; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chips span { padding: 6px 12px; border-radius: 999px; background: rgba(226,181,107,.12); color: var(--ink); font-size: 16px; }
+  .next { margin-top: 14px; color: var(--muted); }
+  .next b { color: var(--gold); }
+
+  @media (max-width: 560px) {
+    .now-big { font-size: 32px; }
+    .route { grid-template-columns: repeat(4, 1fr); }
+    .stop b { font-size: 15px; } .stop span { font-size: 13px; }
+    table { font-size: 17px; }
+    .hide-sm { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="note">Three ways to show who is breaking their fast right now. The cities and times are examples. Pick one, or mix.</p>
+
+  <p class="opt">Option A · Now and Next</p>
+  <p class="why">Like a train line or a ride app: you see where the sunset is now, where it just was, and where it goes next, including you.</p>
+  <div class="card">
+    <h2>Breaking their fast right now</h2>
+    <p class="now-big">Iftar now in <span class="g">Lahore</span></p>
+    <p class="also">Also now: Islamabad, Delhi, Tashkent, and 8 more cities</p>
+    <div class="route" aria-label="The sunset moving west">
+      <div class="stop done"><i></i><b>Dhaka</b><span>40 min ago</span></div>
+      <div class="stop now"><span class="tag">Now</span><i></i><b>Lahore</b><span>breaking fast</span></div>
+      <div class="stop"><span class="tag" style="color:var(--muted)">Next</span><i></i><b>Samarkand</b><span>in 4 min</span></div>
+      <div class="stop you"><span class="tag">You</span><i></i><b>Karachi</b><span>in 38 min</span></div>
+    </div>
+  </div>
+
+  <p class="opt">Option B · Iftar board</p>
+  <p class="why">Like an airport departures board: one row per city, a clear status word, and your city highlighted. Rows stay in place as times change.</p>
+  <div class="card">
+    <table>
+      <thead><tr><th>City</th><th class="hide-sm">Iftar (local)</th><th class="num">Status</th></tr></thead>
+      <tbody>
+        <tr><td>Lahore<small>Pakistan</small></td><td class="t hide-sm">4:59 PM</td><td class="num"><span class="pill now">Breaking fast now</span></td></tr>
+        <tr><td>Delhi<small>India</small></td><td class="t hide-sm">5:24 PM</td><td class="num"><span class="pill now">Breaking fast now</span></td></tr>
+        <tr><td>Samarkand<small>Uzbekistan</small></td><td class="t hide-sm">5:02 PM</td><td class="num"><span class="pill soon">In 4 min</span></td></tr>
+        <tr class="you"><td>Karachi · you<small>Pakistan</small></td><td class="t hide-sm">5:43 PM</td><td class="num"><span class="pill soon">In 38 min</span></td></tr>
+        <tr><td>Dhaka<small>Bangladesh</small></td><td class="t hide-sm">5:14 PM</td><td class="num"><span class="pill done">Done</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="opt">Option C · One sentence and a sunset band</p>
+  <p class="why">One plain sentence with a count. A strip of the world from east to west shows the sunset moving across it.</p>
+  <div class="card">
+    <p class="headline">Right now, <span class="g">12 cities</span> are breaking their fast.</p>
+    <p class="count">In Pakistan, India, Uzbekistan and Tajikistan.</p>
+    <div class="band" role="img" aria-label="Night in the east, sunset now over Pakistan and India, still daytime in the west">
+      <span class="lbl east">Already night</span><span class="lbl sun">Sunset now</span><span class="lbl west">Still fasting</span>
+      <div class="cities"><span>Dhaka · Jakarta</span><span>Lahore · Delhi</span><span>Cairo · London</span></div>
+    </div>
+    <div class="chips"><span>Lahore</span><span>Islamabad</span><span>Delhi</span><span>Tashkent</span><span>Peshawar</span><span>+7</span></div>
+    <p class="next">Next: <b>Samarkand in 4 min</b> · Your iftar in Karachi: <b>38 min</b></p>
+  </div>
+</div>
+</body>
+</html>

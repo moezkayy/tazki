@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+  <!-- A mosque skyline: minarets, a great dome, smaller domes and arches. Drawn for Tazki. -->
+  <g fill="#000">
+    <!-- far left minaret -->
+    <rect x="18" y="92" width="9" height="128"/><path d="M15 92h15l-7.5-22z"/><rect x="16" y="120" width="13" height="4"/><rect x="21.5" y="62" width="2" height="9"/>
+    <!-- small left dome and wall -->
+    <rect x="34" y="170" width="70" height="50"/><path d="M44 170a25 22 0 0 1 50 0z"/><rect x="68" y="136" width="2" height="12"/>
+    <!-- main minaret -->
+    <rect x="112" y="44" width="12" height="176"/><path d="M108 44h20l-10-32z"/><rect x="109" y="80" width="18" height="5"/><rect x="109" y="130" width="18" height="5"/><rect x="117" y="2" width="2" height="12"/>
+    <!-- great dome on drum -->
+    <rect x="132" y="150" width="150" height="70"/><rect x="152" y="126" width="110" height="26"/>
+    <path d="M150 128c0-44 32-70 57-80 25 10 57 36 57 80z"/><rect x="206" y="24" width="2" height="26"/><circle cx="207" cy="22" r="3"/>
+    <!-- side domes -->
+    <path d="M132 152a22 20 0 0 1 44 0z"/><path d="M238 152a22 20 0 0 1 44 0z"/>
+    <!-- right minaret -->
+    <rect x="290" y="56" width="11" height="164"/><path d="M286 56h19l-9.5-30z"/><rect x="287" y="92" width="17" height="5"/><rect x="294.5" y="16" width="2" height="11"/>
+    <!-- right wall with small dome -->
+    <rect x="306" y="176" width="64" height="44"/><path d="M316 176a22 19 0 0 1 44 0z"/>
+    <!-- far right slim minaret -->
+    <rect x="376" y="110" width="7" height="110"/><path d="M374 110h11l-5.5-18z"/>
+  </g>
+  <!-- arched doors cut out -->
+  <g fill="#fff">
+    <path d="M196 220v-36a11 11 0 0 1 22 0v36z" opacity="0"/>
+  </g>
+</svg>

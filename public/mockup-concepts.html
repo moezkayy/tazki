@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Iftar now: four concepts</title>
+<style>
+  @font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/CormorantGaramond.ttf') format('truetype'); font-weight: 300 700; }
+  :root { --bg: #121110; --card: #1c1a17; --line: #34302a; --ink: #f4efe7; --muted: #cdc4b6; --faint: #978e81; --gold: #e6b86c; --brass: #b98b4a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  .page { max-width: 900px; margin: 0 auto; padding: 20px 20px 80px; }
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(18,17,16,.92); backdrop-filter: blur(8px); padding: 12px 0; margin: 0 -20px 10px; padding-left: 20px; padding-right: 20px; border-bottom: 1px solid var(--line); }
+  .top-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nav a { color: var(--ink); text-decoration: none; padding: 7px 14px; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-size: 16px; }
+  .sim { font-size: 15px; color: var(--faint); display: flex; gap: 12px; align-items: center; }
+  .sim b { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .sim button { font: inherit; font-size: 15px; color: var(--ink); background: var(--card); border: 0; border-radius: 999px; padding: 7px 14px; box-shadow: inset 0 0 0 1px var(--brass); cursor: pointer; }
+  .note { color: #f0d9a8; background: #2a2419; border-radius: 12px; padding: 10px 14px; font-size: 15px; margin: 16px 0 6px; }
+  section { padding-top: 34px; }
+  .num { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin: 0 0 4px; }
+  h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 600; margin: 0 0 4px; line-height: 1.1; }
+  .lede { color: var(--muted); margin: 0 0 16px; }
+  .stage { border-radius: 22px; overflow: hidden; position: relative; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -30px #000; }
+
+  /* ---------- 1. Split-flap board ---------- */
+  .board { background: linear-gradient(180deg, #23201c, #171513); padding: 22px 22px 18px; }
+  .board-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 14px; gap: 10px; }
+  .board-title { display: flex; align-items: baseline; gap: 14px; }
+  .board-title .en { font-size: 30px; letter-spacing: .32em; font-weight: 800; color: var(--gold); }
+  .board-title .ar { font-family: 'Amiri', 'Geeza Pro', serif; font-size: 28px; color: var(--gold); opacity: .85; }
+  .board-clock { font-variant-numeric: tabular-nums; }
+  .cols, .frow { display: grid; grid-template-columns: 13fr 13fr; gap: 0 14px; align-items: center; }
+  .cols { font-size: 12px; letter-spacing: .18em; color: var(--faint); font-weight: 700; padding: 0 2px 8px; }
+  .frow { padding: 5px 0; border-top: 1px solid rgba(255,255,255,.04); }
+  .frow.you { margin-top: 10px; padding: 10px 8px; border-radius: 10px; background: rgba(255,255,255,.04); box-shadow: inset 3px 0 0 #fff; }
+  .flaps { display: flex; gap: 3px; }
+  .flap { --h: 34px; position: relative; width: calc(var(--h) * .66); height: var(--h); perspective: 220px; font: 700 calc(var(--h) * .62)/var(--h) 'SF Mono', ui-monospace, Menlo, Consolas, monospace; color: #f3e9d6; }
+  .flap .h { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: #0c0b0a; border-radius: 4px 4px 0 0; }
+  .flap .h i { position: absolute; left: 0; right: 0; height: var(--h); text-align: center; font-style: normal; }
+  .flap .t { top: 0; } .flap .t i { top: 0; }
+  .flap .b { bottom: 0; border-radius: 0 0 4px 4px; background: #121110; } .flap .b i { bottom: 0; }
+  .flap::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #000; z-index: 3; }
+  .flap .fold { transform-origin: bottom; animation: fold 60ms ease-in forwards; z-index: 2; }
+  .flap .unfold { transform-origin: top; transform: rotateX(90deg); animation: unfold 60ms 60ms ease-out forwards; z-index: 2; }
+  @keyframes fold { to { transform: rotateX(-90deg); } }
+  @keyframes unfold { to { transform: rotateX(0); } }
+  .gold .flap { color: #1a140b; } .gold .flap .t { background: #e6b86c; } .gold .flap .b { background: #d6a75c; }
+  .dim .flap { color: #8f8677; }
+  .board-foot { margin-top: 12px; color: var(--faint); font-size: 14px; display: flex; justify-content: space-between; }
+
+  /* ---------- 2. Iftar cannon ---------- */
+  .cannon-stage { position: relative; overflow: hidden; height: 430px; background: linear-gradient(180deg, #1b1420 0%, #3a2430 45%, #a5653e 78%, #e3a15d 100%); }
+  .cannon-stage .sun { position: absolute; left: 62%; bottom: 58px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, #ffd9a0, #f0a05a 60%, rgba(240,160,90,0) 72%); }
+  .cannon-stage .wall { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: #1a120d; }
+  .cannon-stage .wall::before { content: ''; position: absolute; left: 0; right: 0; top: -18px; height: 18px;
+    background: linear-gradient(90deg, #1a120d 0 30px, transparent 30px 46px) 0 0 / 46px 18px repeat-x; }
+  .cannon { position: absolute; left: 8%; bottom: 86px; width: 230px; transform-origin: 30% 80%; }
+  .cannon.kick { animation: kick .5s ease-out; }
+  @keyframes kick { 0% { transform: translateX(0); } 10% { transform: translateX(-16px) rotate(-2deg); } 100% { transform: none; } }
+  .flash { position: absolute; left: calc(8% + 205px); bottom: 172px; width: 90px; height: 90px; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle, #fff5d6, #ffbf60 35%, rgba(255,150,60,0) 70%); }
+  .flash.on { animation: flash .35s ease-out; }
+  @keyframes flash { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.6); } }
+  .puff { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(235,225,215,.9), rgba(200,190,180,.5) 50%, rgba(200,190,180,0) 70%); pointer-events: none; animation: puff 3.2s ease-out forwards; }
+  @keyframes puff { 0% { opacity: .95; transform: translate(0,0) scale(.3); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(2.6); } }
+  .shake { animation: shake .45s ease-out; }
+  @keyframes shake { 0%,100% { transform: none; } 20% { transform: translate(3px,-2px); } 40% { transform: translate(-3px,2px); } 60% { transform: translate(2px,1px); } }
+  .announce { position: absolute; right: 6%; top: 46px; text-align: right; max-width: 60%; }
+  .announce .k { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: #ffd9a0; font-weight: 700; }
+  .announce .c { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 50px; line-height: 1.05; font-weight: 600; color: #fff6e8; text-shadow: 0 2px 20px rgba(0,0,0,.4); }
+  .announce .s { color: #f3dcc0; font-size: 19px; }
+  .announce.pop { animation: pop .6s ease-out; }
+  @keyframes pop { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: none; } }
+  .cannon-log { background: var(--card); padding: 14px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; font-size: 17px; }
+  .cannon-log .e { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .cannon-log .e span:last-child { color: var(--faint); }
+  .cannon-log .nx { grid-column: 1 / -1; color: var(--muted); padding-top: 6px; }
+  .cannon-log .nx b { color: var(--gold); }
+
+  /* ---------- 3. Lantern string ---------- */
+  .lantern-stage { height: 470px; background: radial-gradient(120% 90% at 50% 0%, #2a2030, #141114 70%); }
+  .lantern-stage svg.string { position: absolute; left: 0; top: 0; width: 100%; height: 120px; }
+  .lan { position: absolute; top: 0; width: 11%; transform-origin: 50% 0; text-align: center; }
+  .lan .cord { width: 1.2px; margin: 0 auto; background: #8a6d43; }
+  .lan svg { width: 74%; display: block; margin: 0 auto; overflow: visible; }
+  .lan .glass { fill: #1d1a18; transition: fill 1.2s ease; }
+  .lan.lit .glass { fill: url(#flame); }
+  .lan .halo { opacity: 0; transition: opacity 1.2s ease; }
+  .lan.lit .halo { opacity: 1; animation: flicker 2.4s infinite; }
+  @keyframes flicker { 0%,100% { opacity: .95; } 45% { opacity: .78; } 60% { opacity: 1; } 80% { opacity: .85; } }
+  .lan .name { margin-top: 10px; font-size: 16px; font-weight: 650; color: var(--muted); }
+  .lan .st { font-size: 14px; color: var(--faint); }
+  .lan.lit .name { color: #ffe2ad; } .lan.lit .st { color: var(--gold); }
+  .lan.now .st { font-weight: 700; }
+  .lan.done .name { color: #cbb48d; } .lan.done .st { color: #a8916b; }
+  .lan.you .name::before { content: 'YOU · '; color: #fff; font-size: 12px; letter-spacing: .12em; }
+  .swing { animation: swing var(--d, 5s) ease-in-out infinite alternate; }
+  @keyframes swing { from { transform: rotate(var(--a, 2deg)); } to { transform: rotate(calc(var(--a, 2deg) * -1)); } }
+  .lantern-cap { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; color: var(--muted); font-size: 17px; }
+  .lantern-cap b { color: var(--gold); }
+
+  /* ---------- 4. Tasbih ---------- */
+  .tasbih-stage { height: 520px; background: radial-gradient(90% 80% at 50% 45%, #2a231b, #131110 70%); display: grid; place-items: center; }
+  .tasbih-stage svg { width: min(500px, 92%); height: auto; overflow: visible; }
+  .bead { transition: fill .8s ease; }
+  .tb-center { position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%); text-align: center; width: 230px; }
+  .tb-center .k { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .tb-center .c { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; line-height: 1.05; font-weight: 600; }
+  .tb-center .s { color: var(--muted); font-size: 16px; }
+  .tb-center .n { margin-top: 12px; color: var(--muted); font-size: 16px; }
+  .tb-center .n b { color: var(--gold); }
+  .tb-key { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; gap: 18px; font-size: 15px; color: var(--muted); flex-wrap: wrap; padding: 0 10px; }
+  .tb-key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+  @media (max-width: 640px) {
+    .flap { --h: 24px; }
+    .board { padding: 16px 10px; }
+    .board-title .en { font-size: 22px; } .board-title .ar { font-size: 20px; }
+    .cols, .frow { grid-template-columns: 1fr; gap: 6px; }
+    .cols span:last-child { display: none; }
+    .announce .c { font-size: 34px; }
+    .cannon { width: 150px; } .flash { left: calc(8% + 130px); bottom: 140px; }
+    .cannon-log { grid-template-columns: 1fr; }
+    .lan .name { font-size: 13px; } .lan .st { font-size: 12px; }
+    .lantern-stage { height: 400px; }
+    .tb-center { width: 170px; } .tb-center .c { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div class="top-row">
+      <nav class="nav"><a href="#board">1 · Iftar board</a><a href="#cannon">2 · Iftar cannon</a><a href="#lanterns">3 · Lanterns</a><a href="#tasbih">4 · Tasbih</a></nav>
+      <div class="sim">Demo clock <b id="clock">17:00</b><button id="sound">Sound: off</button></div>
+    </div>
+  </div>
+  <p class="note">Mockups for review. Example cities and times. The clock runs fast (one minute every 1.5 seconds) so you can see each design react.</p>
+
+  <section id="board">
+    <p class="num">1 · Your idea</p>
+    <h2>The iftar board</h2>
+    <p class="lede">A split-flap board, like old train stations. When a city reaches Maghrib, its row clacks over to “Breaking fast”.</p>
+    <div class="stage board">
+      <div class="board-head">
+        <div class="board-title"><span class="en">IFTAR</span><span class="ar">الإفطار</span></div>
+        <div class="board-clock flaps" id="bclock"></div>
+      </div>
+      <div class="cols"><span>CITY</span><span>STATUS</span></div>
+      <div id="rows"></div>
+      <div class="frow you" id="yourow"></div>
+      <div class="board-foot"><span>Cities in order of sunset, west to east</span><span>Updated live</span></div>
+    </div>
+  </section>
+
+  <section id="cannon">
+    <p class="num">2 · Tradition: midfa al-iftar</p>
+    <h2>The iftar cannon</h2>
+    <p class="lede">At each city’s Maghrib, the cannon fires and announces it. A log keeps the cities that have just broken their fast.</p>
+    <div class="stage">
+      <div class="cannon-stage" id="cstage">
+        <div class="sun"></div>
+        <div class="announce" id="ann"><div class="k">Iftar now</div><div class="c" id="annCity">Lahore</div><div class="s" id="annSub">has broken its fast</div></div>
+        <svg class="cannon" id="cannon" viewBox="0 0 230 130" aria-hidden="true">
+          <defs><linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3b874"/><stop offset=".5" stop-color="#a87a3c"/><stop offset="1" stop-color="#5e4222"/></linearGradient></defs>
+          <g transform="rotate(-14 70 80)">
+            <rect x="40" y="56" width="170" height="34" rx="14" fill="url(#brass)"/>
+            <rect x="196" y="52" width="22" height="42" rx="6" fill="url(#brass)"/>
+            <rect x="70" y="54" width="10" height="38" rx="3" fill="#7d5a2c"/><rect x="130" y="54" width="10" height="38" rx="3" fill="#7d5a2c"/>
+            <circle cx="40" cy="73" r="15" fill="url(#brass)"/>
+          </g>
+          <circle cx="78" cy="104" r="24" fill="#2b1d12" stroke="#a87a3c" stroke-width="5"/>
+          <g stroke="#a87a3c" stroke-width="3"><line x1="78" y1="82" x2="78" y2="126"/><line x1="56" y1="104" x2="100" y2="104"/><line x1="62" y1="88" x2="94" y2="120"/><line x1="94" y1="88" x2="62" y2="120"/></g>
+          <circle cx="78" cy="104" r="6" fill="#e3b874"/>
+        </svg>
+        <div class="flash" id="flash"></div>
+        <div class="wall"></div>
+      </div>
+      <div class="cannon-log" id="clog"></div>
+    </div>
+  </section>
+
+  <section id="lanterns">
+    <p class="num">3 · Tradition: the fanous</p>
+    <h2>The lantern string</h2>
+    <p class="lede">Each lantern is a city. It lights up when that city breaks its fast. Dark lanterns are still fasting. Yours is the last one.</p>
+    <div class="stage lantern-stage" id="lstage">
+      <svg width="0" height="0" style="position:absolute"><defs>
+        <radialGradient id="flame" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fff3cf"/><stop offset=".45" stop-color="#f6c268"/><stop offset="1" stop-color="#b8661f"/></radialGradient>
+        <radialGradient id="halo"><stop offset="0" stop-color="rgba(255,200,110,.55)"/><stop offset="1" stop-color="rgba(255,200,110,0)"/></radialGradient>
+      </defs></svg>
+      <svg class="string" viewBox="0 0 900 120" preserveAspectRatio="none"><path d="M0 18 Q450 96 900 18" fill="none" stroke="#8a6d43" stroke-width="1.5"/></svg>
+      <div id="lans"></div>
+      <p class="lantern-cap" id="lcap"></p>
+    </div>
+  </section>
+
+  <section id="tasbih">
+    <p class="num">4 · Tradition: dhikr beads</p>
+    <h2>The tasbih</h2>
+    <p class="lede">33 beads, one per city, in the order their iftar comes. The bead at the top is breaking its fast now. Gold beads already have.</p>
+    <div class="stage tasbih-stage">
+      <svg id="tsvg" viewBox="0 0 500 520" aria-hidden="true"></svg>
+      <div class="tb-center"><div class="k">Iftar now</div><div class="c" id="tbCity">Lahore</div><div class="s" id="tbSub">Pakistan</div><div class="n" id="tbNext"></div></div>
+      <div class="tb-key"><span><i style="background:#e6b86c"></i>Broke their fast</span><span><i style="background:#fff2cf;box-shadow:0 0 8px #ffd98a"></i>Now</span><span><i style="background:#6b4a2b"></i>Still fasting</span><span><i style="border:2px solid #fff"></i>You</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ---------- Example data: cities in the order the sunset reaches them (minutes after the demo start) ----------
+const CITIES = [
+  ['Jakarta','Indonesia',-160],['Kuala Lumpur','Malaysia',-120],['Dhaka','Bangladesh',-38],['Kathmandu','Nepal',-26],['Kolkata','India',-22],
+  ['Lucknow','India',-16],['Delhi','India',-5],['Srinagar','India',-3],['Lahore','Pakistan',0],['Islamabad','Pakistan',1],['Peshawar','Pakistan',4],
+  ['Tashkent','Uzbekistan',6],['Samarkand','Uzbekistan',9],['Kabul','Afghanistan',14],['Quetta','Pakistan',21],['Karachi','Pakistan',38, true],
+  ['Mashhad','Iran',44],['Muscat','Oman',52],['Dubai','UAE',62],['Doha','Qatar',78],['Riyadh','Saudi Arabia',95],['Makkah','Saudi Arabia',104],
+  ['Baghdad','Iraq',110],['Nairobi','Kenya',128],['Cairo','Egypt',150],['Istanbul','Turkey',160],['Khartoum','Sudan',170],['Algiers','Algeria',230],
+  ['Paris','France',250],['Lagos','Nigeria',262],['London','UK',276],['Casablanca','Morocco',290],['Dakar','Senegal',320],
+];
+const START = 17 * 60; // demo clock 17:00 (Karachi time)
+let sim = -2;           // minutes since demo start
+const mins = (c) => c[2] - sim; // > 0: minutes until iftar
+const state = (c) => { const m = mins(c); return m > 0 ? 'soon' : m >= -25 ? 'now' : 'done'; };
+const clockStr = () => { const t = START + sim; const h = Math.floor(t / 60) % 24, m = ((t % 60) + 60) % 60; return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`; };
+
+// ---------- Sound ----------
+let ac = null, soundOn = false, lastClick = 0;
+document.getElementById('sound').onclick = (e) => {
+  soundOn = !soundOn; e.target.textContent = soundOn ? 'Sound: on' : 'Sound: off';
+  if (soundOn && !ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+};
+function noise(dur, freq, gain, type = 'lowpass') {
+  if (!soundOn || !ac) return;
+  const n = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+  const src = ac.createBufferSource(); src.buffer = buf;
+  const f = ac.createBiquadFilter(); f.type = type; f.frequency.value = freq;
+  const g = ac.createGain(); g.gain.value = gain;
+  src.connect(f).connect(g).connect(ac.destination); src.start();
+}
+function click() { const t = performance.now(); if (t - lastClick < 22) return; lastClick = t; noise(0.012, 2600 + Math.random() * 1200, 0.18, 'bandpass'); }
+function boom() {
+  if (!soundOn || !ac) return;
+  noise(1.4, 140, 1.6);
+  const o = ac.createOscillator(), g = ac.createGain(); o.frequency.setValueAtTime(70, ac.currentTime); o.frequency.exponentialRampToValueAtTime(30, ac.currentTime + .6);
+  g.gain.setValueAtTime(.9, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .8); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + .9);
+}
+
+// ---------- 1. Split-flap ----------
+const CHARS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:-'·";
+function makeFlap() {
+  const el = document.createElement('span'); el.className = 'flap'; el.dataset.c = ' ';
+  el.innerHTML = '<span class="h t"><i> </i></span><span class="h b"><i> </i></span>'; return el;
+}
+function stepFlap(el, target) {
+  if (el._timer) return;
+  const go = () => {
+    const cur = el.dataset.c; if (cur === target) { el._timer = null; return; }
+    const next = CHARS[(CHARS.indexOf(cur) + 1) % CHARS.length] ?? ' ';
+    el.dataset.c = next;
+    el.querySelectorAll('.fold,.unfold').forEach((n) => n.remove());
+    el.querySelector('.t i').textContent = next; el.querySelector('.b i').textContent = cur;
+    const fold = document.createElement('span'); fold.className = 'h t fold'; fold.innerHTML = `<i>${cur}</i>`;
+    const unfold = document.createElement('span'); unfold.className = 'h b unfold'; unfold.innerHTML = `<i>${next}</i>`;
+    el.append(fold, unfold);
+    setTimeout(() => { el.querySelector('.b i').textContent = next; }, 120);
+    click();
+    el._timer = setTimeout(go, 85);
+  };
+  el._timer = setTimeout(go, Math.random() * 300);
+}
+function flapGroup(len) { const g = document.createElement('span'); g.className = 'flaps'; for (let i = 0; i < len; i++) g.append(makeFlap()); return g; }
+function setText(group, text) { const fl = group.children; const t = text.toUpperCase().padEnd(fl.length).slice(0, fl.length); for (let i = 0; i < fl.length; i++) { const ch = CHARS.includes(t[i]) ? t[i] : ' '; if (fl[i].dataset.c !== ch) stepFlap(fl[i], ch); } }
+const ROWS = 7, CITYW = 12, STATW = 13;
+const rowsEl = document.getElementById('rows'), rowEls = [];
+for (let i = 0; i < ROWS; i++) {
+  const r = document.createElement('div'); r.className = 'frow';
+  const c = flapGroup(CITYW), s = flapGroup(STATW); r.append(c, s); rowsEl.append(r); rowEls.push({ r, c, s });
+}
+const you = { c: flapGroup(CITYW), s: flapGroup(STATW) }; document.getElementById('yourow').append(you.c, you.s);
+const bclock = flapGroup(5); document.getElementById('bclock').append(bclock);
+const statusText = (c) => { const m = mins(c); return m > 0 ? `IN ${m} MIN` : m >= -25 ? 'BREAKING FAST' : 'DONE'; };
+function renderBoard() {
+  setText(bclock, clockStr());
+  const nowL = CITIES.filter((c) => state(c) === 'now' && !c[3]).slice(-4);          // the most recent four at iftar
+  const nextL = CITIES.filter((c) => mins(c) > 0 && !c[3]).slice(0, ROWS - nowL.length);
+  const list = [...nowL, ...nextL];
+  rowEls.forEach((row, i) => {
+    const c = list[i];
+    setText(row.c, c ? c[0] : ''); setText(row.s, c ? statusText(c) : '');
+    row.s.className = 'flaps' + (c && state(c) === 'now' ? ' gold' : '');
+  });
+  const k = CITIES.find((c) => c[3]); setText(you.c, k[0]); setText(you.s, statusText(k));
+  you.s.className = 'flaps' + (state(k) === 'now' ? ' gold' : '');
+}
+
+// ---------- 2. Cannon ----------
+const stage = document.getElementById('cstage'), cannon = document.getElementById('cannon'), flash = document.getElementById('flash');
+const log = [];
+function fire(c) {
+  cannon.classList.remove('kick'); void cannon.offsetWidth; cannon.classList.add('kick');
+  flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on');
+  stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
+  const r = stage.getBoundingClientRect(), fr = flash.getBoundingClientRect();
+  for (let i = 0; i < 9; i++) {
+    const p = document.createElement('div'); p.className = 'puff';
+    const s = 50 + Math.random() * 60; p.style.width = p.style.height = s + 'px';
+    p.style.left = (fr.left - r.left + 30 + Math.random() * 30) + 'px'; p.style.top = (fr.top - r.top + Math.random() * 30) + 'px';
+    p.style.setProperty('--dx', (60 + Math.random() * 160) + 'px'); p.style.setProperty('--dy', (-40 - Math.random() * 120) + 'px');
+    p.style.animationDelay = (i * 40) + 'ms'; stage.append(p); setTimeout(() => p.remove(), 3600);
+  }
+  const a = document.getElementById('ann'); a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop');
+  document.getElementById('annCity').textContent = c[0]; document.getElementById('annSub').textContent = `${c[1]} has broken its fast`;
+  log.unshift([c[0], c[1], sim]); log.length = Math.min(log.length, 6);
+  boom();
+}
+function renderLog() {
+  const nx = CITIES.find((c) => mins(c) > 0);
+  document.getElementById('clog').innerHTML = log.map(([n, co, t]) => `<div class="e"><span>${n}, ${co}</span><span>${sim - t < 1 ? 'just now' : (sim - t) + ' min ago'}</span></div>`).join('')
+    + (nx ? `<div class="nx">Next cannon: <b>${nx[0]}</b> in ${mins(nx)} min</div>` : '');
+}
+
+// ---------- 3. Lanterns ----------
+const lansEl = document.getElementById('lans');
+const LAN = `<svg viewBox="0 0 60 120" aria-hidden="true">
+  <circle class="halo" cx="30" cy="66" r="46" fill="url(#halo)"/>
+  <path d="M30 2 v8" stroke="#c99a55" stroke-width="2"/><path d="M27 6 a4 4 0 1 0 6 0" fill="none" stroke="#c99a55" stroke-width="1.6"/>
+  <path d="M14 30 Q30 8 46 30 Z" fill="#b8874a"/><rect x="12" y="29" width="36" height="5" rx="2" fill="#d2a35e"/>
+  <path d="M14 34 L46 34 L50 46 L50 92 L46 100 L14 100 L10 92 L10 46 Z" fill="#8a6435"/>
+  <path class="glass" d="M16 40 L44 40 L46 48 L46 90 L43 96 L17 96 L14 90 L14 48 Z"/>
+  <path d="M30 40 V96 M14 62 H46" stroke="#6e4f2a" stroke-width="1.6"/>
+  <path d="M19 96 Q30 74 41 96" fill="none" stroke="#6e4f2a" stroke-width="1.4"/><path d="M19 58 Q30 44 41 58" fill="none" stroke="#6e4f2a" stroke-width="1.4"/>
+  <path d="M16 100 L44 100 L38 108 L22 108 Z" fill="#b8874a"/><path d="M30 108 v8" stroke="#c99a55" stroke-width="2"/><circle cx="30" cy="118" r="2.4" fill="#d2a35e"/>
+</svg>`;
+const lanEls = [];
+for (let i = 0; i < 8; i++) {
+  const d = document.createElement('div'); d.className = 'lan';
+  d.innerHTML = `<div class="swing" style="--d:${4 + (i % 3)}s;--a:${1.5 + (i % 2)}deg"><div class="cord"></div>${LAN}<div class="name"></div><div class="st"></div></div>`;
+  lansEl.append(d); lanEls.push(d);
+}
+function renderLanterns() {
+  const w = document.getElementById('lstage').clientWidth;
+  const yourC = CITIES.find((c) => c[3]);
+  const lastDone = CITIES.filter((c) => state(c) === 'done').slice(-1);
+  const small = w < 600, count = small ? 5 : 8;
+  const around = CITIES.filter((c) => !c[3] && mins(c) >= -25).slice(small ? -1 : 0).concat(CITIES.filter((c) => mins(c) > 0 && !c[3])).filter((c, i, a) => a.indexOf(c) === i);
+  const show = [...lastDone, ...(small ? [CITIES.filter((c) => state(c) === 'now' && !c[3]).slice(-1)[0], ...CITIES.filter((c) => mins(c) > 0 && !c[3]).slice(0, 2)].filter(Boolean) : CITIES.filter((c) => !c[3] && mins(c) >= -25).slice(0, 6))].slice(0, count - 1);
+  show.push(yourC);
+  lanEls.forEach((el, i) => { el.style.display = i < show.length ? '' : 'none'; });
+  if (small) lanEls.forEach((el) => { el.style.width = '19%'; });
+  show.forEach((c, i) => {
+    const el = lanEls[i]; const x = (i + .5) / show.length;
+    const y = 18 + 156 * x * (1 - x);            // where the string is at this point
+    el.style.left = `calc(${x * 100}% - ${small ? 9.5 : 5.5}%)`; el.style.top = (y - 2) + 'px';
+    el.querySelector('.cord').style.height = (12 + (i % 3) * 18) + 'px';
+    const s = state(c), m = mins(c);
+    el.className = 'lan' + (s !== 'soon' ? ' lit' : '') + (s === 'now' ? ' now' : '') + (s === 'done' ? ' done' : '') + (c[3] ? ' you' : '');
+    el.querySelector('.name').textContent = c[0];
+    el.querySelector('.st').textContent = s === 'soon' ? `in ${m} min` : s === 'now' ? 'breaking fast' : `${-m} min ago`;
+  });
+  const now = CITIES.filter((c) => state(c) === 'now');
+  const nx = CITIES.find((c) => mins(c) > 0);
+  document.getElementById('lcap').innerHTML = now.length ? `Lit now: <b>${now.map((c) => c[0]).join(', ')}</b>${nx ? ` · Next to light: ${nx[0]} in ${mins(nx)} min` : ''}` : '';
+}
+
+// ---------- 4. Tasbih ----------
+const tsvg = document.getElementById('tsvg'), NS = 'http://www.w3.org/2000/svg';
+const CX = 250, CY = 240, RX = 190, RY = 205;
+const cord = document.createElementNS(NS, 'ellipse'); cord.setAttribute('cx', CX); cord.setAttribute('cy', CY); cord.setAttribute('rx', RX); cord.setAttribute('ry', RY);
+cord.setAttribute('fill', 'none'); cord.setAttribute('stroke', '#5a4430'); cord.setAttribute('stroke-width', '1.5'); tsvg.append(cord);
+// imam bead + tassel at the bottom
+tsvg.insertAdjacentHTML('beforeend', `<g><ellipse cx="${CX}" cy="${CY + RY + 8}" rx="9" ry="16" fill="#8a5b30"/>
+  <path d="M${CX - 10} ${CY + RY + 26} Q${CX} ${CY + RY + 22} ${CX + 10} ${CY + RY + 26} L${CX + 16} ${CY + RY + 70} L${CX - 16} ${CY + RY + 70} Z" fill="#6b4a2b"/>
+  ${Array.from({ length: 9 }, (_, i) => `<line x1="${CX - 14 + i * 3.5}" y1="${CY + RY + 32}" x2="${CX - 16 + i * 4}" y2="${CY + RY + 70}" stroke="#4e3520" stroke-width="1"/>`).join('')}</g>
+  <path d="M${CX} ${CY - RY - 26} l-8 -12 h16 z" fill="#fff2cf"/>`);
+const beadEls = CITIES.map(() => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 13); c.setAttribute('class', 'bead'); tsvg.append(c); return c; });
+let tbAngle = null;
+function renderTasbih() {
+  // which bead is at the top: the latest city that has reached Maghrib (fractional for smooth sliding)
+  const idx = CITIES.findIndex((c) => mins(c) > 0);
+  const prev = CITIES[idx - 1], next = CITIES[idx];
+  const frac = prev && next ? (sim - prev[2]) / (next[2] - prev[2]) : 0;
+  const target = (idx - 1) + Math.min(1, Math.max(0, frac)) * .999;
+  tbAngle = tbAngle == null ? target : tbAngle + (target - tbAngle) * .15;
+  const N = CITIES.length;
+  beadEls.forEach((b, i) => {
+    // spread beads over the loop, leaving a gap at the bottom for the tassel
+    const r = i - tbAngle;                     // 0 at the top; negative = already passed
+    const half = 16;                           // 16 beads each side; the gap stays at the tassel
+    b.style.opacity = Math.abs(r) > half + .5 ? 0 : 1;
+    const a = -Math.PI / 2 + (Math.max(-half - .5, Math.min(half + .5, r)) / (2 * half + 1)) * Math.PI * 2 * .94;
+    b.setAttribute('cx', CX + RX * Math.cos(a)); b.setAttribute('cy', CY + RY * Math.sin(a));
+    const s = state(CITIES[i]);
+    b.setAttribute('fill', s === 'now' ? (Math.abs(i - tbAngle) < 1 ? '#fff2cf' : '#f5d08a') : s === 'done' ? '#e6b86c' : '#6b4a2b');
+    b.setAttribute('stroke', CITIES[i][3] ? '#fff' : 'rgba(0,0,0,.35)'); b.setAttribute('stroke-width', CITIES[i][3] ? 3 : 1);
+    b.style.filter = s === 'now' ? 'drop-shadow(0 0 8px rgba(255,210,130,.9))' : 'none';
+  });
+  const cur = CITIES[Math.max(0, idx - 1)];
+  document.getElementById('tbCity').textContent = cur[0];
+  document.getElementById('tbSub').textContent = `${cur[1]} · breaking fast`;
+  const yourC = CITIES.find((c) => c[3]);
+  document.getElementById('tbNext').innerHTML = (next ? `Next bead: <b>${next[0]}</b> in ${mins(next)} min<br>` : '') + `Your bead, ${yourC[0]}: ${mins(yourC) > 0 ? `in ${mins(yourC)} min` : 'now'}`;
+}
+function tasbihLoop() { renderTasbih(); requestAnimationFrame(tasbihLoop); }
+
+// ---------- Clock ----------
+function tick() {
+  sim += 1;
+  if (sim > 60) { sim = -2; log.length = 0; }
+  document.getElementById('clock').textContent = clockStr();
+  CITIES.forEach((c) => { if (c[2] === sim) fire(c); });
+  renderBoard(); renderLog(); renderLanterns();
+}
+document.getElementById('clock').textContent = clockStr();
+renderBoard(); renderLog(); renderLanterns(); tasbihLoop();
+{ const last = CITIES.filter((c) => c[2] <= sim).slice(-1)[0]; if (last) fire(last); }
+setInterval(tick, 1500);
+window.addEventListener('resize', renderLanterns);
+</script>
+</body>
+</html>

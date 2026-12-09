@@ -1,0 +1,97 @@
+/* ---------- Night look (preview): midnight, sand, amber, sage. Turned on with ?look=night ---------- */
+:root[data-look="night"] {
+  --bg: #0B1026; --bg-deep: #070A1A; --card: #121836; --card-top: #182044; --raised: #1D2650;
+  --chip: #141B3A; --chip-top: #1C2550; --lens: #1A2248; --lens-top: #232D5C; --tabbar: #0F1530;
+  --ink: #F8E7C6; --muted: #CBBFA9; --faint: #8F8CA6; --brass: #F6B75B; --button: #F6B75B; --on-button: #1B1206; --gold: #F6B75B;
+  --hair: rgba(248, 231, 198, .09); --edge: rgba(255, 236, 200, .10); --sheen: rgba(255, 236, 200, .04);
+  --bevel: rgba(2, 4, 14, .5); --shadow: rgba(2, 4, 14, .6); --ambient: rgba(246, 183, 91, .10);
+  --star-ink: rgba(248, 231, 198, .05); --star-card: rgba(246, 183, 91, .16); --frame: rgba(246, 183, 91, .18);
+  --ok: #6B8F7A; --green: #6B8F7A; --live: #F6B75B; --salah: #F6B75B; --lamp: #FFC877;
+  --sky-top: #070A1A; --sky-mid: #151B42; --sky-low: #3B2A4E; --horizon: rgba(246, 160, 80, .35);
+  --globe-ocean: #0C1433; --globe-ocean-hi: #1A2552; --globe-land: #2A3363; --globe-rim: rgba(246, 183, 91, .45);
+  --g-gold: #F6B75B; --light: #FFE2A8; --light-glow: #F6A94B;
+  color-scheme: dark;
+}
+[data-look="night"] body {
+  font-size-adjust: .4;
+  background:
+    radial-gradient(70% 38% at 50% 108%, rgba(246, 160, 80, .30), transparent 70%),
+    radial-gradient(45% 30% at 85% 0%, rgba(120, 110, 200, .14), transparent 70%),
+    linear-gradient(180deg, #070A1A 0%, #0B1026 45%, #1A1C42 80%, #2C2448 100%) fixed;
+}
+/* a mosque skyline resting on the bottom edge */
+[data-look="night"] body::before {
+  background: url(/art/skyline.svg) right 2% bottom -4px / 480px auto no-repeat;
+  opacity: .9; filter: brightness(0) invert(4%) sepia(60%) hue-rotate(195deg) saturate(400%);
+}
+[data-look="night"] body::after { background-color: rgba(248, 231, 198, .06); }
+[data-look="night"] body *:not(.arabic):not(.ak-ar):not(.ar):not(svg *) { font-family: 'Salawat', 'Plus Jakarta Sans', system-ui, sans-serif; }
+[data-look="night"] :is(.arabic, .ak-ar, .ar) { font-size-adjust: none; }
+[data-look="night"] :is(h1, h2, h3) { font-weight: 600; letter-spacing: -.015em; }
+
+/* amber buttons */
+[data-look="night"] :is(.dh-action.ask, .pr-seg button.on, .my-gold, .cy-goldbtn, .cy-gb .cy-gold, .primary) {
+  background: linear-gradient(180deg, #FFCB7D 0%, #F6B75B 55%, #E9A043 100%); color: #1B1206;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .5), 0 12px 26px -12px rgba(246, 170, 80, .7);
+}
+[data-look="night"] .cy-gb .cy-base { color: #F6B75B; }
+
+/* the wordmark: an arch over lowercase tazki */
+[data-look="night"] :is(.nav-brand, .brand-row) img { display: none; }
+[data-look="night"] .brand-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+[data-look="night"] :is(.nav-brand, .brand-row)::before { content: ''; width: 46px; height: 26px; background: var(--brass);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 26'%3E%3Cpath d='M3 25V19C3 12 12 9 17 6C20 4 22 2.5 23 1C24 2.5 26 4 29 6C34 9 43 12 43 19V25' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 26'%3E%3Cpath d='M3 25V19C3 12 12 9 17 6C20 4 22 2.5 23 1C24 2.5 26 4 29 6C34 9 43 12 43 19V25' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+[data-look="night"] :is(.nav-brand span, .brand-row .name) { font-family: 'Fraunces', Georgia, serif !important; font-size-adjust: none; text-transform: lowercase; color: var(--ink); font-weight: 500; letter-spacing: -.01em; }
+[data-look="night"] .brand-row::before { width: 34px; height: 19px; }
+
+/* ---------- Glass: cards, panels and the tab bar are frosted, like iPhone glass ---------- */
+:root[data-look="night"] {
+  --card: rgba(20, 27, 60, .52); --card-top: rgba(36, 45, 92, .52); --tabbar: rgba(14, 19, 44, .55);
+  --glass-hi: rgba(255, 255, 255, .14); --glass-line: rgba(255, 255, 255, .10);
+}
+[data-look="night"] :is(.surface, .pr-card, .my-item, .my-who, .dh-action.carry, .tabs, .sheet-inner) {
+  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1px var(--glass-line), 0 18px 40px -18px var(--shadow);
+}
+[data-look="night"] .s-grain { display: none; }
+[data-look="night"] .sheet-inner { background: linear-gradient(180deg, var(--card-top), var(--card)); }
+
+/* ---------- Light: sand, blush and a soft sky, midnight text ---------- */
+:root[data-look="night"][data-theme="light"] {
+  --bg: #FFF7EB; --bg-deep: #F8E3CC; --raised: #FFFFFF;
+  --card: rgba(255, 255, 255, .42); --card-top: rgba(255, 255, 255, .70); --tabbar: rgba(255, 255, 255, .55);
+  --chip: rgba(255, 255, 255, .5); --chip-top: rgba(255, 255, 255, .8); --lens: rgba(255, 255, 255, .75); --lens-top: #FFFFFF;
+  --ink: #0F172A; --muted: #3A4256; --faint: #6A6E80; --brass: #D4862A; --button: #F6B75B; --on-button: #0F172A; --gold: #D4862A;
+  --hair: rgba(15, 23, 42, .08); --edge: rgba(255, 255, 255, .95); --sheen: rgba(255, 255, 255, .6);
+  --bevel: rgba(140, 100, 60, .08); --shadow: rgba(150, 105, 70, .20); --ambient: rgba(255, 222, 175, .55);
+  --star-ink: rgba(15, 23, 42, .035); --star-card: rgba(212, 134, 42, .08); --frame: rgba(212, 134, 42, .18);
+  --ok: #4F7A63; --green: #4F7A63; --live: #D4862A; --salah: #D4862A; --lamp: #F6B75B;
+  --sky-top: #DCE3F7; --sky-mid: #F4DCD8; --sky-low: #F8D7B6; --horizon: rgba(246, 183, 91, .45);
+  --globe-ocean: #B9C6E6; --globe-ocean-hi: #E6F0FF; --globe-land: #8E96B8; --globe-coast: rgba(15, 23, 42, .25);
+  --globe-grid: rgba(15, 23, 42, .08); --globe-night: rgba(15, 23, 42, A); --globe-rim: rgba(212, 134, 42, .45);
+  --glass-hi: rgba(255, 255, 255, .95); --glass-line: rgba(255, 255, 255, .65);
+  color-scheme: light;
+}
+[data-look="night"][data-theme="light"] body {
+  background:
+    radial-gradient(40% 30% at 82% 92%, rgba(246, 183, 91, .45), transparent 70%),
+    radial-gradient(60% 40% at 15% 0%, rgba(230, 240, 255, .9), transparent 70%),
+    linear-gradient(180deg, #E9E7F6 0%, #F7E6E4 38%, #FFF4E6 70%, #F8D7B6 100%) fixed;
+}
+[data-look="night"][data-theme="light"] body::before { opacity: .35; filter: brightness(0) invert(78%) sepia(30%) hue-rotate(330deg) saturate(160%); }
+[data-look="night"][data-theme="light"] body::after { display: none; }
+
+/* ---------- Iftar around the world: arch-shaped skies, no stone frames ---------- */
+[data-look="night"] .iw-row { gap: 14px; align-content: center; }
+[data-look="night"] .iw-svg svg { filter: drop-shadow(0 10px 18px rgba(15, 23, 42, .28)); }
+[data-look="night"] .iw-arch { opacity: .9; }
+[data-look="night"] .iw-arch.focus .iw-svg svg { filter: drop-shadow(0 0 16px rgba(246, 183, 91, .55)) drop-shadow(0 12px 18px rgba(15, 23, 42, .3)); }
+[data-look="night"] .iw-arch b { font-size: 16px; color: var(--ink); font-weight: 600; }
+[data-look="night"] .iw-arch span, [data-look="night"] .iw-arch.lit span { color: var(--faint); font-size: 13px; }
+[data-look="night"] .iw-arch.lit span { color: var(--brass); }
+[data-look="night"] .iw-live { color: var(--brass); }
+[data-look="night"] .iw-line, [data-look="night"][data-theme="light"] .iw-line { background: none; border-top: 1px solid var(--hair); }
+[data-look="night"] .iw-city { font-weight: 600; letter-spacing: -.02em; }
+[data-look="night"] .iw-next .bar { background: var(--hair); height: 8px; }
+[data-look="night"] .iw-next .bar i { background: linear-gradient(90deg, #FFCB7D, #F6B75B, #E9A043); box-shadow: 0 0 10px rgba(246, 183, 91, .6); }

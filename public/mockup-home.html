@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tazki home mockup</title>
+<style>
+  @font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/CormorantGaramond.ttf') format('truetype'); font-weight: 300 700; }
+  :root {
+    --bg: #141210; --card: #1f1c19; --line: #35302a; --ink: #f4efe7; --muted: #cfc6b9; --gold: #e2b56b; --button: #d9ae6c; --on: #17130f; --green: #8fc39d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 19px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  .page { max-width: 720px; margin: 0 auto; padding: 24px 20px 48px; }
+  .note { background: #2a2419; color: #f0d9a8; border-radius: 12px; padding: 10px 14px; font-size: 15px; margin-bottom: 20px; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+  header img { width: 36px; height: 36px; border-radius: 10px; }
+  header span { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; color: var(--gold); }
+  h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1.1; margin: 0 0 14px; }
+  .lead { font-size: 21px; color: var(--muted); margin: 0 0 26px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 34px; }
+  .btn { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border-radius: 18px; text-align: left; border: 0; font: inherit; cursor: pointer; }
+  .btn b { font-size: 22px; }
+  .btn small { font-size: 16px; }
+  .btn.primary { background: var(--button); color: var(--on); }
+  .btn.primary small { color: #3b2f1f; }
+  .btn.secondary { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--gold); }
+  .btn.secondary small { color: var(--muted); }
+  h2 { font-size: 22px; margin: 0 0 12px; font-weight: 650; }
+  .card { background: var(--card); border-radius: 18px; padding: 20px; margin-bottom: 18px; box-shadow: inset 0 0 0 1px var(--line); }
+  .now { display: grid; grid-template-columns: 1fr 210px; gap: 18px; align-items: center; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 20px; }
+  li:last-child { border-bottom: 0; }
+  li .when { color: var(--gold); white-space: nowrap; }
+  li .country { color: var(--muted); }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); margin-right: 10px; vertical-align: 1px; }
+  .ring { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--gold); margin-right: 10px; vertical-align: 1px; }
+  .sub { font-size: 17px; color: var(--muted); margin: 14px 0 8px; font-weight: 600; }
+  .mini-map { width: 100%; aspect-ratio: 1; border-radius: 50%; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 35% 40%, #3a332b, #191512 70%); box-shadow: 0 0 0 1px var(--line); }
+  .mini-map::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 52%, rgba(226,181,107,.85) 55%, rgba(10,8,6,.85) 60%); }
+  .map-cap { font-size: 15px; color: var(--muted); text-align: center; margin-top: 8px; }
+  .you { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .you .big { font-size: 26px; font-weight: 650; }
+  .you .muted { color: var(--muted); }
+  .dua { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; margin: 4px 0 8px; }
+  .status { color: var(--green); font-weight: 600; }
+  .link { color: var(--gold); font-weight: 600; text-decoration: none; }
+  @media (max-width: 560px) {
+    h1 { font-size: 34px; }
+    .actions { grid-template-columns: 1fr; }
+    .now { grid-template-columns: 1fr; }
+    .mini-map { width: 160px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="note">Mockup for review. The cities and numbers are examples.</p>
+
+  <header><img src="/icon.svg" alt="" /><span>Tazki</span></header>
+
+  <h1>Muslims around the world pray for each other at iftar.</h1>
+  <p class="lead">Tell us what you need dua for. People who are about to break their fast will pray for you. Before your own iftar, you pray for them.</p>
+
+  <div class="actions">
+    <button class="btn primary"><b>Ask for dua</b><small>Anonymous. No sign-up.</small></button>
+    <button class="btn secondary"><b>Pray for someone</b><small>3 people are waiting for dua</small></button>
+  </div>
+
+  <div class="card now">
+    <div>
+      <h2>Breaking their fast right now</h2>
+      <ul>
+        <li><span><span class="dot"></span>Lahore <span class="country">Pakistan</span></span><span class="when">just now</span></li>
+        <li><span><span class="dot"></span>Delhi <span class="country">India</span></span><span class="when">5 min ago</span></li>
+        <li><span><span class="dot"></span>Tashkent <span class="country">Uzbekistan</span></span><span class="when">6 min ago</span></li>
+      </ul>
+      <p class="sub">Next</p>
+      <ul>
+        <li><span><span class="ring"></span>Samarkand <span class="country">Uzbekistan</span></span><span class="when">in 4 min</span></li>
+        <li><span><span class="ring"></span>Karachi <span class="country">Pakistan</span></span><span class="when">in 38 min</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="mini-map" role="img" aria-label="Globe with the sunset line"></div>
+      <p class="map-cap">The gold line is where the sun is setting now.</p>
+    </div>
+  </div>
+
+  <div class="card you">
+    <div>
+      <div class="muted">Your iftar in Karachi</div>
+      <div class="big">5:43 PM</div>
+    </div>
+    <div style="text-align:right">
+      <div class="big" style="color:var(--gold)">38 min</div>
+      <div class="muted">to go</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Your dua</h2>
+    <p class="dua">“Make my exams easy this week.”</p>
+    <p><span class="status">2 people prayed for you</span> in Turkey and Nigeria.</p>
+    <a class="link" href="#">See who prayed and when →</a>
+  </div>
+</div>
+</body>
+</html>
