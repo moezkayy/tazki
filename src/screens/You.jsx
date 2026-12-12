@@ -4,6 +4,8 @@ import { api, store } from '../api.js';
 import { Icon, shareLink } from '../ui.jsx';
 import { hijri } from '../time.js';
 import { CITIES } from '../geo.js';
+import { RosetteEmblem, QadrCrescentIllus } from '../illustrations.jsx';
+import { sound } from '../sound.js';
 import '../profile.css';
 
 const I = {
@@ -14,7 +16,12 @@ const I = {
   list: <><path d="M8 6h12M8 12h12M8 18h12" /><circle cx="4" cy="6" r="1" /><circle cx="4" cy="12" r="1" /><circle cx="4" cy="18" r="1" /></>,
   share: <path d="M12 3v12M7 8l5-5 5 5M5 14v5h14v-5" />,
   info: <><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8h.01" /></>,
+  play: <><circle cx="12" cy="12" r="9" /><path d="M10 8.5l5 3.5-5 3.5z" /></>,
   shield: <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" />,
+  sound: <><path d="M11 5L6 9H3v6h3l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></>,
+  wave: <path d="M3 12c2.2 0 2.2-4 4.5-4s2.2 8 4.5 8 2.2-8 4.5-8 2.3 4 4.5 4" />,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" /></>,
+  arch: <path d="M5 20v-8a7 7 0 0 1 14 0v8M3 20h18" />,
   person: <><circle cx="12" cy="8" r="3.6" /><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" /></>,
 };
 const Svg = ({ k }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{I[k]}</svg>;
@@ -32,6 +39,14 @@ function Row({ icon, title, sub, value, onClick, add, children }) {
   );
 }
 
+function Switch({ on, set, label }) {
+  return (
+    <button type="button" role="switch" aria-checked={on} aria-label={label} className={`pr-sw${on ? ' on' : ''}`} onClick={() => set(!on)}>
+      <i />
+    </button>
+  );
+}
+
 function Sheet({ title, onClose, children }) {
   return createPortal(
     <div className="sheet pr-sheet" onClick={(e) => e.target === e.currentTarget && onClose()}>
@@ -44,7 +59,7 @@ function Sheet({ title, onClose, children }) {
   );
 }
 
-export default function You({ loc, setLoc, theme, setTheme, say }) {
+export default function You({ loc, setLoc, theme, setTheme, say, onTour, onIntro, onLanding, onJudge, sfx, setSfx, breeze, setBreeze }) {
   const [circles, setCircles] = useState([]);
   const [open, setOpen] = useState(null); // 'city' | 'circle' | 'new' | 'qadr' | 'how' | 'privacy'
   const [circle, setCircle] = useState(null);
@@ -60,13 +75,38 @@ export default function You({ loc, setLoc, theme, setTheme, say }) {
   useEffect(() => { store.set('qadr', qadr); }, [qadr]);
   const close = () => setOpen(null);
 
+  // Tour autofill hook for family circles
+  useEffect(() => {
+    const onAutoCircle = (e) => {
+      setName('Demo Family');
+      setOpen('new');
+      sound.tap();
+      if (e.detail?.create) {
+        api.createCircle('Demo Family').then((c) => {
+          setName(''); setOpen(null); loadCircles();
+          sound.send();
+          say('Created “Demo Family” circle');
+          window.dispatchEvent(new CustomEvent('tazki:tour-circle-created', { detail: { name: c.name } }));
+        }).catch(() => {});
+      }
+    };
+    window.addEventListener('tazki:tour-autofill-circle', onAutoCircle);
+    return () => window.removeEventListener('tazki:tour-autofill-circle', onAutoCircle);
+  }, [say]);
+
   async function invite(code, n) {
     const m = await shareLink(`${location.origin}/?join=${code}`, `Join “${n}” on Tazki. We pray for each other at our own iftar, wherever we are.`);
     if (m) say(m);
   }
   async function create() {
-    try { const n = name.trim(); const c = await api.createCircle(n); setName(''); close(); await loadCircles(); invite(c.code, n); }
-    catch (e) { say(e.message); }
+    try {
+      const n = name.trim();
+      const c = await api.createCircle(n);
+      setName(''); close(); await loadCircles();
+      sound.send();
+      window.dispatchEvent(new CustomEvent('tazki:tour-circle-created', { detail: { name: n } }));
+      invite(c.code, n);
+    } catch (e) { say(e.message); }
   }
   async function join() {
     try { const c = await api.joinCircle(joinCode.trim().replace(/.*join=/, '')); setJoinCode(''); close(); say(`You joined “${c.name}”`); loadCircles(); }
@@ -85,8 +125,8 @@ export default function You({ loc, setLoc, theme, setTheme, say }) {
       <h1 className="pr-h1">Profile</h1>
 
       <section className="pr-me pr-card">
-        <div className="pr-av"><Svg k="person" /></div>
-        <div className="pr-t"><b>Someone in {loc.country || 'your country'}</b><span>This is how others see you. No name, no sign-up.</span></div>
+        <div className="pr-av"><RosetteEmblem size={48} /></div>
+        <div className="pr-t"><b>Someone in {loc.country || 'your country'}</b><span>This is how others see you. Your identity stays private.</span></div>
         <div className="pr-tag">Your duas stay anonymous. Only your country is ever shown.</div>
       </section>
 
@@ -95,16 +135,26 @@ export default function You({ loc, setLoc, theme, setTheme, say }) {
           <div><div className="pr-gl">Your settings</div>
             <div className="pr-card pr-rows">
               <Row icon="pin" title="Your city" sub="Iftar times come from here" value={loc.city || loc.country} onClick={() => { setQ(''); setOpen('city'); }} />
-              <Row icon="moon" title="Appearance">
+              <Row icon={theme === 'light' ? 'sun' : 'moon'} title="Appearance">
                 <span className="pr-seg">
                   <button className={theme === 'light' ? 'on' : ''} onClick={() => setTheme('light')}>Light</button>
                   <button className={theme === 'dark' ? 'on' : ''} onClick={() => setTheme('dark')}>Dark</button>
                 </span>
               </Row>
+              {setSfx && (
+                <Row icon="sound" title="Sounds" sub="Soft taps and the Āmīn seal">
+                  <Switch on={sfx} set={setSfx} label="Sounds" />
+                </Row>
+              )}
+              {setBreeze && (
+                <Row icon="wave" title="Background humming" sub="Soft voices, no instruments">
+                  <Switch on={breeze} set={setBreeze} label="Background humming" />
+                </Row>
+              )}
             </div>
           </div>
 
-          <div><div className="pr-gl">Circles</div>
+          <div data-tour="circles"><div className="pr-gl">Circles</div>
             <div className="pr-card pr-rows">
               {circles.map((c) => <Row key={c.code} icon="people" title={c.name} sub={people(c.members)} onClick={() => { setCircle(c); setOpen('circle'); }} />)}
               <Row icon="plus" add title="Make or join a circle" sub="A private group whose duas you see first" onClick={() => setOpen('new')} />
@@ -124,6 +174,15 @@ export default function You({ loc, setLoc, theme, setTheme, say }) {
               <Row icon="share" title="Share Tazki" onClick={shareApp} />
               <Row icon="info" title="How Tazki works" onClick={() => setOpen('how')} />
               <Row icon="shield" title="Privacy and safety" sub="Anonymous duas, reports, what we keep" onClick={() => setOpen('privacy')} />
+            </div>
+          </div>
+
+          <div><div className="pr-gl">Judge demo</div>
+            <div className="pr-card pr-rows">
+              <Row icon="play" title="Take the tour again" onClick={onTour} />
+              {onJudge && <Row icon="info" title="Judge welcome" onClick={onJudge} />}
+              {onIntro && <Row icon="arch" title="Replay the intro" onClick={onIntro} />}
+              {onLanding && <Row icon="share" title="Open the website" onClick={onLanding} />}
             </div>
           </div>
         </div>
@@ -169,11 +228,18 @@ export default function You({ loc, setLoc, theme, setTheme, say }) {
       {open === 'qadr' && (
         <Sheet title="My Laylat al-Qadr list" onClose={close}>
           <p className="pr-p">{h.lastTen ? 'These are the last ten nights.' : 'Get your duas ready for the last ten nights.'} Saved only on this phone.</p>
-          <ul className="pr-list">
-            {qadr.map((x, k) => (
-              <li key={k}><span>{x}</span><button className="icon-btn" aria-label="Remove" onClick={() => setQadr(qadr.filter((_, j) => j !== k))}><Icon name="close" size={16} /></button></li>
-            ))}
-          </ul>
+          {qadr.length === 0 ? (
+            <div className="pr-qadr-empty">
+              <QadrCrescentIllus size={64} />
+              <p>Keep the people and intentions you never want to forget ready for the last ten nights.</p>
+            </div>
+          ) : (
+            <ul className="pr-list">
+              {qadr.map((x, k) => (
+                <li key={k}><span>{x}</span><button className="icon-btn" aria-label="Remove" onClick={() => setQadr(qadr.filter((_, j) => j !== k))}><Icon name="close" size={16} /></button></li>
+              ))}
+            </ul>
+          )}
           <div className="inline">
             <input className="input" value={item} onChange={(e) => setItem(e.target.value)} placeholder="Add a dua or a person" maxLength={200} onKeyDown={(e) => e.key === 'Enter' && addQ()} />
             <button className="ghost" onClick={addQ}>Add</button>
@@ -184,7 +250,7 @@ export default function You({ loc, setLoc, theme, setTheme, say }) {
       {open === 'how' && (
         <Sheet title="How Tazki works" onClose={close}>
           <ol className="pr-steps">
-            <li><b>Ask for a dua.</b> Write what is on your heart. No name, no sign-up.</li>
+            <li><b>Ask for a dua.</b> Write what is on your heart. Your name is never shown publicly.</li>
             <li><b>People pray for you.</b> Muslims see your dua before their iftar, as the sun sets in their city, and make dua for you.</li>
             <li><b>Pray for others.</b> Before your own iftar, make dua for a few people. Your circle’s duas come first.</li>
           </ol>
@@ -194,10 +260,10 @@ export default function You({ loc, setLoc, theme, setTheme, say }) {
       {open === 'privacy' && (
         <Sheet title="Privacy and safety" onClose={close}>
           <ul className="pr-steps">
-            <li>Your duas are anonymous. We never show names or exact places, only your country.</li>
-            <li>Duas with phone numbers, emails or links are not allowed.</li>
-            <li>Anyone can report a dua. Three reports hide it.</li>
-            <li>Your Laylat al-Qadr list stays on this phone and is never sent to us.</li>
+            <li><b>Publicly anonymous, account-backed:</b> Real users sign in to sync duas and family circles across devices and prevent spam, while strangers only ever see your country. (Sign-in is bypassed in this judge demo.)</li>
+            <li><b>Built-in abuse protection:</b> Rate limits per account, automatic blocking of phone numbers, emails, links, and social handles, plus AI/content filtering.</li>
+            <li><b>Community moderation:</b> Anyone can report a dua; three reports automatically hide it from the wave.</li>
+            <li><b>Private by default:</b> Your Laylat al-Qadr list stays on your device and is never shared.</li>
           </ul>
         </Sheet>
       )}

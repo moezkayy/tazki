@@ -95,3 +95,114 @@
 [data-look="night"] .iw-city { font-weight: 600; letter-spacing: -.02em; }
 [data-look="night"] .iw-next .bar { background: var(--hair); height: 8px; }
 [data-look="night"] .iw-next .bar i { background: linear-gradient(90deg, #FFCB7D, #F6B75B, #E9A043); box-shadow: 0 0 10px rgba(246, 183, 91, .6); }
+
+/* ---------- Night look overrides for polished cards, seals, quiet states & Ask preview ---------- */
+[data-look="night"] :is(.my-empty, .my-wait-card, .pr-qadr-empty) {
+  background: linear-gradient(180deg, var(--card-top), var(--card));
+  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 1px var(--glass-line), 0 18px 40px -18px var(--shadow);
+}
+[data-look="night"] :is(.cy-seal, .my-seal, .pr-av) {
+  background: radial-gradient(circle at 32% 28%, #FFE0A6, #F6B75B 48%, #D98A2B 95%);
+  color: #1B1206;
+  box-shadow: inset 0 2px 4px rgba(255, 250, 236, .65), inset 0 -4px 8px rgba(80, 42, 8, .32), 0 0 0 2px rgba(246, 183, 91, .28), 0 12px 24px -8px rgba(2, 4, 14, .55);
+}
+[data-look="night"] .pr-me {
+  background: radial-gradient(60% 140% at 0% 50%, rgba(246, 183, 91, .14), transparent 70%), linear-gradient(180deg, var(--card-top), var(--card));
+}
+[data-look="night"] .dh-iftar.dh-phase-golden {
+  background: radial-gradient(75% 130% at 8% 50%, rgba(246, 160, 80, .18), transparent 68%), linear-gradient(180deg, var(--card-top), var(--card));
+}
+[data-look="night"] .dh-iftar.dh-phase-iftar {
+  background: radial-gradient(80% 140% at 8% 50%, rgba(246, 183, 91, .26), transparent 70%), linear-gradient(180deg, var(--card-top), var(--card));
+}
+[data-look="night"] .dh-iftar.dh-phase-night {
+  background: radial-gradient(75% 130% at 8% 50%, rgba(120, 110, 200, .18), transparent 68%), linear-gradient(180deg, var(--card-top), var(--card));
+}
+[data-look="night"] .ak-note {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .45), transparent 32%), linear-gradient(180deg, #FFF7EB, #F5E6CE);
+  color: #0F172A;
+}
+[data-look="night"] .ak-note-head b, [data-look="night"] .ak-note blockquote { color: #0F172A; }
+[data-look="night"] .ak-note-head span { color: #4A5268; }
+[data-look="night"] .ak-note-stamp { color: #C2741E; border-color: rgba(212, 134, 42, .55); }
+[data-look="night"] .ak-from { color: #6A6E80; }
+[data-look="night"] .cy-float { color: #FFC877; filter: drop-shadow(0 0 10px rgba(246, 183, 91, .85)); }
+
+/* Living, GPU-composited drifting twilight sky gradient (visibly alive, silky 60fps, zero JS loop) */
+#root { position: relative; z-index: 1; }
+.app, .ln, .ob { position: relative; z-index: 1; }
+.tz-sky {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+}
+.tz-sky i {
+  position: absolute; border-radius: 50%; will-change: transform;
+}
+.tz-sky i:nth-child(1) {
+  width: 72vmax; height: 52vmax; left: -18vmax; bottom: -20vmax;
+  background: radial-gradient(circle, rgba(246, 162, 72, .48) 0%, rgba(246, 183, 91, .2) 48%, transparent 74%);
+  animation: tz-drift-a 12s ease-in-out infinite alternate;
+}
+.tz-sky i:nth-child(2) {
+  width: 66vmax; height: 56vmax; right: -20vmax; top: -18vmax;
+  background: radial-gradient(circle, rgba(124, 110, 232, .42) 0%, rgba(92, 96, 198, .16) 50%, transparent 74%);
+  animation: tz-drift-b 15s ease-in-out infinite alternate;
+}
+.tz-sky i:nth-child(3) {
+  width: 56vmax; height: 46vmax; left: 18vmax; top: 14vmax;
+  background: radial-gradient(circle, rgba(255, 198, 120, .28) 0%, rgba(246, 160, 120, .1) 50%, transparent 72%);
+  animation: tz-drift-c 18s ease-in-out infinite alternate;
+}
+html[data-theme="light"] .tz-sky i:nth-child(1) {
+  background: radial-gradient(circle, rgba(255, 166, 74, .58) 0%, rgba(252, 198, 134, .28) 48%, transparent 74%);
+}
+html[data-theme="light"] .tz-sky i:nth-child(2) {
+  background: radial-gradient(circle, rgba(148, 158, 248, .5) 0%, rgba(212, 186, 242, .24) 50%, transparent 74%);
+}
+html[data-theme="light"] .tz-sky i:nth-child(3) {
+  background: radial-gradient(circle, rgba(248, 152, 174, .46) 0%, rgba(255, 206, 166, .22) 50%, transparent 72%);
+}
+@keyframes tz-drift-a {
+  0%   { transform: translate3d(-4vw, 4vh, 0) scale(.96); }
+  50%  { transform: translate3d(18vw, -10vh, 0) scale(1.16); }
+  100% { transform: translate3d(34vw, 2vh, 0) scale(1.04); }
+}
+@keyframes tz-drift-b {
+  0%   { transform: translate3d(4vw, -4vh, 0) scale(1.02); }
+  50%  { transform: translate3d(-18vw, 14vh, 0) scale(1.18); }
+  100% { transform: translate3d(-32vw, 2vh, 0) scale(.95); }
+}
+@keyframes tz-drift-c {
+  0%   { transform: translate3d(-14vw, -8vh, 0) scale(.92); }
+  50%  { transform: translate3d(14vw, 12vh, 0) scale(1.15); }
+  100% { transform: translate3d(-4vw, 18vh, 0) scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tz-sky i { animation: none !important; }
+}
+
+/* ---------- Mobile simplification vs Desktop richness ---------- */
+@media (max-width: 759px) {
+  /* Keep mobile Home focused and serene: desktop shows the extended LiveActivity panel */
+  .dh .la { display: none; }
+  .dh-title { font-size: 36px; line-height: 1.08; }
+  .dh-lead { font-size: 14.5px; line-height: 1.48; }
+  .dh-action { padding: 14px 15px; }
+  .dh-received { font-size: 13.5px; padding: 10px 14px; }
+
+  /* Smooth thumb-scrollable Iftar city arches on mobile instead of squishing 7 columns */
+  .iw-row {
+    display: flex !important; overflow-x: auto; gap: 10px; padding-bottom: 6px;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .iw-row::-webkit-scrollbar { display: none; }
+  .iw-arch { flex: 0 0 84px; scroll-snap-align: center; }
+
+  /* On Ask screen, simplify mobile by hiding the desktop-only live parchment preview card */
+  .ak-right > .surface:nth-of-type(2) { display: none; }
+  .ak-send { min-height: 54px; }
+
+  /* Generous bottom scroll clearance so bottom cards never sit under the floating tab bar */
+  .screen { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+  .theme-toggle { gap: 4px; }
+}

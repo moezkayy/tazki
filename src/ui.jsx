@@ -11,6 +11,19 @@ export function useNow(ms = 30000) {
   return now;
 }
 
+// Phones get their own layouts (Home, Ask). Matches the 759px breakpoint used in mobile.css.
+const PHONE_Q = '(max-width: 759px)';
+export function useIsPhone() {
+  const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia(PHONE_Q).matches);
+  useEffect(() => {
+    const m = window.matchMedia(PHONE_Q);
+    const on = () => setPhone(m.matches);
+    m.addEventListener('change', on);
+    return () => m.removeEventListener('change', on);
+  }, []);
+  return phone;
+}
+
 export function Icon({ name, size = 22 }) {
   const p = {
     home: <path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z" />,

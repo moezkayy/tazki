@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tazki · phone mockups (Home + Ask)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #2a2d3a; color: #eee; }
+  .page-head { max-width: 1400px; margin: 0 auto; padding: 28px 28px 8px; display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; }
+  .page-head h1 { margin: 0; font-size: 22px; font-weight: 700; }
+  .page-head p { margin: 6px 0 0; color: #b9bccb; font-size: 14px; max-width: 760px; line-height: 1.5; }
+  .seg { display: inline-flex; background: #1c1f2a; border-radius: 999px; padding: 4px; }
+  .seg button { border: 0; background: none; color: #b9bccb; font: inherit; font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+  .seg button.on { background: #F6B75B; color: #1B1206; }
+  .group { max-width: 1400px; margin: 0 auto; padding: 18px 28px 6px; }
+  .group > h2 { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6B75B; }
+  .group > p { margin: 0 0 16px; color: #b9bccb; font-size: 13.5px; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .cell { width: 390px; }
+  .cap { margin: 12px 4px 0; font-size: 13px; line-height: 1.5; color: #c9ccda; }
+  .cap b { color: #fff; }
+
+  /* ---------- phone ---------- */
+  .ph { --amber: #F6B75B; --amber-hi: #FFCB7D; --amber-lo: #E9A043;
+    position: relative; width: 390px; height: 844px; border-radius: 44px; overflow: hidden;
+    box-shadow: 0 0 0 10px #0d0f16, 0 0 0 11px #3a3e4d, 0 30px 60px -20px rgba(0,0,0,.6);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); display: flex; flex-direction: column; }
+  body[data-t="light"] .ph { --ink: #0F172A; --muted: #4B5568; --faint: #6B7385; --hair: rgba(15,23,42,.09);
+    --card: rgba(255,255,255,.66); --card-solid: #FFFBF4; --edge: rgba(255,255,255,.95); --accent: #A85F12; --sheet: #FFFBF4;
+    --tabbar: rgba(255,251,244,.94); --dim: rgba(15,23,42,.38); --glass-btn: rgba(255,255,255,.78);
+    background: linear-gradient(180deg, #E7E3F7 0%, #F3E6EE 45%, #FBE5CC 100%); }
+  body[data-t="night"] .ph { --ink: #F8E7C6; --muted: rgba(248,231,198,.74); --faint: rgba(248,231,198,.55); --hair: rgba(248,231,198,.1);
+    --card: rgba(255,255,255,.06); --card-solid: #151B3A; --edge: rgba(255,255,255,.12); --accent: #F6B75B; --sheet: #141A38;
+    --tabbar: rgba(16,21,48,.94); --dim: rgba(2,4,14,.6); --glass-btn: rgba(255,255,255,.08);
+    background: radial-gradient(120% 50% at 50% 108%, rgba(246,183,91,.28), transparent 60%), linear-gradient(180deg, #0B1026 0%, #141A3F 100%); }
+
+  .status { height: 50px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 6px 30px 0 34px; font-size: 15px; font-weight: 600; }
+  .status i { display: inline-block; width: 26px; height: 12px; border-radius: 4px; border: 1.5px solid currentColor; opacity: .8; position: relative; }
+  .status i::after { content: ''; position: absolute; inset: 1.5px 5px 1.5px 1.5px; background: currentColor; border-radius: 2px; }
+  .body { flex: 1; overflow: hidden; padding: 0 18px; display: flex; flex-direction: column; }
+
+  .glass { background: var(--card); border-radius: 22px; box-shadow: inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 14px 30px -20px rgba(15,23,42,.35);
+    -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
+
+  /* top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 10px; }
+  .wm { display: flex; align-items: center; gap: 8px; }
+  .wm svg { width: 28px; height: 16px; color: var(--amber); }
+  .wm span { font-family: 'Fraunces', Georgia, serif; font-size: 25px; font-weight: 500; letter-spacing: -.01em; }
+  .ibtn { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--glass-btn); box-shadow: 0 0 0 1px var(--hair); color: var(--ink); }
+  .ibtn svg { width: 18px; height: 18px; }
+  .top-r { display: flex; gap: 8px; }
+
+  /* home */
+  .hello { margin: 2px 0 14px; font-size: 15.5px; line-height: 1.45; color: var(--muted); }
+  .iftar { display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
+  .moon { width: 46px; height: 46px; border-radius: 50%; flex: none; display: grid; place-items: center; background: linear-gradient(180deg, #1E2654, #0B1026); color: #F6B75B; box-shadow: 0 0 0 1px rgba(246,183,91,.35); }
+  .moon svg { width: 22px; height: 22px; }
+  .iftar .t { flex: 1; }
+  .iftar small { display: block; font-size: 13.5px; color: var(--muted); font-weight: 500; }
+  .iftar b { display: block; font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+  .iftar .in { text-align: right; font-size: 14px; color: var(--accent); font-weight: 600; line-height: 1.35; }
+  .iftar .in span { display: block; color: var(--muted); font-weight: 500; font-size: 12.5px; }
+
+  .amin { margin-top: 12px; display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 14px; }
+  .seal { width: 50px; height: 50px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #6B4310; font-size: 10.5px; font-weight: 700; letter-spacing: .02em;
+    background: radial-gradient(circle at 35% 30%, #FFE2A8, #F6B75B 55%, #D9902F); box-shadow: inset 0 0 0 3px rgba(255,255,255,.35), inset 0 0 0 4px rgba(150,90,20,.25), 0 6px 14px -6px rgba(200,120,30,.7); }
+  .amin .t { flex: 1; }
+  .amin b { display: block; font-size: 17px; line-height: 1.3; font-weight: 700; }
+  .amin span { font-size: 13.5px; color: var(--muted); }
+  .chev { color: var(--faint); width: 18px; height: 18px; flex: none; }
+
+  .actions { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .big { display: flex; align-items: center; gap: 14px; padding: 26px 18px; border-radius: 24px; text-align: left; }
+  .big .ic { width: 48px; height: 48px; border-radius: 16px; flex: none; display: grid; place-items: center; }
+  .big .ic svg { width: 26px; height: 26px; }
+  .big .t { flex: 1; }
+  .big b { display: block; font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
+  .big span { display: block; margin-top: 2px; font-size: 14px; }
+  .big.ask { color: #1B1206; background: linear-gradient(180deg, var(--amber-hi), var(--amber) 55%, var(--amber-lo)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 16px 30px -16px rgba(233,160,67,.9); }
+  .big.ask .ic { background: rgba(255,255,255,.35); }
+  .big.ask span { color: rgba(27,18,6,.72); }
+  .big.pray .ic { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--accent); }
+  .big.pray span { color: var(--muted); }
+  .big .arr { width: 22px; height: 22px; flex: none; opacity: .7; }
+
+  .live { margin-top: auto; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; padding: 4px 4px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #E9A043; box-shadow: 0 0 0 5px rgba(233,160,67,.18); flex: none; }
+  .live p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .live p b { color: var(--ink); font-weight: 600; }
+
+  /* tab bar */
+  .tabbar { flex: none; margin: 0 14px 26px; height: 64px; border-radius: 24px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px; gap: 4px;
+    background: var(--tabbar); box-shadow: inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 16px 30px -14px rgba(15,23,42,.35); }
+  .tabbar div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11.5px; font-weight: 600; color: var(--faint); border-radius: 18px; }
+  .tabbar div svg { width: 21px; height: 21px; }
+  .tabbar div.on { color: var(--accent); background: color-mix(in srgb, var(--amber) 16%, transparent); }
+
+  /* ask flow chrome */
+  .flowtop { display: flex; align-items: center; gap: 10px; padding: 2px 0 6px; }
+  .flowtop .ttl { flex: 1; text-align: center; font-size: 16px; font-weight: 700; }
+  .flowtop .ibtn { background: none; box-shadow: none; }
+  .bar { height: 5px; border-radius: 99px; background: var(--hair); margin: 4px 2px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 99px; background: var(--amber); }
+  .stepno { margin: 18px 2px 4px; font-size: 13px; font-weight: 600; color: var(--accent); }
+  .q { margin: 0 2px; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+  .qs { margin: 8px 2px 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+
+  .opts { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .opt { display: flex; align-items: center; gap: 12px; padding: 0 16px; height: 54px; border-radius: 16px; font-size: 17px; font-weight: 600; }
+  .opt .r { margin-left: auto; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--hair); }
+  .opt.on { box-shadow: inset 0 0 0 2px var(--amber), 0 10px 20px -16px rgba(233,160,67,.9); }
+  .opt.on .r { box-shadow: inset 0 0 0 2px var(--amber); background: radial-gradient(circle, var(--amber) 0 5px, transparent 6px); }
+  .name { margin: 10px 0 0; }
+  .name label { display: block; font-size: 13.5px; color: var(--muted); margin: 0 4px 6px; font-weight: 500; }
+  .input { height: 52px; border-radius: 16px; padding: 0 16px; display: flex; align-items: center; font-size: 17px; color: var(--faint); }
+
+  .grid { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { height: 92px; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; font-size: 16px; font-weight: 600; }
+  .tile svg { width: 24px; height: 24px; color: var(--accent); }
+  .tile.on { box-shadow: inset 0 0 0 2px var(--amber), 0 10px 20px -16px rgba(233,160,67,.9); background: color-mix(in srgb, var(--amber) 14%, var(--card)); }
+
+  .dua { margin-top: 16px; padding: 20px 18px 14px; border-radius: 22px; }
+  .dua p { margin: 0; font-size: 22px; line-height: 1.42; font-weight: 500; }
+  .dua .tools { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--hair); display: flex; align-items: center; gap: 8px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--hair); }
+  .pill svg { width: 15px; height: 15px; }
+  .dua .n { margin-left: auto; font-size: 13px; color: var(--faint); }
+  .safe { margin: 10px 4px 0; font-size: 13.5px; color: #4E7A62; display: flex; gap: 6px; align-items: center; }
+  body[data-t="night"] .safe { color: #8DB89F; }
+
+  .spacer { flex: 1; }
+  .foot { flex: none; padding: 12px 18px 30px; display: flex; flex-direction: column; gap: 10px;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--card-solid) 70%, transparent) 30%); }
+  .to { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; }
+  .to svg.g { width: 22px; height: 22px; color: var(--accent); flex: none; }
+  .to .t { flex: 1; font-size: 15px; font-weight: 600; }
+  .to .t small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .to .chg { font-size: 14px; color: var(--accent); font-weight: 700; }
+  .cta { height: 58px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; font-weight: 700; color: #1B1206;
+    background: linear-gradient(180deg, var(--amber-hi), var(--amber) 55%, var(--amber-lo)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 14px 26px -14px rgba(233,160,67,.9); }
+  .cta svg { width: 20px; height: 20px; }
+  .cta.off { opacity: .45; }
+  .ghost { height: 52px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 16.5px; font-weight: 700; color: var(--ink); background: var(--glass-btn); box-shadow: inset 0 0 0 1px var(--hair); }
+
+  /* sheet */
+  .dim { position: absolute; inset: 0; background: var(--dim); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sheet); border-radius: 28px 28px 0 0; padding: 10px 18px 30px; box-shadow: 0 -20px 40px -20px rgba(0,0,0,.4); }
+  .grab { width: 40px; height: 5px; border-radius: 99px; background: var(--hair); margin: 0 auto 14px; box-shadow: inset 0 0 0 10px rgba(127,127,127,.25); }
+  .sheet h3 { margin: 0 4px; font-size: 21px; font-weight: 700; }
+  .sheet .qs { margin: 4px 4px 12px; font-size: 14px; }
+  .srow { display: flex; align-items: center; gap: 12px; padding: 11px 6px; border-bottom: 1px solid var(--hair); }
+  .srow:last-child { border-bottom: 0; }
+  .srow .ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; color: var(--accent); background: color-mix(in srgb, var(--amber) 15%, transparent); flex: none; }
+  .srow .ic svg { width: 19px; height: 19px; }
+  .srow .t { flex: 1; font-size: 16px; font-weight: 600; }
+  .srow .t small { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .srow .r { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--hair); flex: none; }
+  .srow.on .r { box-shadow: inset 0 0 0 2px var(--amber); background: radial-gradient(circle, var(--amber) 0 5px, transparent 6px); }
+
+  /* sent */
+  .sent { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10px; }
+  .sent .seal { width: 92px; height: 92px; font-size: 15px; }
+  .sent h2 { margin: 22px 0 8px; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+  .sent p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 30ch; }
+  .sent .quote { margin-top: 22px; padding: 16px 18px; border-radius: 18px; font-size: 16px; line-height: 1.45; text-align: left; width: 100%; }
+  .sent .quote small { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body data-t="light">
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="arch" viewBox="0 0 46 26"><path d="M3 25V19C3 12 12 9 17 6C20 4 22 2.5 23 1C24 2.5 26 4 29 6C34 9 43 12 43 19V25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="spk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></g></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></g></symbol>
+    <symbol id="hands" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3.5-2-6-4.6-6-8.5V7.5a1.5 1.5 0 0 1 3 0V12"/><path d="M12 21c3.5-2 6-4.6 6-8.5V7.5a1.5 1.5 0 0 0-3 0V12"/><path d="M9 6V4.5a1.5 1.5 0 0 1 3 0V12M15 6V4.5a1.5 1.5 0 0 0-3 0"/></g></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20h-5v-5.5H9V20H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3"/></g></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.4 3.6 8.5s-1 5.9-3.6 8.5M12 3.5C9.4 6.1 8.4 8.9 8.4 12s1 5.9 3.6 8.5"/></g></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></g></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+    <symbol id="ppl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6S13.9 16 14.5 19M14.8 14.8c2.6-.3 4.9.9 5.7 4.2"/></g></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></g></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></g></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></g></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <!-- need icons -->
+    <symbol id="n-health" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/><path d="M12 10.5v5M9.5 13h5" stroke-linecap="round"/></g></symbol>
+    <symbol id="n-worry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 14c3-3 6 3 9 0s6 3 9 0"/><path d="M3 9c3-3 6 3 9 0s6 3 9 0"/></g></symbol>
+    <symbol id="n-forgive" viewBox="0 0 24 24"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.5l-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="n-work" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+    <symbol id="n-family" viewBox="0 0 24 24"><use href="#ppl"/></symbol>
+    <symbol id="n-guide" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></g></symbol>
+    <symbol id="n-provision" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M12 10c0-3 2-5.5 6-5.5 0 3.5-2.5 5.5-6 5.5zM12 13c0-2.5-1.7-4.5-5-4.5 0 3 2 4.5 5 4.5z"/></g></symbol>
+    <symbol id="n-other" viewBox="0 0 24 24"><use href="#pen"/></symbol>
+  </defs>
+</svg>
+
+<div class="page-head">
+  <div>
+    <h1>Tazki on phones: Home and Ask for a dua</h1>
+    <p>Mockups only. The app is unchanged. This is a phone layout of its own, not the desktop page squeezed in. Desktop stays as it is. Use the switch to see both themes.</p>
+  </div>
+  <div class="seg" id="seg"><button data-t="light" class="on">Light</button><button data-t="night">Night</button></div>
+</div>
+
+<!-- ================= HOME ================= -->
+<section class="group">
+  <h2>1 · Home</h2>
+  <p>One screen, no scrolling. Your iftar, who prayed for you, then the two big actions.</p>
+  <div class="row">
+    <div class="cell">
+      <div class="ph">
+        <div class="status"><span>16:34</span><i></i></div>
+        <div class="body">
+          <div class="top">
+            <div class="wm"><svg><use href="#arch"/></svg><span>tazki</span></div>
+            <div class="top-r"><div class="ibtn"><svg><use href="#spk"/></svg></div><div class="ibtn"><svg><use href="#moon"/></svg></div></div>
+          </div>
+          <p class="hello">Ask Muslims around the world to make dua for you, and make dua for them before your iftar.</p>
+
+          <div class="glass iftar">
+            <div class="moon"><svg><use href="#moon"/></svg></div>
+            <div class="t"><small>Your iftar in Makkah</small><b>17:44</b></div>
+            <div class="in">in 1 h 10 min<span>Maghrib</span></div>
+          </div>
+
+          <div class="glass amin">
+            <div class="seal">Āmīn</div>
+            <div class="t"><b>14 people prayed for your dua</b><span>From 14 countries</span></div>
+            <svg class="chev"><use href="#chev"/></svg>
+          </div>
+
+          <div class="actions">
+            <div class="big ask">
+              <div class="ic"><svg><use href="#pen"/></svg></div>
+              <div class="t"><b>Ask for a dua</b><span>Write what is on your heart</span></div>
+              <svg class="arr"><use href="#arr"/></svg>
+            </div>
+            <div class="big pray glass">
+              <div class="ic"><svg><use href="#hands"/></svg></div>
+              <div class="t"><b>Pray for someone</b><span>32 people are waiting for a dua</span></div>
+              <svg class="arr"><use href="#arr"/></svg>
+            </div>
+          </div>
+
+          <div class="live">
+            <span class="dot"></span>
+            <p>Breaking fast now in <b>Rabat, Morocco</b>. Next: Casablanca in 3 min.</p>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="on"><svg><use href="#home"/></svg>Home</div>
+          <div><svg><use href="#heart"/></svg>My duas</div>
+          <div><svg><use href="#user"/></svg>Profile</div>
+        </div>
+      </div>
+      <p class="cap"><b>What changed:</b> the two actions are full-width and come first. The Āmīn count is a real card. The row of arches becomes one plain "breaking fast now" line (the arches stay on desktop). Three equal tabs with a solid bar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ASK ================= -->
+<section class="group">
+  <h2>2 · Ask for a dua</h2>
+  <p>A full-screen flow, one question per screen. Back arrow, close, progress bar, fixed button at the bottom. No tab bar while asking.</p>
+  <div class="row">
+
+    <!-- step 1 -->
+    <div class="cell">
+      <div class="ph">
+        <div class="status"><span>16:34</span><i></i></div>
+        <div class="body">
+          <div class="flowtop"><div class="ibtn"><svg><use href="#x"/></svg></div><div class="ttl">Ask for a dua</div><div class="ibtn" style="visibility:hidden"></div></div>
+          <div class="bar"><i style="width:33%"></i></div>
+          <p class="stepno">Step 1 of 3</p>
+          <h2 class="q">Who is the dua for?</h2>
+          <div class="opts">
+            <div class="opt glass">Me<span class="r"></span></div>
+            <div class="opt glass on">My mother<span class="r"></span></div>
+            <div class="opt glass">My father<span class="r"></span></div>
+            <div class="opt glass">My child<span class="r"></span></div>
+            <div class="opt glass">My family<span class="r"></span></div>
+            <div class="opt glass">Someone else<span class="r"></span></div>
+          </div>
+          <div class="name">
+            <label>Her first name (optional)</label>
+            <div class="input glass">e.g. Amina</div>
+          </div>
+        </div>
+        <div class="foot"><div class="cta">Next</div></div>
+      </div>
+      <p class="cap"><b>Step 1.</b> Big rows instead of a sideways-scrolling chip strip. The name field is a normal height (today it's a 260px box).</p>
+    </div>
+
+    <!-- step 2 -->
+    <div class="cell">
+      <div class="ph">
+        <div class="status"><span>16:34</span><i></i></div>
+        <div class="body">
+          <div class="flowtop"><div class="ibtn"><svg><use href="#back"/></svg></div><div class="ttl">Ask for a dua</div><div class="ibtn"><svg><use href="#x"/></svg></div></div>
+          <div class="bar"><i style="width:66%"></i></div>
+          <p class="stepno">Step 2 of 3</p>
+          <h2 class="q">What does she need?</h2>
+          <p class="qs">Pick one. We'll write a dua you can change.</p>
+          <div class="grid">
+            <div class="tile glass on"><svg><use href="#n-health"/></svg>Health</div>
+            <div class="tile glass"><svg><use href="#n-worry"/></svg>Ease from worry</div>
+            <div class="tile glass"><svg><use href="#n-forgive"/></svg>Forgiveness</div>
+            <div class="tile glass"><svg><use href="#n-work"/></svg>Work &amp; study</div>
+            <div class="tile glass"><svg><use href="#n-family"/></svg>Family</div>
+            <div class="tile glass"><svg><use href="#n-guide"/></svg>Guidance</div>
+            <div class="tile glass"><svg><use href="#n-provision"/></svg>Provision</div>
+            <div class="tile glass"><svg><use href="#n-other"/></svg>I'll write my own</div>
+          </div>
+        </div>
+        <div class="foot"><div class="cta">Next</div></div>
+      </div>
+      <p class="cap"><b>Step 2.</b> A 2-column grid you can see at once, no sideways scrolling. "I'll write my own" replaces the "Help me write / In my own words" switch.</p>
+    </div>
+
+    <!-- step 3 -->
+    <div class="cell">
+      <div class="ph">
+        <div class="status"><span>16:34</span><i></i></div>
+        <div class="body">
+          <div class="flowtop"><div class="ibtn"><svg><use href="#back"/></svg></div><div class="ttl">Ask for a dua</div><div class="ibtn"><svg><use href="#x"/></svg></div></div>
+          <div class="bar"><i style="width:100%"></i></div>
+          <p class="stepno">Step 3 of 3</p>
+          <h2 class="q">Your dua</h2>
+          <p class="qs">We wrote it for you. Change any word.</p>
+          <div class="dua glass">
+            <p>Ya Allah, grant my mother a full and quick recovery, and reward her patience.</p>
+            <div class="tools">
+              <span class="pill"><svg><use href="#refresh"/></svg>Another wording</span>
+              <span class="pill"><svg><use href="#mic"/></svg>Say it</span>
+              <span class="n">77/180</span>
+            </div>
+          </div>
+          <p class="safe"><svg width="15" height="15"><use href="#check"/></svg>Safe to send. Only your country is shown.</p>
+        </div>
+        <div class="foot">
+          <div class="to glass"><svg class="g"><use href="#globe"/></svg><div class="t">To the whole world<small>Muslims everywhere, as the sun sets</small></div><span class="chg">Change</span></div>
+          <div class="cta">Send my dua <svg><use href="#arr"/></svg></div>
+        </div>
+      </div>
+      <p class="cap"><b>Step 3.</b> The dua in large text. Where it goes is one line with "Change", not 7 cards. Send is always visible at the bottom.</p>
+    </div>
+
+    <!-- sheet -->
+    <div class="cell">
+      <div class="ph">
+        <div class="status"><span>16:34</span><i></i></div>
+        <div class="body">
+          <div class="flowtop"><div class="ibtn"><svg><use href="#back"/></svg></div><div class="ttl">Ask for a dua</div><div class="ibtn"><svg><use href="#x"/></svg></div></div>
+          <div class="bar"><i style="width:100%"></i></div>
+          <p class="stepno">Step 3 of 3</p>
+          <h2 class="q">Your dua</h2>
+        </div>
+        <div class="dim"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <h3>Who should see it?</h3>
+          <p class="qs">They'll make dua for you before their iftar.</p>
+          <div class="srow on"><div class="ic"><svg><use href="#globe"/></svg></div><div class="t">The whole world<small>Muslims everywhere, as the sun sets</small></div><span class="r"></span></div>
+          <div class="srow"><div class="ic"><svg><use href="#map"/></svg></div><div class="t">Middle East<small>Next iftar in 1 h 10 min</small></div><span class="r"></span></div>
+          <div class="srow"><div class="ic"><svg><use href="#flag"/></svg></div><div class="t">Saudi Arabia<small>Your country</small></div><span class="r"></span></div>
+          <div class="srow"><div class="ic"><svg><use href="#pin"/></svg></div><div class="t">Makkah<small>Your city · iftar in 1 h 10 min</small></div><span class="r"></span></div>
+          <div class="srow"><div class="ic"><svg><use href="#ppl"/></svg></div><div class="t">Khan family<small>Only my circle</small></div><span class="r"></span></div>
+          <div class="srow"><div class="ic"><svg><use href="#search"/></svg></div><div class="t">Somewhere else<small>Any city, country or region</small></div><svg class="chev"><use href="#chev"/></svg></div>
+        </div>
+      </div>
+      <p class="cap"><b>"Change" opens a sheet</b> from the bottom, like iPhone and Android pickers. Tap a row and it closes.</p>
+    </div>
+
+    <!-- sent -->
+    <div class="cell">
+      <div class="ph">
+        <div class="status"><span>16:35</span><i></i></div>
+        <div class="body">
+          <div class="flowtop"><div class="ibtn" style="visibility:hidden"></div><div class="ttl"></div><div class="ibtn"><svg><use href="#x"/></svg></div></div>
+          <div class="sent">
+            <div class="seal">Āmīn</div>
+            <h2>Your dua is on its way</h2>
+            <p>People in Rabat break their fast in 3 minutes. Each person who prays for it will show in My duas.</p>
+            <div class="quote glass">“Ya Allah, grant my mother a full and quick recovery, and reward her patience.”<small>To the whole world · Health</small></div>
+          </div>
+        </div>
+        <div class="foot">
+          <div class="cta">See my dua</div>
+          <div class="ghost">Pray for someone</div>
+        </div>
+      </div>
+      <p class="cap"><b>After sending.</b> A clear "it worked" screen with the next two steps, instead of jumping straight to My duas.</p>
+    </div>
+
+  </div>
+</section>
+<div style="height:60px"></div>
+
+<script>
+  document.getElementById('seg').addEventListener('click', (e) => {
+    const t = e.target.dataset.t; if (!t) return;
+    document.body.dataset.t = t;
+    document.querySelectorAll('#seg button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
+  });
+</script>
+</body>
+</html>

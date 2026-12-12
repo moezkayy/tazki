@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tazki · Home idea A, card styles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #2a2d3a; color: #eee; }
+  .page-head { max-width: 1400px; margin: 0 auto; padding: 28px 28px 8px; display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; }
+  .page-head h1 { margin: 0; font-size: 22px; font-weight: 700; }
+  .page-head p { margin: 6px 0 0; color: #b9bccb; font-size: 14px; max-width: 760px; line-height: 1.5; }
+  .seg { display: inline-flex; background: #1c1f2a; border-radius: 999px; padding: 4px; }
+  .seg button { border: 0; background: none; color: #b9bccb; font: inherit; font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+  .seg button.on { background: #F6B75B; color: #1B1206; }
+  .group { max-width: 1400px; margin: 0 auto; padding: 18px 28px 6px; }
+  .group > h2 { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #F6B75B; }
+  .group > p { margin: 0 0 16px; color: #b9bccb; font-size: 13.5px; }
+  .row { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  .cell { width: 390px; }
+  .cap { margin: 12px 4px 0; font-size: 13px; line-height: 1.5; color: #c9ccda; }
+  .cap b { color: #fff; }
+
+  /* ---------- phone ---------- */
+  .ph { --amber: #F6B75B; --amber-hi: #FFCB7D; --amber-lo: #E9A043;
+    position: relative; width: 390px; height: 844px; border-radius: 44px; overflow: hidden;
+    box-shadow: 0 0 0 10px #0d0f16, 0 0 0 11px #3a3e4d, 0 30px 60px -20px rgba(0,0,0,.6);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); display: flex; flex-direction: column; }
+  body[data-t="light"] .ph { --ink: #0F172A; --muted: #4B5568; --faint: #6B7385; --hair: rgba(15,23,42,.09);
+    --card: rgba(255,255,255,.66); --card-solid: #FFFBF4; --edge: rgba(255,255,255,.95); --accent: #A85F12; --sheet: #FFFBF4;
+    --tabbar: rgba(255,251,244,.94); --dim: rgba(15,23,42,.38); --glass-btn: rgba(255,255,255,.78);
+    background: linear-gradient(180deg, #E7E3F7 0%, #F3E6EE 45%, #FBE5CC 100%); }
+  body[data-t="night"] .ph { --ink: #F8E7C6; --muted: rgba(248,231,198,.74); --faint: rgba(248,231,198,.55); --hair: rgba(248,231,198,.1);
+    --card: rgba(255,255,255,.06); --card-solid: #151B3A; --edge: rgba(255,255,255,.12); --accent: #F6B75B; --sheet: #141A38;
+    --tabbar: rgba(16,21,48,.94); --dim: rgba(2,4,14,.6); --glass-btn: rgba(255,255,255,.08);
+    background: radial-gradient(120% 50% at 50% 108%, rgba(246,183,91,.28), transparent 60%), linear-gradient(180deg, #0B1026 0%, #141A3F 100%); }
+
+  .status { height: 50px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 6px 30px 0 34px; font-size: 15px; font-weight: 600; }
+  .status i { display: inline-block; width: 26px; height: 12px; border-radius: 4px; border: 1.5px solid currentColor; opacity: .8; position: relative; }
+  .status i::after { content: ''; position: absolute; inset: 1.5px 5px 1.5px 1.5px; background: currentColor; border-radius: 2px; }
+  .body { flex: 1; overflow: hidden; padding: 0 18px; display: flex; flex-direction: column; }
+
+  .glass { background: var(--card); border-radius: 22px; box-shadow: inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 14px 30px -20px rgba(15,23,42,.35);
+    -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
+
+  /* top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 4px 0 10px; }
+  .wm { display: flex; align-items: center; gap: 8px; }
+  .wm svg { width: 28px; height: 16px; color: var(--amber); }
+  .wm span { font-family: 'Fraunces', Georgia, serif; font-size: 25px; font-weight: 500; letter-spacing: -.01em; }
+  .ibtn { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--glass-btn); box-shadow: 0 0 0 1px var(--hair); color: var(--ink); }
+  .ibtn svg { width: 18px; height: 18px; }
+  .top-r { display: flex; gap: 8px; }
+
+  /* home */
+  .hello { margin: 2px 0 14px; font-size: 15.5px; line-height: 1.45; color: var(--muted); }
+  .iftar { display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
+  .moon { width: 46px; height: 46px; border-radius: 50%; flex: none; display: grid; place-items: center; background: linear-gradient(180deg, #1E2654, #0B1026); color: #F6B75B; box-shadow: 0 0 0 1px rgba(246,183,91,.35); }
+  .moon svg { width: 22px; height: 22px; }
+  .iftar .t { flex: 1; }
+  .iftar small { display: block; font-size: 13.5px; color: var(--muted); font-weight: 500; }
+  .iftar b { display: block; font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+  .iftar .in { text-align: right; font-size: 14px; color: var(--accent); font-weight: 600; line-height: 1.35; }
+  .iftar .in span { display: block; color: var(--muted); font-weight: 500; font-size: 12.5px; }
+
+  .amin { margin-top: 12px; display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 14px; }
+  .seal { width: 50px; height: 50px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #6B4310; font-size: 10.5px; font-weight: 700; letter-spacing: .02em;
+    background: radial-gradient(circle at 35% 30%, #FFE2A8, #F6B75B 55%, #D9902F); box-shadow: inset 0 0 0 3px rgba(255,255,255,.35), inset 0 0 0 4px rgba(150,90,20,.25), 0 6px 14px -6px rgba(200,120,30,.7); }
+  .amin .t { flex: 1; }
+  .amin b { display: block; font-size: 17px; line-height: 1.3; font-weight: 700; }
+  .amin span { font-size: 13.5px; color: var(--muted); }
+  .chev { color: var(--faint); width: 18px; height: 18px; flex: none; }
+
+  .actions { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .big { display: flex; align-items: center; gap: 14px; padding: 26px 18px; border-radius: 24px; text-align: left; }
+  .big .ic { width: 48px; height: 48px; border-radius: 16px; flex: none; display: grid; place-items: center; }
+  .big .ic svg { width: 26px; height: 26px; }
+  .big .t { flex: 1; }
+  .big b { display: block; font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
+  .big span { display: block; margin-top: 2px; font-size: 14px; }
+  .big.ask { color: #1B1206; background: linear-gradient(180deg, var(--amber-hi), var(--amber) 55%, var(--amber-lo)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 16px 30px -16px rgba(233,160,67,.9); }
+  .big.ask .ic { background: rgba(255,255,255,.35); }
+  .big.ask span { color: rgba(27,18,6,.72); }
+  .big.pray .ic { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--accent); }
+  .big.pray span { color: var(--muted); }
+  .big .arr { width: 22px; height: 22px; flex: none; opacity: .7; }
+
+  .live { margin-top: auto; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; padding: 4px 4px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #E9A043; box-shadow: 0 0 0 5px rgba(233,160,67,.18); flex: none; }
+  .live p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .live p b { color: var(--ink); font-weight: 600; }
+
+  /* tab bar */
+  .tabbar { flex: none; margin: 0 14px 26px; height: 64px; border-radius: 24px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px; gap: 4px;
+    background: var(--tabbar); box-shadow: inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 16px 30px -14px rgba(15,23,42,.35); }
+  .tabbar div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11.5px; font-weight: 600; color: var(--faint); border-radius: 18px; }
+  .tabbar div svg { width: 21px; height: 21px; }
+  .tabbar div.on { color: var(--accent); background: color-mix(in srgb, var(--amber) 16%, transparent); }
+
+  /* ask flow chrome */
+  .flowtop { display: flex; align-items: center; gap: 10px; padding: 2px 0 6px; }
+  .flowtop .ttl { flex: 1; text-align: center; font-size: 16px; font-weight: 700; }
+  .flowtop .ibtn { background: none; box-shadow: none; }
+  .bar { height: 5px; border-radius: 99px; background: var(--hair); margin: 4px 2px 0; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 99px; background: var(--amber); }
+  .stepno { margin: 18px 2px 4px; font-size: 13px; font-weight: 600; color: var(--accent); }
+  .q { margin: 0 2px; font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+  .qs { margin: 8px 2px 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+
+  .opts { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .opt { display: flex; align-items: center; gap: 12px; padding: 0 16px; height: 54px; border-radius: 16px; font-size: 17px; font-weight: 600; }
+  .opt .r { margin-left: auto; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--hair); }
+  .opt.on { box-shadow: inset 0 0 0 2px var(--amber), 0 10px 20px -16px rgba(233,160,67,.9); }
+  .opt.on .r { box-shadow: inset 0 0 0 2px var(--amber); background: radial-gradient(circle, var(--amber) 0 5px, transparent 6px); }
+  .name { margin: 10px 0 0; }
+  .name label { display: block; font-size: 13.5px; color: var(--muted); margin: 0 4px 6px; font-weight: 500; }
+  .input { height: 52px; border-radius: 16px; padding: 0 16px; display: flex; align-items: center; font-size: 17px; color: var(--faint); }
+
+  .grid { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { height: 92px; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; font-size: 16px; font-weight: 600; }
+  .tile svg { width: 24px; height: 24px; color: var(--accent); }
+  .tile.on { box-shadow: inset 0 0 0 2px var(--amber), 0 10px 20px -16px rgba(233,160,67,.9); background: color-mix(in srgb, var(--amber) 14%, var(--card)); }
+
+  .dua { margin-top: 16px; padding: 20px 18px 14px; border-radius: 22px; }
+  .dua p { margin: 0; font-size: 22px; line-height: 1.42; font-weight: 500; }
+  .dua .tools { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--hair); display: flex; align-items: center; gap: 8px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--hair); }
+  .pill svg { width: 15px; height: 15px; }
+  .dua .n { margin-left: auto; font-size: 13px; color: var(--faint); }
+  .safe { margin: 10px 4px 0; font-size: 13.5px; color: #4E7A62; display: flex; gap: 6px; align-items: center; }
+  body[data-t="night"] .safe { color: #8DB89F; }
+
+  .spacer { flex: 1; }
+  .foot { flex: none; padding: 12px 18px 30px; display: flex; flex-direction: column; gap: 10px;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--card-solid) 70%, transparent) 30%); }
+  .to { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; }
+  .to svg.g { width: 22px; height: 22px; color: var(--accent); flex: none; }
+  .to .t { flex: 1; font-size: 15px; font-weight: 600; }
+  .to .t small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+  .to .chg { font-size: 14px; color: var(--accent); font-weight: 700; }
+  .cta { height: 58px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; font-weight: 700; color: #1B1206;
+    background: linear-gradient(180deg, var(--amber-hi), var(--amber) 55%, var(--amber-lo)); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 14px 26px -14px rgba(233,160,67,.9); }
+  .cta svg { width: 20px; height: 20px; }
+  .cta.off { opacity: .45; }
+  .ghost { height: 52px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 16.5px; font-weight: 700; color: var(--ink); background: var(--glass-btn); box-shadow: inset 0 0 0 1px var(--hair); }
+
+  /* sheet */
+  .dim { position: absolute; inset: 0; background: var(--dim); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sheet); border-radius: 28px 28px 0 0; padding: 10px 18px 30px; box-shadow: 0 -20px 40px -20px rgba(0,0,0,.4); }
+  .grab { width: 40px; height: 5px; border-radius: 99px; background: var(--hair); margin: 0 auto 14px; box-shadow: inset 0 0 0 10px rgba(127,127,127,.25); }
+  .sheet h3 { margin: 0 4px; font-size: 21px; font-weight: 700; }
+  .sheet .qs { margin: 4px 4px 12px; font-size: 14px; }
+  .srow { display: flex; align-items: center; gap: 12px; padding: 11px 6px; border-bottom: 1px solid var(--hair); }
+  .srow:last-child { border-bottom: 0; }
+  .srow .ic { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; color: var(--accent); background: color-mix(in srgb, var(--amber) 15%, transparent); flex: none; }
+  .srow .ic svg { width: 19px; height: 19px; }
+  .srow .t { flex: 1; font-size: 16px; font-weight: 600; }
+  .srow .t small { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .srow .r { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--hair); flex: none; }
+  .srow.on .r { box-shadow: inset 0 0 0 2px var(--amber); background: radial-gradient(circle, var(--amber) 0 5px, transparent 6px); }
+
+  /* sent */
+  .sent { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10px; }
+  .sent .seal { width: 92px; height: 92px; font-size: 15px; }
+  .sent h2 { margin: 22px 0 8px; font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+  .sent p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 30ch; }
+  .sent .quote { margin-top: 22px; padding: 16px 18px; border-radius: 18px; font-size: 16px; line-height: 1.45; text-align: left; width: 100%; }
+  .sent .quote small { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+  .intro-r { max-width: 1400px; margin: 0 auto; padding: 0 28px; }
+  .why { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: #1f2230; color: #c9ccda; font-size: 13px; line-height: 1.55; max-width: 900px; }
+  .why b { color: #fff; }
+  .why table { border-collapse: collapse; margin-top: 8px; width: 100%; }
+  .why td { padding: 6px 8px; border-top: 1px solid #333849; vertical-align: top; }
+  .why td:first-child { color: #8f93a6; white-space: nowrap; }
+  .why s { color: #8f93a6; }
+  .tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; font-size: 11px; background: #3a3e4d; color: #dfe1ea; vertical-align: 2px; }
+
+  /* shared below-card rows */
+  .rowbtn { margin-top: 10px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; }
+  .rowbtn .ic { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; flex: none; color: var(--accent); background: color-mix(in srgb, var(--amber) 16%, transparent); }
+  .rowbtn .ic svg { width: 22px; height: 22px; }
+  .rowbtn .t { flex: 1; }
+  .rowbtn b { display: block; font-size: 16.5px; font-weight: 700; }
+  .rowbtn span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 1px; }
+  .rowbtn .seal { width: 42px; height: 42px; font-size: 9px; }
+  .prog { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+  .prog i { width: 26px; height: 6px; border-radius: 99px; background: currentColor; opacity: .22; }
+  .msg { margin: 0; font-size: 16px; line-height: 1.45; }
+  .msg b { font-weight: 700; }
+  .btn { height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17.5px; font-weight: 700; color: #1B1206;
+    background: linear-gradient(180deg, #FFD08A, #F6B75B 55%, #E9A043); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 12px 24px -12px rgba(233,160,67,.9); }
+  .btn svg { width: 20px; height: 20px; }
+  .btn.dark { background: linear-gradient(180deg, #1E2654, #0B1026); color: #FFD08A; box-shadow: inset 0 0 0 1px rgba(246,183,91,.45), 0 12px 24px -12px rgba(11,16,38,.8); }
+
+  /* ===== V1: sky window ===== */
+  .sw { border-radius: 28px; overflow: hidden; background: var(--card-solid); box-shadow: inset 0 0 0 1px var(--hair), 0 20px 40px -24px rgba(15,23,42,.55); }
+  .sw .sky { position: relative; height: 214px; color: #fff; padding: 18px 20px; }
+  .sw .sky.dusk { background: linear-gradient(180deg, #5B4C9C 0%, #B66C8E 42%, #F09A6B 72%, #FCD08A 100%); }
+  .sw .sky.night { background: linear-gradient(180deg, #070B1E 0%, #141A44 60%, #2B2560 100%); }
+  .sw .sky small { display: block; font-size: 14px; font-weight: 600; opacity: .92; text-shadow: 0 1px 8px rgba(0,0,0,.2); }
+  .sw .sky .cd { margin-top: 4px; font-size: 44px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; text-shadow: 0 2px 14px rgba(60,20,60,.25); }
+  .sw .sky .cd { white-space: nowrap; }
+  .sw .sky .cd span { display: block; margin-top: 4px; font-size: 16px; font-weight: 600; letter-spacing: 0; opacity: .92; }
+  .sw .sun { position: absolute; right: 54px; bottom: 34px; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle, #FFF4D6, #FFD08A 60%, #F6B75B); box-shadow: 0 0 40px 14px rgba(255,208,138,.55); }
+  .sw .cres { position: absolute; right: 50px; top: 30px; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset -9px 4px 0 0 #FFE2A8; transform: rotate(-20deg); filter: drop-shadow(0 0 10px rgba(255,226,168,.6)); }
+  .sw .stars i { position: absolute; width: 2.5px; height: 2.5px; border-radius: 50%; background: #fff; opacity: .8; }
+  .sw .line { position: absolute; left: 0; right: 0; bottom: -1px; height: 64px; color: #2A1D3B; }
+  .sw .sky.night .line { color: #04061A; }
+  .sw .line svg { width: 100%; height: 100%; display: block; }
+  .sw .low { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 14px; }
+  .sw .low .prog { color: var(--muted); }
+
+  /* ===== V2: arch window ===== */
+  .ac { display: flex; flex-direction: column; align-items: center; }
+  .arch { position: relative; width: 100%; height: 300px; border-radius: 180px 180px 26px 26px / 150px 150px 26px 26px; overflow: hidden; color: #fff; text-align: center;
+    box-shadow: inset 0 0 0 2px rgba(246,183,91,.85), 0 0 0 6px color-mix(in srgb, var(--amber) 14%, transparent), 0 24px 44px -24px rgba(15,23,42,.6); }
+  .arch.dusk { background: linear-gradient(180deg, #4E4290 0%, #A9668F 45%, #EE956A 75%, #FBCB85 100%); }
+  .arch.night { background: linear-gradient(180deg, #060A1C 0%, #131942 65%, #28225A 100%); }
+  .arch .in { position: relative; z-index: 1; padding-top: 70px; }
+  .arch small { display: block; font-size: 14px; font-weight: 600; opacity: .92; }
+  .arch .cd { margin-top: 6px; font-size: 50px; font-weight: 700; letter-spacing: -.03em; line-height: 1; text-shadow: 0 2px 16px rgba(60,20,60,.3); }
+  .arch .cd span { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; letter-spacing: 0; opacity: .9; }
+  .arch .sun { position: absolute; left: 50%; bottom: 48px; width: 70px; height: 70px; margin-left: -35px; border-radius: 50%; background: radial-gradient(circle, #FFF4D6, #FFD08A 60%, #F6B75B); box-shadow: 0 0 50px 18px rgba(255,208,138,.5); }
+  .arch .cres { position: absolute; left: 50%; top: 26px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; box-shadow: inset -8px 3px 0 0 #FFE2A8; transform: rotate(-20deg); }
+  .arch .stars i { position: absolute; width: 2.5px; height: 2.5px; border-radius: 50%; background: #fff; opacity: .8; }
+  .arch .line { position: absolute; left: 0; right: 0; bottom: -1px; height: 70px; color: #2A1D3B; }
+  .arch.night .line { color: #04061A; }
+  .arch .line svg { width: 100%; height: 100%; display: block; }
+  .ac .msg { margin-top: 16px; text-align: center; padding: 0 6px; }
+  .ac .btn { margin-top: 14px; width: 100%; }
+  .ac .prog { margin-top: 10px; color: var(--muted); }
+
+  /* ===== V3: sand note ===== */
+  .sn { position: relative; border-radius: 26px; padding: 22px 22px 20px; background: linear-gradient(180deg, #FFFDF8, #F6E7CF); color: #1B1A2E;
+    box-shadow: 0 24px 44px -24px rgba(15,23,42,.5), 0 2px 6px rgba(15,23,42,.08); }
+  .sn::after { content: ''; position: absolute; inset: 8px; border-radius: 19px; border: 1px solid rgba(212,134,42,.28); pointer-events: none; }
+  body[data-t="night"] .sn { background: linear-gradient(180deg, #1A2150, #10153A); color: #F8E7C6; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 24px 44px -24px rgba(0,0,0,.7); }
+  body[data-t="night"] .sn::after { border-color: rgba(246,183,91,.3); }
+  .sn .head { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #8A5414; }
+  body[data-t="night"] .sn .head { color: #F6B75B; }
+  .sn .head svg { width: 20px; height: 20px; }
+  .sn .time { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .sn .time b { font-family: 'Fraunces', Georgia, serif; font-size: 46px; white-space: nowrap; font-weight: 500; letter-spacing: -.02em; line-height: 1; }
+  .sn .time span { font-size: 16px; font-weight: 600; opacity: .75; line-height: 1.3; }
+  .sn .rule { height: 1px; background: currentColor; opacity: .12; margin: 18px 0 16px; }
+  .sn .msg { opacity: .9; }
+  .sn .btn { margin-top: 16px; }
+  .sn .prog { margin-top: 12px; opacity: .7; }
+  .sn .mini-line { position: absolute; right: 18px; top: 16px; width: 120px; height: 34px; color: #C9A56E; opacity: .55; }
+  body[data-t="night"] .sn .mini-line { color: #F6B75B; opacity: .35; }
+
+  body[data-t="night"] .sn .btn.dark { color: #1B1206; background: linear-gradient(180deg, #FFD08A, #F6B75B 55%, #E9A043); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 12px 24px -12px rgba(233,160,67,.9); }
+
+</style>
+</head>
+<body data-t="light">
+
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="arch" viewBox="0 0 46 26"><path d="M3 25V19C3 12 12 9 17 6C20 4 22 2.5 23 1C24 2.5 26 4 29 6C34 9 43 12 43 19V25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="spk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></g></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></g></symbol>
+    <symbol id="hands" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3.5-2-6-4.6-6-8.5V7.5a1.5 1.5 0 0 1 3 0V12"/><path d="M12 21c3.5-2 6-4.6 6-8.5V7.5a1.5 1.5 0 0 0-3 0V12"/><path d="M9 6V4.5a1.5 1.5 0 0 1 3 0V12M15 6V4.5a1.5 1.5 0 0 0-3 0"/></g></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20h-5v-5.5H9V20H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3"/></g></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 3.6 5.4 3.6 8.5s-1 5.9-3.6 8.5M12 3.5C9.4 6.1 8.4 8.9 8.4 12s1 5.9 3.6 8.5"/></g></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></g></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+    <symbol id="ppl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6S13.9 16 14.5 19M14.8 14.8c2.6-.3 4.9.9 5.7 4.2"/></g></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></g></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></g></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></g></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <!-- need icons -->
+    <symbol id="n-health" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/><path d="M12 10.5v5M9.5 13h5" stroke-linecap="round"/></g></symbol>
+    <symbol id="n-worry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 14c3-3 6 3 9 0s6 3 9 0"/><path d="M3 9c3-3 6 3 9 0s6 3 9 0"/></g></symbol>
+    <symbol id="n-forgive" viewBox="0 0 24 24"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.5l-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="n-work" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/></g></symbol>
+    <symbol id="n-family" viewBox="0 0 24 24"><use href="#ppl"/></symbol>
+    <symbol id="n-guide" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></g></symbol>
+    <symbol id="n-provision" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M12 10c0-3 2-5.5 6-5.5 0 3.5-2.5 5.5-6 5.5zM12 13c0-2.5-1.7-4.5-5-4.5 0 3 2 4.5 5 4.5z"/></g></symbol>
+    <symbol id="n-other" viewBox="0 0 24 24"><use href="#pen"/></symbol>
+  </defs>
+</svg>
+
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="skyline" viewBox="0 0 360 70" preserveAspectRatio="xMidYMax slice"><g fill="currentColor">
+<rect x="0" y="62" width="360" height="8"/>
+<rect x="14" y="44" width="70" height="22"/><rect x="36" y="14" width="8" height="40"/><path d="M34 16 L40 2 L46 16Z"/>
+<rect x="104" y="50" width="112" height="16"/><path d="M116 52 Q116 18 160 14 Q204 18 204 52Z"/><rect x="159" y="2" width="2" height="13"/><circle cx="160" cy="2" r="2.2"/>
+<rect x="226" y="8" width="8" height="58"/><path d="M224 10 L230 -6 L236 10Z"/>
+<rect x="244" y="52" width="56" height="14"/><path d="M250 54 Q250 36 272 34 Q294 36 294 54Z"/>
+<rect x="312" y="28" width="7" height="38"/><path d="M310 30 L315.5 16 L321 30Z"/><rect x="300" y="54" width="60" height="12"/>
+</g></symbol></defs></svg>
+<div class="page-head"><div><h1>Home, idea A: 3 card styles and new wording</h1>
+<p>Mockups only, nothing in the app has changed. The same wording is used in all three styles, so you can compare the look on its own. Each style is shown before and after iftar. Use the switch for Light and Night.</p></div>
+<div class="seg" id="seg"><button data-t="light" class="on">Light</button><button data-t="night">Night</button></div></div>
+<div class="intro-r"><div class="why"><b>Wording changes</b>
+<table>
+<tr><td>Countdown</td><td><s>1:10 hours left</s> → <b>1 h 10 min until Maghrib</b> (no clock-style number to decode)</td></tr>
+<tr><td>Before, message</td><td><s>Before you break your fast, make dua for others who asked.</s> → <b>32 people have asked for dua. Make dua for 3 of them before you break your fast.</b> (says who, how many, and why 3)</td></tr>
+<tr><td>Before, button</td><td><s>Pray for 3 people</s> → <b>Make dua for 3 people</b></td></tr>
+<tr><td>Progress</td><td><s>0 of 3 today</s> → <b>0 of 3 done</b></td></tr>
+<tr><td>After, title</td><td><s>Your turn</s> → <b>Iftar mubarak</b> (warm and plain, not a game)</td></tr>
+<tr><td>After, message</td><td><s>Ask for a dua. Muslims across the world will make dua for you as their sun sets.</s> → <b>Now ask for your own dua. Muslims in the cities where the sun sets next will make dua for you.</b></td></tr>
+<tr><td>Rows below</td><td>"Muslims will make dua for you at their iftar" · "14 people prayed for your dua"</td></tr>
+</table></div></div>
+<section class="group"><h2>Style 1 · Sky window <span class="tag">picture of the real sky</span></h2><p>The top of the card is the sky over a mosque skyline: a sunset before iftar, a night sky with a crescent after. The time sits on the sky; the words and button sit below it on a plain card.</p><div class="row">
+<div class="cell"><div class="ph"><div class="status"><span>16:34</span><i></i></div>
+<div class="body">
+<div class="top"><div class="wm"><svg><use href="#arch"/></svg><span>tazki</span></div><div class="top-r"><div class="ibtn"><svg><use href="#spk"/></svg></div><div class="ibtn"><svg><use href="#moon"/></svg></div></div></div><div class="sw"><div class="sky dusk"><div class="sun"></div><small>Iftar in Makkah at 17:44</small><div class="cd">1 h 10 min<span>until Maghrib</span></div><div class="line"><svg><use href="#skyline"/></svg></div></div>
+<div class="low"><p class="msg"><b>32 people</b> have asked for dua. Make dua for 3 of them before you break your fast.</p><div class="btn"><svg><use href="#hands"/></svg>Make dua for 3 people</div><span class="prog"><i></i><i></i><i></i>0 of 3 done</span></div></div><div class="rowbtn glass"><div class="ic"><svg><use href="#pen"/></svg></div><div class="t"><b>Ask for a dua</b><span>Muslims will make dua for you at their iftar</span></div><svg class="chev"><use href="#chev"/></svg></div><div class="rowbtn glass"><div class="seal">Āmīn</div><div class="t"><b>14 people prayed for you</b><span>From 14 countries</span></div><svg class="chev"><use href="#chev"/></svg></div></div><div class="tabbar"><div class="on"><svg><use href="#home"/></svg>Home</div><div><svg><use href="#heart"/></svg>My duas</div><div><svg><use href="#user"/></svg>Profile</div></div></div><p class="cap"><b>Before iftar.</b> The sky shows the hour at a glance. The words and button stay on a plain background, so they are easy to read.</p></div>
+<div class="cell"><div class="ph"><div class="status"><span>18:20</span><i></i></div>
+<div class="body">
+<div class="top"><div class="wm"><svg><use href="#arch"/></svg><span>tazki</span></div><div class="top-r"><div class="ibtn"><svg><use href="#spk"/></svg></div><div class="ibtn"><svg><use href="#moon"/></svg></div></div></div><div class="sw"><div class="sky night"><div class="stars"><i style="left:8%;top:14%"></i><i style="left:22%;top:30%"></i><i style="left:35%;top:10%"></i><i style="left:48%;top:26%"></i><i style="left:62%;top:8%"></i><i style="left:70%;top:34%"></i><i style="left:84%;top:18%"></i><i style="left:92%;top:40%"></i><i style="left:15%;top:46%"></i><i style="left:55%;top:44%"></i></div><div class="cres"></div><small>Maghrib in Makkah was at 17:44</small><div class="cd" style="font-size:38px">Iftar mubarak</div><div class="line"><svg><use href="#skyline"/></svg></div></div>
+<div class="low"><p class="msg">Now ask for your own dua. Muslims in the cities where the sun sets next will make dua for you.</p><div class="btn"><svg><use href="#pen"/></svg>Ask for a dua</div><span class="prog">Next iftar: Casablanca in 3 min</span></div></div><div class="rowbtn glass"><div class="ic"><svg><use href="#hands"/></svg></div><div class="t"><b>Pray for someone</b><span>32 people are still waiting</span></div><svg class="chev"><use href="#chev"/></svg></div><div class="rowbtn glass"><div class="seal">Āmīn</div><div class="t"><b>14 people prayed for you</b><span>From 14 countries</span></div><svg class="chev"><use href="#chev"/></svg></div></div><div class="tabbar"><div class="on"><svg><use href="#home"/></svg>Home</div><div><svg><use href="#heart"/></svg>My duas</div><div><svg><use href="#user"/></svg>Profile</div></div></div><p class="cap"><b>After iftar.</b> Night sky with a crescent. "Iftar mubarak" in big type, then the ask.</p></div>
+</div></section>
+<section class="group"><h2>Style 2 · Arch window <span class="tag">uses the Tazki arch</span></h2><p>The card is shaped like the arch in the Tazki logo, like looking out of a mosque window. The words and button sit under the arch, centred. It is taller, so only one row fits under it.</p><div class="row">
+<div class="cell"><div class="ph"><div class="status"><span>16:34</span><i></i></div>
+<div class="body">
+<div class="top"><div class="wm"><svg><use href="#arch"/></svg><span>tazki</span></div><div class="top-r"><div class="ibtn"><svg><use href="#spk"/></svg></div><div class="ibtn"><svg><use href="#moon"/></svg></div></div></div><div class="ac"><div class="arch dusk"><div class="sun"></div><div class="in"><small>Iftar in Makkah at 17:44</small><div class="cd">1 h 10 min<span>until Maghrib</span></div></div><div class="line"><svg><use href="#skyline"/></svg></div></div>
+<p class="msg"><b>32 people</b> have asked for dua. Make dua for 3 of them before you break your fast.</p><div class="btn"><svg><use href="#hands"/></svg>Make dua for 3 people</div><span class="prog"><i></i><i></i><i></i>0 of 3 done</span></div><div class="rowbtn glass"><div class="ic"><svg><use href="#pen"/></svg></div><div class="t"><b>Ask for a dua</b><span>Muslims will make dua for you at their iftar</span></div><svg class="chev"><use href="#chev"/></svg></div></div><div class="tabbar"><div class="on"><svg><use href="#home"/></svg>Home</div><div><svg><use href="#heart"/></svg>My duas</div><div><svg><use href="#user"/></svg>Profile</div></div></div><p class="cap"><b>Before iftar.</b> The most distinctive of the three, and it ties to the logo. The sun sits in the arch, setting behind the minarets.</p></div>
+<div class="cell"><div class="ph"><div class="status"><span>18:20</span><i></i></div>
+<div class="body">
+<div class="top"><div class="wm"><svg><use href="#arch"/></svg><span>tazki</span></div><div class="top-r"><div class="ibtn"><svg><use href="#spk"/></svg></div><div class="ibtn"><svg><use href="#moon"/></svg></div></div></div><div class="ac"><div class="arch night"><div class="stars"><i style="left:8%;top:14%"></i><i style="left:22%;top:30%"></i><i style="left:35%;top:10%"></i><i style="left:48%;top:26%"></i><i style="left:62%;top:8%"></i><i style="left:70%;top:34%"></i><i style="left:84%;top:18%"></i><i style="left:92%;top:40%"></i><i style="left:15%;top:46%"></i><i style="left:55%;top:44%"></i></div><div class="cres"></div><div class="in"><small>Maghrib in Makkah was at 17:44</small><div class="cd" style="font-size:40px">Iftar mubarak</div></div><div class="line"><svg><use href="#skyline"/></svg></div></div>
+<p class="msg">Now ask for your own dua. Muslims in the cities where the sun sets next will make dua for you.</p><div class="btn"><svg><use href="#pen"/></svg>Ask for a dua</div><span class="prog">Next iftar: Casablanca in 3 min</span></div><div class="rowbtn glass"><div class="ic"><svg><use href="#hands"/></svg></div><div class="t"><b>Pray for someone</b><span>32 people are still waiting</span></div><svg class="chev"><use href="#chev"/></svg></div></div><div class="tabbar"><div class="on"><svg><use href="#home"/></svg>Home</div><div><svg><use href="#heart"/></svg>My duas</div><div><svg><use href="#user"/></svg>Profile</div></div></div><p class="cap"><b>After iftar.</b> The same window at night. Calm, and clearly a different moment from the screen before.</p></div>
+</div></section>
+<section class="group"><h2>Style 3 · Sand note <span class="tag">quietest</span></h2><p>No picture. A warm paper card, like the dua cards in the app, with the time in large serif numbers and a faint skyline in the corner. The button is midnight blue with amber text.</p><div class="row">
+<div class="cell"><div class="ph"><div class="status"><span>16:34</span><i></i></div>
+<div class="body">
+<div class="top"><div class="wm"><svg><use href="#arch"/></svg><span>tazki</span></div><div class="top-r"><div class="ibtn"><svg><use href="#spk"/></svg></div><div class="ibtn"><svg><use href="#moon"/></svg></div></div></div><div class="sn"><svg class="mini-line"><use href="#skyline"/></svg><div class="head"><svg><use href="#moon"/></svg>Iftar in Makkah at 17:44</div>
+<div class="time"><b>1 h 10 min</b><span>until Maghrib</span></div><div class="rule"></div><p class="msg"><b>32 people</b> have asked for dua. Make dua for 3 of them before you break your fast.</p><div class="btn dark"><svg><use href="#hands"/></svg>Make dua for 3 people</div><span class="prog"><i></i><i></i><i></i>0 of 3 done</span></div><div class="rowbtn glass"><div class="ic"><svg><use href="#pen"/></svg></div><div class="t"><b>Ask for a dua</b><span>Muslims will make dua for you at their iftar</span></div><svg class="chev"><use href="#chev"/></svg></div><div class="rowbtn glass"><div class="seal">Āmīn</div><div class="t"><b>14 people prayed for you</b><span>From 14 countries</span></div><svg class="chev"><use href="#chev"/></svg></div></div><div class="tabbar"><div class="on"><svg><use href="#home"/></svg>Home</div><div><svg><use href="#heart"/></svg>My duas</div><div><svg><use href="#user"/></svg>Profile</div></div></div><p class="cap"><b>Before iftar.</b> The plainest and most "professional". The time is the hero, with nothing else to look at.</p></div>
+<div class="cell"><div class="ph"><div class="status"><span>18:20</span><i></i></div>
+<div class="body">
+<div class="top"><div class="wm"><svg><use href="#arch"/></svg><span>tazki</span></div><div class="top-r"><div class="ibtn"><svg><use href="#spk"/></svg></div><div class="ibtn"><svg><use href="#moon"/></svg></div></div></div><div class="sn"><svg class="mini-line"><use href="#skyline"/></svg><div class="head"><svg><use href="#moon"/></svg>Makkah</div>
+<div class="time"><b>Iftar mubarak</b><span>Maghrib was at 17:44</span></div><div class="rule"></div><p class="msg">Now ask for your own dua. Muslims in the cities where the sun sets next will make dua for you.</p><div class="btn dark"><svg><use href="#pen"/></svg>Ask for a dua</div><span class="prog">Next iftar: Casablanca in 3 min</span></div><div class="rowbtn glass"><div class="ic"><svg><use href="#hands"/></svg></div><div class="t"><b>Pray for someone</b><span>32 people are still waiting</span></div><svg class="chev"><use href="#chev"/></svg></div><div class="rowbtn glass"><div class="seal">Āmīn</div><div class="t"><b>14 people prayed for you</b><span>From 14 countries</span></div><svg class="chev"><use href="#chev"/></svg></div></div><div class="tabbar"><div class="on"><svg><use href="#home"/></svg>Home</div><div><svg><use href="#heart"/></svg>My duas</div><div><svg><use href="#user"/></svg>Profile</div></div></div><p class="cap"><b>After iftar.</b> The same card, with the Maghrib time and "Iftar mubarak".</p></div>
+</div></section>
+<div style="height:60px"></div>
+<script>
+document.getElementById('seg').addEventListener('click', (e) => {
+  const t = e.target.dataset.t; if (!t) return;
+  document.body.dataset.t = t;
+  document.querySelectorAll('#seg button').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
+});
+</script>
+</body></html>

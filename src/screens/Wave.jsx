@@ -3,13 +3,15 @@ import { geoEqualEarth, geoPath, geoInterpolate } from 'd3-geo';
 import { api } from '../api.js';
 import { dayState } from '../time.js';
 import { short, CITIES, land } from '../geo.js';
-import { useNow, Icon } from '../ui.jsx';
+import { useNow, Icon, useIsPhone } from '../ui.jsx';
+import PhoneHome from './PhoneHome.jsx';
 import { Card } from '../ornament.jsx';
 import IftarWindows from '../IftarWindows.jsx';
 import LiveActivity from '../LiveActivity.jsx';
 import { cityStates } from '../WorldMap.jsx';
 import LandmarkArt, { landmarkFor } from '../landmarks.jsx';
 import { Crest, Rosette, DotMap } from '../ornaments2.jsx';
+import { AskSpotIllus, CarrySpotIllus, SkyPhaseMedallion } from '../illustrations.jsx';
 
 // Home, after the reference design: a calm sunset scene, one clear promise, two actions,
 // the iftar board as the centrepiece, and the journey of a dua underneath. Gold is an accent only.
@@ -88,7 +90,12 @@ function JourneyMap({ from, to }) {
   );
 }
 
-export default function Home({ loc, onCarry, go }) {
+// Phones get their own Home (PhoneHome.jsx); desktop keeps the full layout below.
+export default function Home(props) {
+  return useIsPhone() ? <PhoneHome {...props} /> : <DesktopHome {...props} />;
+}
+
+function DesktopHome({ loc, onCarry, go, theme, setTheme, sfx, setSfx }) {
   const now = useNow(15000);
   const [stats, setStats] = useState(null);
   const [mine, setMine] = useState(null);
@@ -123,6 +130,10 @@ export default function Home({ loc, onCarry, go }) {
   const sincePrev = Math.floor((now - day.prevMaghrib) / 60e3);
   const toNext = Math.ceil((day.nextMaghrib - now) / 60e3);
   const yoursNow = sincePrev >= 0 && sincePrev <= 20;
+  const skyPhase = yoursNow ? 'iftar'
+    : (toNext > 0 && toNext <= 75) ? 'golden'
+    : (sincePrev > 20 && sincePrev < 660) ? 'night'
+    : 'day';
   const myTime = yoursNow ? day.prevMaghrib : day.nextMaghrib;
   const clock = hhmm(now).replace(':', '');
   const waiting = stats?.waiting;
@@ -130,6 +141,8 @@ export default function Home({ loc, onCarry, go }) {
   // The journey band follows your latest travelled dua; otherwise a sample path west with the sunset.
   const latest = mine?.find((d) => d.carries?.some((c) => c.lat != null));
   const far = latest?.carries.filter((c) => c.lat != null).slice(-1)[0];
+  const totalReceived = useMemo(() => (mine || []).reduce((sum, d) => sum + (d.carries?.length || 0), 0), [mine]);
+  const topDua = useMemo(() => (mine || []).find((d) => (d.carries?.length || 0) > 0) || null, [mine]);
   const from = [loc.lng, loc.lat];
   const to = far ? [far.lng, far.lat] : [loc.lng - 70, Math.max(-30, Math.min(50, loc.lat + 10))];
   const carriedToday = stats?.carries ?? 0;
@@ -143,6 +156,22 @@ export default function Home({ loc, onCarry, go }) {
     <div className="dh">
       <header className="top dh-mobilebar">
         <div className="brand-row"><img src="/icon.svg" alt="" /><span className="name">Tazki</span></div>
+        <div className="dh-mob-controls">
+          {setSfx && (
+            <button type="button" className="dh-mob-btn" onClick={() => setSfx(!sfx)} aria-label={sfx ? 'Mute sounds' : 'Enable sounds'}>
+              {sfx ? (
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /></svg>
+              ) : (
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z" /><path d="M22 9l-6 6M16 9l6 6" /></svg>
+              )}
+            </button>
+          )}
+          {setTheme && (
+            <button type="button" className="dh-mob-btn" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label="Switch appearance">
+              <Icon name={theme === 'light' ? 'moon' : 'sun'} size={16} />
+            </button>
+          )}
+        </div>
       </header>
 
       <div className="dh-grid">
@@ -152,21 +181,29 @@ export default function Home({ loc, onCarry, go }) {
           <p className="dh-lead">Ask for a dua. As the sun sets across the world, Muslims breaking their fast will remember you in theirs.</p>
 
           <div className="dh-actions">
-            <button className="dh-action ask" onClick={() => go('share')}>
-              <span className="dh-action-ic"><HandsIcon s={30} /></span>
-              <span className="dh-action-txt"><b>Ask for a dua</b><small>Share what is on your heart. Anonymous, no sign-up.</small></span>
+            <button className="dh-action ask" data-tour="ask" onClick={() => go('share')}>
+              <span className="dh-action-ic"><AskSpotIllus size={36} /></span>
+              <span className="dh-action-txt"><b>Ask for a dua</b><small>Share what is on your heart. Publicly anonymous.</small></span>
               <span className="dh-action-go"><Arrow /></span>
             </button>
             <button className="dh-action carry" onClick={() => onCarry(day.moment || 'any')}>
-              <span className="dh-action-ic"><PeopleIcon s={30} /></span>
+              <span className="dh-action-ic"><CarrySpotIllus size={36} /></span>
               <span className="dh-action-txt"><b>Carry a dua</b><small>{waiting ? `${waiting} ${waiting === 1 ? 'person is' : 'people are'} waiting for your dua.` : 'Pray for someone before your iftar.'}</small></span>
               <span className="dh-action-go"><Arrow /></span>
             </button>
           </div>
 
-          <Card className="tight dh-iftar">
+          {totalReceived > 0 && (
+            <button type="button" className="dh-received" onClick={() => go('mine', topDua?.id || null)}>
+              <span className="dh-rec-seal" aria-hidden="true">✦</span>
+              <span><b>{totalReceived}</b> {totalReceived === 1 ? 'person has' : 'people have'} prayed for your dua</span>
+              <span className="dh-rec-go" aria-hidden="true">→</span>
+            </button>
+          )}
+
+          <Card className={`tight dh-iftar dh-phase-${skyPhase}`} ornament>
             <div className="dh-iftar-row">
-              <span className="dot-i" />
+              <SkyPhaseMedallion phase={skyPhase} />
               <div className="dh-iftar-txt">
                 <b>Your iftar · {loc.city || 'your city'}</b>
                 <span>{yoursNow ? 'Breaking fast now' : myTime.toDateString() !== now.toDateString() ? `Tomorrow · today’s was at ${time12(day.prevMaghrib)}` : `In ${inWords(toNext).replace(/^in /, '')}`}</span>

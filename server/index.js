@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { initDb, q } from './db.js';
 import { checkDua, checkNote } from './moderate.js';
+import { startDemo } from './demo.js';
 
 import { REGIONS, regionOf } from '../src/regions.js';
 const SUNNAH = ['health', 'worry', 'debt', 'family', 'marriage', 'guidance', 'work', 'deceased', 'travel', 'other'];
@@ -217,6 +218,16 @@ app.get('/api/recap', wrap(async (req, res) => {
     duas: mine.rows[0].duas,
     carriers: reach.rows[0].carriers, reachedCountries: reach.rows[0].countries,
   });
+}));
+
+// The guided tour: fill this device with sample duas, prayers and a family circle (only if it has none).
+app.post('/api/demo/start', wrap(async (req, res) => {
+  const d = await device(req, res); if (!d) return;
+  const { lat, lng, country } = req.body;
+  if (country) await q('UPDATE devices SET lat=$2, lng=$3, country=$4 WHERE token=$1', [d.token, coarse(lat), coarse(lng), String(country).slice(0, 60)]);
+  const fresh = (await q('SELECT * FROM devices WHERE token=$1', [d.token])).rows[0];
+  await startDemo(q, fresh);
+  res.json({ ok: true });
 }));
 
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found.' }));

@@ -1,12 +1,15 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api.js';
-import { useNow } from '../ui.jsx';
+import { useNow, useIsPhone } from '../ui.jsx';
 import { Card } from '../ornament.jsx';
 import { CITIES } from '../geo.js';
 import { cityMaghrib } from '../cities.js';
 import { dayState } from '../time.js';
 import { REGIONS, regionOf } from '../regions.js';
 import { WHO, IC, ASK, NAME_PH, whoOf, needOf, needsFor, compose, BLOCKED } from '../duaWriter.js';
+import { STAMP } from '../stamps.jsx';
+import { sound } from '../sound.js';
 
 const svg = (d) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: d }} />;
 const PIC = {
@@ -37,7 +40,15 @@ function myCity(loc) {
   return best ? { name: best[0], lat: best[2], lng: best[3] } : { name: 'Near you', lat: loc.lat, lng: loc.lng };
 }
 
-export default function Share({ loc, say, onSent }) {
+// Phone step 1 shows the most common people first; the rest open with "Someone else".
+const TOP_WHO = ['me', 'mother', 'father', 'family', 'friend'];
+
+export default function Share({ loc, say, onSent, onPray, onClose }) {
+  const phone = useIsPhone();
+  const [step, setStep] = useState(1);
+  const [sheet, setSheet] = useState(false);
+  const [sent, setSent] = useState(null);
+  const [moreWho, setMoreWho] = useState(false);
   const now = useNow(60000);
   const [mode, setMode] = useState('guided');
   const [who, setWho] = useState('mother');
@@ -119,15 +130,194 @@ export default function Share({ loc, say, onSent }) {
     r.start(); setListening(true);
   }
 
+  // Tour autofill hook: lets judges fill a heartfelt sample dua in one click (and optionally send it)
+  useEffect(() => {
+    const onAuto = (e) => {
+      const sample = 'Ya Allah, grant my family health, peace, and ease in every home this Ramadan.';
+      setMode('own');
+      setNeed('health');
+      setEdited(true);
+      setText(sample);
+      setStep(3);
+      sound.tap();
+      if (e.detail?.send) {
+        setTimeout(() => { document.querySelector('.ak-send')?.click(); }, 180);
+      } else {
+        setTimeout(() => { document.querySelector('.ak-send')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
+      }
+    };
+    window.addEventListener('tazki:tour-autofill-ask', onAuto);
+    return () => window.removeEventListener('tazki:tour-autofill-ask', onAuto);
+  }, []);
+
   async function send() {
     setBusy(true); setErr('');
     try {
       const circle = picked.kind === 'circle' ? picked.value : null;
       const reach = picked.kind === 'circle' ? null : { kind: picked.kind, value: picked.value, lat: picked.lat, lng: picked.lng };
       const { id } = await api.ask({ text: v, category: needRow[2], circle, reach });
+      sound.send();
+      window.dispatchEvent(new CustomEvent('tazki:tour-dua-sent', { detail: { id } }));
+      if (phone) { setSent({ id, text: v, to: picked.kind === 'world' ? 'To the whole world' : `To ${picked.label}`, cat: needRow[1], circle: picked.kind === 'circle' }); return; }
       say(picked.kind === 'world' ? 'Your dua has joined the wave' : `Your dua is on its way to ${picked.label}`);
       onSent(id);
     } catch (e) { setErr(e.message); } finally { setBusy(false); }
+  }
+
+
+  // ---------- Phone: one question per screen (approved mockup public/mockup-phone.html) ----------
+  function renderPhone() {
+    const X = svg('<path d="M6 6l12 12M18 6L6 18"/>');
+    const Back = svg('<path d="M15 5l-7 7 7 7"/>');
+    const Arr = svg('<path d="M5 12h14M13 6l6 6-6 6"/>');
+    const nextIn = nextIftar(() => true, now);
+
+    if (sent) {
+      return (
+        <div className="pa">
+          <div className="pa-head"><div className="pa-bar"><span className="pa-x" hidden /><span className="ttl" /><button className="pa-x" onClick={() => onSent(sent.id)} aria-label="Close">{X}</button></div></div>
+          <div className="pa-sent">
+            <span className="phh-seal" aria-hidden="true">Āmīn</span>
+            <h2>Your dua is on its way</h2>
+            <p>{sent.circle ? 'Your circle will see it before their iftar.' : `The next iftar is ${inWords(nextIn) || 'soon'}. Each person who prays for it will show in My duas.`}</p>
+            <div className="pa-quote">“{sent.text}”<small>{sent.to} · {sent.cat}</small></div>
+          </div>
+          <div className="pa-foot">
+            <button className="pa-cta ph-amberbtn" onClick={() => onSent(sent.id)}>See my dua</button>
+            {onPray && <button className="pa-ghost" onClick={onPray}>Pray for someone</button>}
+          </div>
+        </div>
+      );
+    }
+
+    const s = own ? Math.max(step, 3) : step;
+    const title = s === 1 ? 'Who is the dua for?' : s === 2 ? ASK[who] : 'Your dua';
+    const sub = s === 2 ? 'Pick one. We’ll write a dua you can change.'
+      : s === 3 ? (own ? 'Write it in your own words, in any language.' : edited ? 'Edited by you.' : 'We wrote it for you. Change any word.') : null;
+    const back = () => { sound.tap(); if (own && s === 3) { switchMode('guided'); setStep(2); } else setStep(Math.max(1, s - 1)); };
+    const nameRow = whoOf(who)[4];
+
+    return (
+      <div className="pa">
+        <div className="pa-head">
+          <div className="pa-bar">
+            <button className="pa-x" onClick={back} hidden={s === 1} aria-label="Back">{Back}</button>
+            <span className="ttl">Ask for a dua</span>
+            <button className="pa-x" onClick={onClose} aria-label="Close">{X}</button>
+          </div>
+          <div className="pa-progress"><i style={{ width: `${(s / 3) * 100}%` }} /></div>
+        </div>
+
+        <div className="pa-body">
+          <p className="pa-stepno">Step {s} of 3</p>
+          <h1 className="pa-q">{title}</h1>
+          {sub && <p className="pa-qs">{sub}</p>}
+
+          {s === 1 && (
+            <div className="pa-opts">
+              {WHO.filter((w) => moreWho || TOP_WHO.includes(w[0]) || w[0] === who).map((w) => (
+                <div key={w[0]}>
+                  <button className={'pa-opt' + (w[0] === who ? ' on' : '')} aria-pressed={w[0] === who}
+                    onClick={() => { setWho(w[0]); setVariant(0); setEdited(false); }}>{w[1]}<span className="pa-radio" /></button>
+                  {w[0] === who && nameRow && (
+                    <div className="pa-name">
+                      <label htmlFor="pa-name">{(NAME_PH[whoOf(who)[3]] || 'Their first name')} (optional)</label>
+                      <input id="pa-name" value={name} maxLength={24} placeholder="Leave it out to keep it private"
+                        onChange={(e) => { setName(e.target.value); setEdited(false); }} />
+                    </div>
+                  )}
+                </div>
+              ))}
+              {!moreWho && (
+                <button className="pa-opt more" onClick={() => setMoreWho(true)}>Someone else<span className="pa-more">More people ›</span></button>
+              )}
+            </div>
+          )}
+
+          {s === 2 && (
+            <div className="pa-grid">
+              {needs.map((n) => (
+                <button key={n[0]} className={'pa-tile' + (n[0] === needRow[0] ? ' on' : '')} aria-pressed={n[0] === needRow[0]}
+                  onClick={() => { setNeed(n[0]); setVariant(0); setEdited(false); }}>{svg(IC[n[0]] || IC.other)}{n[1]}</button>
+              ))}
+              <button className="pa-tile" onClick={() => { switchMode('own'); setStep(3); }}>{svg('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>')}I’ll write my own</button>
+            </div>
+          )}
+
+          {s === 3 && (
+            <>
+              <div className="pa-dua">
+                <textarea ref={box} value={text} rows={4} maxLength={180} aria-label="Your dua"
+                  placeholder="Ya Allah, … (any language)"
+                  onChange={(e) => { setText(e.target.value.slice(0, 180)); setEdited(true); }} />
+                <div className="pa-tools">
+                  {!own && <button className="pa-pill" onClick={() => { setEdited(false); setVariant(variant + 1); }}>{svg('<path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/>')}Another wording</button>}
+                  <button className={'pa-pill' + (listening ? ' rec' : '')} onClick={speak}>{svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>')}{listening ? 'Listening… tap to stop' : 'Say it'}</button>
+                  <span className="pa-count">{text.length}/180</span>
+                </div>
+              </div>
+              <p className={'pa-check' + (bad ? ' bad' : '')}>
+                {bad ? 'Please take out numbers, links or social handles. They could identify someone.'
+                  : v.length < 12 ? 'Write a few words from the heart.'
+                  : '✓ Safe to send. Only your country is shown.'}
+              </p>
+              {err && <p className="pa-err">{err}</p>}
+            </>
+          )}
+        </div>
+
+        <div className="pa-foot">
+          {s < 3 ? (
+            <button className="pa-cta ph-amberbtn" onClick={() => { sound.tap(); setStep(s + 1); }}>Next</button>
+          ) : (
+            <>
+              <button className="pa-to" onClick={() => setSheet(true)}>
+                {svg(PIC[picked.kind] || PIC.world)}
+                <span className="t">{picked.kind === 'world' ? 'To the whole world' : `To ${picked.label}`}<small>{picked.sub}</small></span>
+                <span className="chg">Change</span>
+              </button>
+              <button className="ak-send pa-cta ph-amberbtn" onClick={send} disabled={busy || !ready}>{busy ? 'Sending…' : 'Send my dua'}{!busy && Arr}</button>
+            </>
+          )}
+        </div>
+
+        {sheet && (
+          <>
+            <div className="pa-dim" onClick={() => { setSheet(false); setSearching(false); }} />
+            <div className="pa-sheet" role="dialog" aria-label="Who should see it?">
+              <div className="pa-grab" />
+              <h3>Who should see it?</h3>
+              <p className="pa-qs">They’ll make dua for you before their iftar.</p>
+              {places.map((p) => (
+                <button key={p.kind + (p.value || '')} className={'pa-srow' + (same(p, picked) ? ' on' : '')} aria-pressed={same(p, picked)}
+                  onClick={() => { setWhere(p); setSheet(false); setSearching(false); }}>
+                  <span className="pa-sic">{svg(PIC[p.kind])}</span>
+                  <span className="t">{p.label}<small>{p.sub}{p.kind !== 'world' && p.kind !== 'circle' ? ` · ${p.when.toLowerCase()}` : ''}</small></span>
+                  <span className="pa-radio" />
+                </button>
+              ))}
+              {!searching ? (
+                <button className="pa-srow" onClick={() => setSearching(true)}>
+                  <span className="pa-sic">{svg(PIC.search)}</span>
+                  <span className="t">Somewhere else<small>Any city, country or region</small></span>
+                </button>
+              ) : (
+                <div className="pa-search">
+                  <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Type a city, country or region" aria-label="Search places" />
+                  {hits.map((h) => (
+                    <button key={h[0] + h[1]} className="pa-srow" onClick={() => { choose(h); setSheet(false); }}>
+                      <span className="pa-sic">{svg(PIC[h[0]])}</span>
+                      <span className="t">{h[1]}<small>{h[0] === 'city' ? `City · ${h[2]}` : h[0] === 'country' ? 'Country' : 'Region'}</small></span>
+                    </button>
+                  ))}
+                  {query.trim() && !hits.length && <p className="pa-hint">No match yet. Try a country or a big city.</p>}
+                </div>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+    );
   }
 
   const chip = (on, key, label, onClick, icon) => (
@@ -162,6 +352,9 @@ export default function Share({ loc, say, onSent }) {
       </p>
     </div>
   );
+
+  // Full screen above everything: the page container animates with a transform, which would trap position: fixed.
+  if (phone) return createPortal(renderPhone(), document.body);
 
   return (
     <div className="ak">
@@ -220,15 +413,24 @@ export default function Share({ loc, say, onSent }) {
         <Card className="ak-pad">
           <p className="eyebrow">How they will see it</p>
           <div className="ak-note">
-            <div className="ak-tag">{needRow[1]}</div>
+            <div className="ak-note-stamp" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{STAMP[needRow[2]] || STAMP.other}</svg>
+              <span>{needRow[1]}</span>
+            </div>
+            <div className="ak-note-head">
+              <b>{picked.kind === 'circle' ? `Your circle · ${picked.label}` : loc.country ? `Someone in ${loc.country}` : 'A fellow Muslim'}</b>
+              <span>{picked.kind === 'circle' ? 'Private circle' : `Travelling to ${toLabel}`}</span>
+            </div>
+            <div className="ak-note-rule" />
             <blockquote className={v.length > 9 ? '' : 'empty'}>{v.length > 9 ? `“${v}”` : 'Your words will appear here'}</blockquote>
-            <div className="ak-from">{loc.country ? `From someone in ${loc.country}` : 'From a fellow Muslim'} · {picked.kind === 'circle' ? `sent to ${picked.label}` : `sent to ${toLabel}`}</div>
+            <div className="ak-note-rule" />
+            <div className="ak-from">Anonymous · carried at their iftar</div>
           </div>
         </Card>
 
         {err && <p className="error">{err}</p>}
         <button className="ak-send" onClick={send} disabled={busy || !ready}>
-          <span><b>{busy ? 'Sending…' : 'Send my dua'}</b><small>{picked.kind === 'circle' ? 'Only your circle will see it' : `To ${toLabel} · anonymous, no sign-up`}</small></span>
+          <span><b>{busy ? 'Sending…' : 'Send my dua'}</b><small>{picked.kind === 'circle' ? 'Only your circle will see it' : `To ${toLabel} · publicly anonymous`}</small></span>
           <span className="ak-go">{svg('<path d="M5 12h14M13 6l6 6-6 6"/>')}</span>
         </button>
       </section>

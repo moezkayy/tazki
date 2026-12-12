@@ -1,0 +1,182 @@
+/* ==========================================================================
+   TAZKI MOBILE-NATIVE EXPERIENCE (< 760px)
+   Designed from scratch for thumb-first iOS/Android app ergonomics.
+   Desktop (>= 760px) keeps its full editorial richness untouched.
+   ========================================================================== */
+
+@media (max-width: 759px) {
+  html, body {
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+  .app, .screen { overflow-x: clip; max-width: 100vw; box-sizing: border-box; }
+
+  /* Lighter glass blur on mobile for silky 60fps iPhone scrolling */
+  [data-look="night"] :is(.surface, .pr-card, .my-item, .my-who, .dh-action.carry, .tabs, .sheet-inner, .tour-card, .jg-card) {
+    -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+    backdrop-filter: blur(12px) saturate(140%) !important;
+  }
+
+  /* Tactile native press feel on all interactive controls */
+  button:active, .dh-action:active, .my-item:active, .pr-row:active, .iw-arch:active {
+    transform: scale(0.975);
+    transition: transform .1s ease;
+  }
+
+  /* Judge welcome phone styles live in judge.css (one place). */
+
+  /* ---- 2. NATIVE MOBILE HOME (APP WIDGET LAYOUT, NO MARKETING HERO) ---- */
+  .screen {
+    padding: 10px 14px calc(108px + env(safe-area-inset-bottom)) !important;
+  }
+  .dh { gap: 12px; }
+  .dh-mobilebar {
+    display: flex !important; align-items: center; justify-content: space-between;
+    padding: 2px 2px 8px; margin: 0 !important;
+  }
+  .dh-mobilebar .brand-row {
+    flex-direction: row !important; align-items: center !important; gap: 8px !important;
+  }
+  .dh-mobilebar .brand-row::before {
+    width: 26px !important; height: 15px !important;
+  }
+  .dh-mobilebar .brand-row .name { font-size: 22px !important; }
+  .dh-mob-controls {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dh-mob-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--hair); background: var(--card-top); color: var(--ink);
+    display: grid; place-items: center; cursor: pointer;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* Hide web marketing hero headline & paragraph on mobile — jump straight into live app widgets */
+  .dh-eyebrow, .dh-title, .dh-lead, .dh .la { display: none !important; }
+
+  .dh-grid { display: flex !important; flex-direction: column; gap: 12px; }
+  .dh-left { display: flex; flex-direction: column; gap: 11px; }
+
+  /* Put "Your Iftar" live status widget FIRST at the top of mobile Home */
+  .dh-iftar { order: -2; margin: 0 !important; border-radius: 20px !important; }
+  .dh-iftar-row { padding: 13px 15px !important; gap: 12px !important; }
+  .dh-iftar-txt b { font-size: 15px !important; }
+  .dh-iftar-txt span { font-size: 12.5px !important; }
+  .dh-iftar-time { font-size: 18px !important; }
+
+  /* Received Amin banner right under Your Iftar */
+  .dh-received {
+    order: -1; margin: 0 !important; padding: 10px 14px !important;
+    border-radius: 16px !important; font-size: 13px !important;
+  }
+
+  /* Side-by-side 2-column native iOS widget tiles for Ask + Carry */
+  .dh-actions {
+    display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important;
+    margin: 0 !important;
+  }
+  .dh-action {
+    display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: space-between;
+    gap: 10px !important; padding: 14px 14px 15px !important; min-height: 118px;
+    border-radius: 20px !important; text-align: left;
+  }
+  .dh-action-ic { width: 34px !important; height: 34px !important; }
+  .dh-action-txt b { font-size: 15.5px !important; line-height: 1.2; }
+  .dh-action-txt small { font-size: 11.5px !important; line-height: 1.35; margin-top: 3px; display: block; opacity: .82; }
+  .dh-action-go { display: none !important; }
+
+  /* Compact, swipeable Iftar Around the World native widget */
+  .iw-card { border-radius: 22px !important; }
+  .iw { padding: 14px 14px 15px !important; }
+  .iw-head h2 { font-size: 16px !important; }
+  .iw-row {
+    display: flex !important; overflow-x: auto; gap: 8px; padding: 4px 0 6px;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .iw-row::-webkit-scrollbar { display: none; }
+  .iw-arch {
+    flex: 0 0 78px !important; scroll-snap-align: center; padding: 4px 2px !important;
+  }
+  .iw-svg { height: auto !important; }
+  .iw-arch b { font-size: 11.5px !important; margin-top: 5px !important; }
+  .iw-arch span { font-size: 10px !important; }
+  .iw-line { margin-top: 10px !important; padding-top: 10px !important; gap: 10px !important; }
+  .iw-city { font-size: 22px !important; }
+  .iw-sub { font-size: 12px !important; }
+
+  /* ---- 3. NATIVE MOBILE ASK SCREEN (ZERO HORIZONTAL OVERFLOW, COMPACT FLOW) ---- */
+  .ak {
+    display: flex !important; flex-direction: column !important; gap: 14px !important;
+    width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+  }
+  .ak-left, .ak-right, .ak-block, .ak-write, .ak-pad {
+    min-width: 0 !important; max-width: 100% !important; width: 100%; box-sizing: border-box !important;
+  }
+  .ak .eyebrow { display: none !important; }
+  .ak h1 { font-size: 26px !important; margin: 2px 0 10px !important; }
+  .ak-mode button { padding: 9px 8px !important; }
+  .ak-mode b { font-size: 13px !important; }
+  .ak-mode small { font-size: 10.5px !important; }
+  .ak-block { margin-top: 14px !important; }
+  .ak-step { font-size: 13.5px !important; margin-bottom: 8px !important; flex-wrap: wrap; }
+  .ak-name { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 4px !important; }
+  .ak-name input { width: 100% !important; max-width: 100% !important; box-sizing: border-box; }
+  /* Swipeable single-row iOS chips contained strictly inside viewport width */
+  .ak-chips {
+    display: flex !important; flex-wrap: nowrap !important; width: 100%; max-width: 100%;
+    overflow-x: auto; padding-bottom: 4px; gap: 7px !important;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .ak-chips::-webkit-scrollbar { display: none; }
+  .ak-chip { flex: 0 0 auto; white-space: nowrap; padding: 8px 12px !important; font-size: 12.5px !important; }
+  .ak-write textarea {
+    width: 100% !important; max-width: 100% !important; box-sizing: border-box;
+    font-size: 18px !important; min-height: 82px;
+  }
+  .ak-tools { gap: 6px !important; flex-wrap: wrap; }
+  .ak-tool { font-size: 12px !important; padding: 6px 10px !important; }
+  .ak-right > .surface:nth-of-type(2) { display: none !important; }
+  .ak-pad { padding: 14px !important; border-radius: 20px !important; }
+  .ak-place { padding: 10px 12px !important; max-width: 100%; box-sizing: border-box; }
+  .ak-send {
+    width: 100% !important; max-width: 100% !important; box-sizing: border-box;
+    border-radius: 18px !important; padding: 14px 16px !important; min-height: 54px;
+  }
+
+  /* ---- 4. NATIVE MOBILE CARRY SHEET (CLEAN FULL-BLEED CARD + THUMB HOLD) ---- */
+  .cy-sheet { padding: 0 !important; overflow-x: hidden !important; }
+  .cy { padding: 14px 16px calc(22px + env(safe-area-inset-bottom)) !important; }
+  .cy-head { margin-bottom: 10px !important; }
+  .cy-head h1 { font-size: 24px !important; }
+  .cy-note { padding: 20px 18px 18px !important; border-radius: 22px !important; }
+  .cy-words { font-size: 21px !important; line-height: 1.42 !important; }
+  .cy-gb {
+    touch-action: none; user-select: none; -webkit-user-select: none;
+    height: 58px !important; border-radius: 18px !important;
+  }
+
+  /* ---- 5. NATIVE MOBILE MY DUAS & PROFILE ---- */
+  .my-head { flex-direction: row !important; align-items: center !important; justify-content: space-between; gap: 10px !important; }
+  .my-head .eyebrow { display: none !important; }
+  .my-head h1 { font-size: 28px !important; margin: 0 !important; }
+  .my-head .my-gold { padding: 10px 14px !important; font-size: 13.5px !important; border-radius: 999px !important; width: auto !important; }
+  .my-item { padding: 14px 16px !important; border-radius: 18px !important; }
+  .my-item .my-w { font-size: 16px !important; line-height: 1.45 !important; }
+  .my-words { font-size: 20px !important; line-height: 1.45 !important; }
+  .pr-h1 { font-size: 28px !important; margin-bottom: 12px !important; }
+  .pr-me { padding: 16px !important; border-radius: 20px !important; }
+
+  /* ---- 6. SLEEK FLOATING iOS GLASS TAB BAR ---- */
+  .tabs {
+    left: 14px !important; right: 14px !important; width: auto !important; max-width: none !important;
+    transform: none !important;
+    bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+    border-radius: 24px !important; padding: 5px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 16px 36px -14px rgba(15, 23, 42, .28) !important;
+  }
+  .tabs .nav-items button {
+    padding: 7px 6px !important; gap: 2px !important; font-size: 11px !important;
+  }
+  .tabs .nav-items button svg { width: 20px !important; height: 20px !important; }
+}

@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api.js';
-import { catLabel, useNow } from '../ui.jsx';
+import { catLabel, useNow, useIsPhone } from '../ui.jsx';
 import { short } from '../geo.js';
 import { nextStop } from '../cities.js';
 import { STAMP } from '../stamps.jsx';
+import { EmptyDuaIllus, TwilightHorizonIllus } from '../illustrations.jsx';
 import '../mine.css';
 
 function ago(iso) {
@@ -31,6 +32,7 @@ function Open({ d, onBack }) {
   const n = c.length;
   const countries = new Set(c.map((x) => x.country).filter(Boolean)).size;
   const newest = [...c].reverse();
+  const shown = useIsPhone() ? 3 : 5;
 
   return (
     <div className="my-open">
@@ -46,18 +48,23 @@ function Open({ d, onBack }) {
       </div>
 
       {n > 0 ? (<>
+        <div className="my-prayed" data-tour="prayed">
         <div className="my-count"><b>{n}</b><span>{n === 1 ? 'person has' : 'people have'} prayed for you
-          <small>{countries > 0 ? `in ${countries} ${countries === 1 ? 'country' : 'countries'}. ` : ''}Each seal is one of them.</small></span></div>
+          <small>{countries > 0 ? `In ${countries} ${countries === 1 ? 'country' : 'countries'}, at their iftar. ` : ''}Each seal is one person.</small></span></div>
         <div className="my-seals">
           {c.map((x, k) => (
             <div key={k} className={`my-seal ${k === n - 1 ? 'my-new' : ''}`} style={{ '--r': `${(k * 37 % 15) - 7}deg` }}>
-              <div><b>Āmīn</b><small>{x.country ? short(x.country) : 'Someone'}</small></div>
+              <div><span className="my-seal-star" aria-hidden="true">✦</span><b>Āmīn</b><small>{x.country ? short(x.country) : 'Someone'}</small></div>
             </div>
           ))}
         </div>
+        </div>
       </>) : (
-        <div className="my-count"><span>No one has prayed for it yet
-          <small>It will reach people as the sun sets where they are.</small></span></div>
+        <div className="my-wait-card">
+          <TwilightHorizonIllus size={96} />
+          <div className="my-count"><span>Waiting for its first sunset
+            <small>No one has prayed for it yet — it will reach people as Maghrib arrives where they are.</small></span></div>
+        </div>
       )}
 
       {d.hidden
@@ -66,11 +73,12 @@ function Open({ d, onBack }) {
 
       {n > 0 && (
         <div className="my-who">
-          <ul>{newest.slice(0, 5).map((x, k) => (
+          <div className="my-lbl my-latest">Latest</div>
+          <ul>{newest.slice(0, shown).map((x, k) => (
             <li key={k}><div className="my-sealmini">✓</div><span>Someone in {x.country ? short(x.country) : 'the world'}</span>
               <small>{x.moment === 'night' ? 'in the night' : x.moment === 'iftar' ? 'at their iftar' : 'prayed'} · {ago(x.created_at)}</small></li>
           ))}</ul>
-          {n > 5 && <div className="my-more">and {n - 5} more</div>}
+          {n > shown && <div className="my-more">and {n - shown} more</div>}
         </div>
       )}
     </div>
@@ -93,8 +101,10 @@ export default function Mine({ say, openId, setOpenId, onShare }) {
 
       {duas && duas.length === 0 && (
         <div className="my-empty">
+          <EmptyDuaIllus size={156} />
           <h2>You haven’t asked for a dua yet.</h2>
           <p>Share what is on your heart. Muslims around the world will pray for you at their iftar.</p>
+          <button className="my-gold my-empty-cta" onClick={onShare}>Ask for your first dua</button>
         </div>
       )}
 

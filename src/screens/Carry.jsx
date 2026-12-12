@@ -4,6 +4,8 @@ import { catLabel, Icon } from '../ui.jsx';
 import { short, CITIES } from '../geo.js';
 import { cityMaghrib } from '../cities.js';
 import { STAMP } from '../stamps.jsx';
+import { StarMoteIcon, LanternBlessingIllus, TwilightHorizonIllus } from '../illustrations.jsx';
+import { sound } from '../sound.js';
 import '../carry.css';
 
 const HOLD_MS = 1600;
@@ -31,8 +33,9 @@ function there(country) {
   let t = '';
   try { t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz }); } catch { return ''; }
   const m = cityMaghrib(k);
-  if (m.minsSince >= 0 && m.minsSince < 6 * 60) return `${t} there · Iftar was ${span(m.minsSince)} ago`;
-  return `${t} there · Iftar in ${span(m.minsToNext)}`;
+  if (m.minsSince >= 0 && m.minsSince < 45) return `Breaking their fast now · ${t} there`;
+  if (m.minsToNext > 0 && m.minsToNext <= 180) return `Their iftar is in ${span(m.minsToNext)}`;
+  return `It is ${t} there`;
 }
 
 function Note({ d, cls, z, sealed, from }) {
@@ -54,7 +57,7 @@ function Note({ d, cls, z, sealed, from }) {
         <span>{d.created_at ? `Asked ${ago(d.created_at)}` : ''}</span>
         <span>{prayed ? `${prayed} ${prayed === 1 ? 'person has' : 'people have'} prayed for this` : 'You’ll be the first to pray for this'}</span>
       </div>
-      <div className="cy-seal"><div><b>Āmīn</b>{from && <small>from {short(from)}</small>}</div></div>
+      <div className="cy-seal"><div><span className="cy-seal-star" aria-hidden="true">✦</span><b>Āmīn</b>{from && <small>from {short(from)}</small>}</div></div>
     </div>
   );
 }
@@ -69,7 +72,7 @@ export default function Carry({ moment, loc, onClose, say, onAsk }) {
   const [entering, setEntering] = useState(false);
   const [gone, setGone] = useState(false);
   const [err, setErr] = useState('');
-  const btn = useRef(null), under = useRef(null);
+  const btn = useRef(null), under = useRef(null), deckRef = useRef(null);
   const h = useRef({ p: 0, holding: false, last: 0, raf: 0, busy: false });
   const from = loc?.country;
 
@@ -78,13 +81,31 @@ export default function Carry({ moment, loc, onClose, say, onAsk }) {
     api.next(3).then(setDuas).catch((e) => setErr(e.message));
   }, []);
   useEffect(load, [load]);
-  useEffect(() => () => cancelAnimationFrame(h.current.raf), []);
+  useEffect(() => () => { cancelAnimationFrame(h.current.raf); sound.holdStop(); }, []);
+
+  // Tour auto-hold shortcut: smoothly fills the golden hold button for judges who want to move fast
+  useEffect(() => {
+    const onAutoHold = () => {
+      const s = h.current;
+      if (s.busy || !duas?.[i]) return;
+      s.holding = true; setState('holding'); setHint('Sending Āmīn…');
+      sound.holdStart();
+      if (!s.raf) { s.last = 0; s.raf = requestAnimationFrame(tick); }
+    };
+    window.addEventListener('tazki:tour-autohold', onAutoHold);
+    return () => window.removeEventListener('tazki:tour-autohold', onAutoHold);
+  });
 
   const d = duas?.[i];
   const done = duas && i >= duas.length;
   const defaultHint = 'Make dua in your own words, then press and hold.';
 
-  function setP(p) { h.current.p = p; btn.current?.style.setProperty('--p', p.toFixed(4)); }
+  function setP(p) {
+    h.current.p = p;
+    const v = p.toFixed(4);
+    btn.current?.style.setProperty('--p', v);
+    deckRef.current?.style.setProperty('--p', v);
+  }
 
   function advance() {
     setGone(true);
@@ -99,7 +120,11 @@ export default function Carry({ moment, loc, onClose, say, onAsk }) {
     const s = h.current;
     if (s.busy || !d) return;
     s.busy = true; s.holding = false;
+    sound.holdStop();
+    sound.amin();
     setState('done'); hearts();
+    navigator.vibrate?.(15);
+    window.dispatchEvent(new CustomEvent('tazki:tour-carried', { detail: { id: d.id } }));
     try {
       await api.carry(d.id, moment);
       setPrayed((x) => [...x, d]);
@@ -115,6 +140,7 @@ export default function Carry({ moment, loc, onClose, say, onAsk }) {
     const dt = s.last ? t - s.last : 16; s.last = t;
     const p = Math.max(0, Math.min(1, s.p + (s.holding ? dt / HOLD_MS : -dt / 500)));
     setP(p);
+    if (s.holding) sound.holdUpdate(p);
     if (p >= 1) { s.raf = 0; s.last = 0; complete(); return; }
     if (s.holding || p > 0) s.raf = requestAnimationFrame(tick);
     else { s.raf = 0; s.last = 0; setState('idle'); }
@@ -124,12 +150,14 @@ export default function Carry({ moment, loc, onClose, say, onAsk }) {
     if (s.busy || !d) return;
     e.preventDefault();
     s.holding = true; setState('holding'); setHint('Keep holding…');
+    sound.holdStart();
     if (!s.raf) { s.last = 0; s.raf = requestAnimationFrame(tick); }
   }
   function up() {
     const s = h.current;
     if (!s.holding) return;
     s.holding = false;
+    sound.holdStop();
     if (!s.busy && s.p < 1) setHint('Hold until it fills with gold.');
   }
 
@@ -137,13 +165,18 @@ export default function Carry({ moment, loc, onClose, say, onAsk }) {
     const u = under.current, b = btn.current;
     if (!u || !b) return;
     const r = b.getBoundingClientRect(), ur = u.getBoundingClientRect();
-    for (let k = 0; k < 5; k++) {
+    const starSvg = '<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 1l1.8 4.6L14.5 7.5l-4.7 1.9L8 14l-1.8-4.6L1.5 7.5l4.7-1.9z"/></svg>';
+    const moteSvg = '<svg viewBox="0 0 10 10" width="9" height="9" fill="currentColor"><circle cx="5" cy="5" r="3.5"/></svg>';
+    for (let k = 0; k < 7; k++) {
       const f = document.createElement('span');
-      f.className = 'cy-float'; f.textContent = '❤';
-      f.style.left = `${r.left - ur.left + r.width * (0.3 + k * 0.1)}px`;
-      f.style.top = `${r.top - ur.top + 10}px`;
-      f.style.animationDelay = `${k * 0.1}s`;
-      u.appendChild(f); setTimeout(() => f.remove(), 1800);
+      f.className = 'cy-float' + (k % 2 ? ' cy-mote' : '');
+      f.innerHTML = k % 2 ? moteSvg : starSvg;
+      const dx = (k % 2 ? 1 : -1) * (10 + (k * 7) % 22);
+      f.style.setProperty('--dx', `${dx}px`);
+      f.style.left = `${r.left - ur.left + r.width * (0.2 + k * 0.1)}px`;
+      f.style.top = `${r.top - ur.top + 8}px`;
+      f.style.animationDelay = `${k * 0.08}s`;
+      u.appendChild(f); setTimeout(() => f.remove(), 1900);
     }
   }
 
@@ -165,6 +198,9 @@ export default function Carry({ moment, loc, onClose, say, onAsk }) {
           <div><div className="eyebrow">{eyebrow}</div><h1>Pray for someone</h1></div>
           <div className="cy-right">
             <div className="cy-tally"><span>Your duas today</span><i className="cy-dot">·</i><b>{n}</b></div>
+            <div className="cy-goal" aria-label={`${Math.min(n, 3)} of 3 done today`}>
+              {[0, 1, 2].map((k) => <i key={k} className={k < n ? 'on' : ''} />)}<span>{Math.min(n, 3)} of 3 today</span>
+            </div>
             <button className="chip-face" onClick={onClose} aria-label="Close"><Icon name="close" /></button>
           </div>
         </div>
@@ -175,7 +211,8 @@ export default function Carry({ moment, loc, onClose, say, onAsk }) {
         {d && !done && (
           <div className="cy-stage">
             <div>
-              <div className="cy-deck">
+              <div className="cy-deck" ref={deckRef}>
+                <div className="cy-bloom" aria-hidden="true" />
                 {duas.slice(i, i + 3).map((x, k) => (
                   <Note key={x.id} d={x} from={from} z={3 - k}
                     sealed={k === 0 && state === 'done'}
@@ -189,8 +226,8 @@ export default function Carry({ moment, loc, onClose, say, onAsk }) {
                   onKeyDown={(e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) down(e); }}
                   onKeyUp={(e) => { if (e.key === ' ' || e.key === 'Enter') up(); }}
                   onContextMenu={(e) => e.preventDefault()}>
-                  <span className="cy-face cy-base"><span className="cy-heart">❤</span><span>{label}</span></span>
-                  <span className="cy-face cy-gold"><span className="cy-heart">❤</span><span>{label}</span></span>
+                  <span className="cy-face cy-base"><StarMoteIcon size={24} className="cy-heart" /><span>{label}</span></span>
+                  <span className="cy-face cy-gold"><StarMoteIcon size={24} className="cy-heart" /><span>{label}</span></span>
                   <span className="cy-edge" /><span className="cy-shine" />
                 </button>
                 <p className="cy-hint">{state === 'done'
@@ -205,6 +242,9 @@ export default function Carry({ moment, loc, onClose, say, onAsk }) {
         {duas && (duas.length === 0 || done) && (
           <div className="cy-stage">
             <div className="cy-done cy-show">
+              <div className="cy-done-art">
+                {prayed.length > 0 ? <LanternBlessingIllus size={116} /> : <TwilightHorizonIllus size={132} />}
+              </div>
               {prayed.length > 0 && <div className="cy-row">{prayed.map((x) => <div className="cy-mini" key={x.id}>{x.country ? short(x.country) : 'Someone'}<i>Āmīn</i></div>)}</div>}
               <h2>{prayed.length ? `You prayed for ${n} ${n === 1 ? 'person' : 'people'} today` : duas.length === 0 ? 'No one is waiting for dua right now' : 'That’s everyone for now'}</h2>
               <p>{prayed.length
