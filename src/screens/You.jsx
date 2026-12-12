@@ -61,7 +61,7 @@ function Sheet({ title, onClose, children }) {
 
 export default function You({ loc, setLoc, theme, setTheme, say, onTour, onIntro, onLanding, onJudge, sfx, setSfx, breeze, setBreeze }) {
   const [circles, setCircles] = useState([]);
-  const [open, setOpen] = useState(null); // 'city' | 'circle' | 'new' | 'qadr' | 'how' | 'privacy'
+  const [open, setOpen] = useState(null); // 'city' | 'circle' | 'new' | 'qadr' | 'how'
   const [circle, setCircle] = useState(null);
   const [name, setName] = useState('');
   const [joinCode, setJoinCode] = useState('');
@@ -173,7 +173,6 @@ export default function You({ loc, setLoc, theme, setTheme, say, onTour, onIntro
             <div className="pr-card pr-rows">
               <Row icon="share" title="Share Tazki" onClick={shareApp} />
               <Row icon="info" title="How Tazki works" onClick={() => setOpen('how')} />
-              <Row icon="shield" title="Privacy and safety" sub="Anonymous duas, reports, what we keep" onClick={() => setOpen('privacy')} />
             </div>
           </div>
 
@@ -257,16 +256,6 @@ export default function You({ loc, setLoc, theme, setTheme, say, onTour, onIntro
         </Sheet>
       )}
 
-      {open === 'privacy' && (
-        <Sheet title="Privacy and safety" onClose={close}>
-          <ul className="pr-steps">
-            <li><b>Publicly anonymous, account-backed:</b> Real users sign in to sync duas and family circles across devices and prevent spam, while strangers only ever see your country. (Sign-in is bypassed in this judge demo.)</li>
-            <li><b>Built-in abuse protection:</b> Rate limits per account, automatic blocking of phone numbers, emails, links, and social handles, plus AI/content filtering.</li>
-            <li><b>Community moderation:</b> Anyone can report a dua; three reports automatically hide it from the wave.</li>
-            <li><b>Private by default:</b> Your Laylat al-Qadr list stays on your device and is never shared.</li>
-          </ul>
-        </Sheet>
-      )}
     </div>
   );
 }
