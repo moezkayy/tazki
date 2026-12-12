@@ -77,6 +77,31 @@
 .tc-ghost { margin-top: 8px; width: 100%; height: 46px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600; color: inherit; opacity: .65; }
 .tc-ghost:hover { opacity: 1; }
 
+/* Waiting for the page to settle: measured but not shown. */
+.tc.tc-wait { opacity: 0; pointer-events: none; animation: none; transition: none; }
+.tc.from-left { animation-name: tc-in-left; }
+.tc.from-right { animation-name: tc-in-right; }
+@keyframes tc-in-left { from { opacity: 0; transform: translateX(10px); } }
+@keyframes tc-in-right { from { opacity: 0; transform: translateX(-10px); } }
+
+/* Beside its target: the arrow sits on the card's side edge. */
+.tc-caret.left, .tc-caret.right { margin-left: 0; margin-top: -7px; }
+.tc-caret.left { left: auto !important; right: -6px; box-shadow: 1px -1px 0 0 rgba(196, 118, 28, .22); }
+.tc-caret.right { left: -6px !important; box-shadow: -1px 1px 0 0 rgba(196, 118, 28, .22); }
+:root[data-theme="dark"] .tc-caret.left { box-shadow: 1px -1px 0 0 rgba(246, 183, 91, .3); }
+:root[data-theme="dark"] .tc-caret.right { box-shadow: -1px 1px 0 0 rgba(246, 183, 91, .3); }
+
+/* Desktop: a little roomier. Under wide targets the card becomes one row (words left, actions right). */
+@media (min-width: 760px) {
+  .tc { padding: 18px 20px 18px; border-radius: 22px; }
+  .tc h2 { font-size: 20px !important; }
+  .tc p { font-size: 15.5px; }
+  .tc-wide .tc-body { display: flex; align-items: center; gap: 20px; }
+  .tc-wide .tc-words { flex: 1; min-width: 0; }
+  .tc-wide .tc-foot { margin-top: 0; flex: none; }
+  .tc-wide .tc-do { flex: none; padding: 0 20px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tour-hole, .tour-hole.dim, .tc.is-done .tc-next { animation: none; }
   .tc, .tour-hole { transition: none; }

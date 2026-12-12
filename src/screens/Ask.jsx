@@ -158,7 +158,7 @@ export default function Share({ loc, say, onSent, onPray, onClose }) {
       const { id } = await api.ask({ text: v, category: needRow[2], circle, reach });
       sound.send();
       window.dispatchEvent(new CustomEvent('tazki:tour-dua-sent', { detail: { id } }));
-      if (phone) { setSent({ id, text: v, to: picked.kind === 'world' ? 'To the whole world' : `To ${picked.label}`, cat: needRow[1], circle: picked.kind === 'circle' }); return; }
+      { setSent({ id, text: v, to: picked.kind === 'world' ? 'To the whole world' : `To ${picked.label}`, cat: needRow[1], circle: picked.kind === 'circle' }); return; }
       say(picked.kind === 'world' ? 'Your dua has joined the wave' : `Your dua is on its way to ${picked.label}`);
       onSent(id);
     } catch (e) { setErr(e.message); } finally { setBusy(false); }
@@ -355,6 +355,23 @@ export default function Share({ loc, say, onSent, onPray, onClose }) {
 
   // Full screen above everything: the page container animates with a transform, which would trap position: fixed.
   if (phone) return createPortal(renderPhone(), document.body);
+
+  // Desktop: after sending, a calm confirmation in place of the form; the person chooses where to go next.
+  if (sent) {
+    const nextIn = nextIftar(() => true, now);
+    return (
+      <div className="ak-sent" data-tour="sent">
+        <span className="phh-seal" aria-hidden="true">Āmīn</span>
+        <h2>Your dua is on its way</h2>
+        <p>{sent.circle ? 'Your circle will see it before their iftar.' : `The next iftar is ${inWords(nextIn) || 'soon'}. Each person who prays for it will show in My duas.`}</p>
+        <div className="pa-quote">“{sent.text}”<small>{sent.to} · {sent.cat}</small></div>
+        <div className="ak-sent-btns">
+          <button className="pa-cta ph-amberbtn" onClick={() => onSent(sent.id)}>See my dua</button>
+          {onPray && <button className="pa-ghost" onClick={onPray}>Pray for someone</button>}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="ak">
