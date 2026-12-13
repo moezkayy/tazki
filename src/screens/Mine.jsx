@@ -5,6 +5,7 @@ import { short } from '../geo.js';
 import { nextStop } from '../cities.js';
 import { STAMP } from '../stamps.jsx';
 import { DuaWords } from '../DuaCard.jsx';
+import { duaOfText } from '../duaWriter.js';
 import { EmptyDuaIllus, TwilightHorizonIllus } from '../illustrations.jsx';
 import '../mine.css';
 
@@ -115,7 +116,7 @@ export default function Mine({ say, openId, setOpenId, onShare }) {
             <div className="my-lbl">Your duas</div>
             {duas.map((x) => (
               <button key={x.id} className={`my-item ${cur?.id === x.id ? 'my-on' : ''}`} onClick={() => { setOpenId(x.id); window.scrollTo(0, 0); }}>
-                <span className="my-top">{catLabel(x.category)} · {ago(x.created_at)}</span>
+                <span className="my-top">{catLabel(x.category)} · {ago(x.created_at)}{duaOfText(x.text) && <><b className="my-src">{duaOfText(x.text).kind === 'quran' ? 'Quran' : 'Hadith'}</b></>}</span>
                 <span className="my-w">“{x.text}”</span>
                 <span className="my-foot">
                   {x.carries.length > 0

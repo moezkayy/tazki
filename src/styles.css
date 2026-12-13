@@ -1562,3 +1562,10 @@ html[data-theme="light"] .la-banner { background: rgba(255, 252, 246, .6); box-s
 .cy-words.dw .dw-ar { font-size: 26px; }
 .cy-words.dw .dw-ref, .my-words.dw .dw-ref { font-size: 14px; }
 .my-words.dw .dw-ar { font-size: 26px; }
+
+/* Review fixes: readable source text, phone check line above the footer */
+.dc-badge { font-size: 13px; }
+.dc-ref small, .dc-next span, .ak-note-ref, .dw-ref { font-size: 14px; }
+.ak-src-note { font-size: 15px; }
+.my-src { font-weight: 600; color: #b7741f; }
+.pa-check { position: relative; z-index: 1; margin-bottom: 150px; }
