@@ -75,7 +75,7 @@ function MiniAmenDemo() {
 }
 
 const STEPS = [
-  { eyebrow: 'Step 1 of 3', title: 'Ask for a dua', text: 'Write what is on your heart, in your own words. No name, no account. Only your country is shown.',
+  { eyebrow: 'Step 1 of 3', title: 'Ask for a dua', text: 'Choose who it is for and what they need, and pick an authentic dua from the Quran or the Sunnah. Only your country is shown.',
     art: () => (
       <div className="ob-note">
         <div className="ob-note-stamp" aria-hidden="true">
@@ -84,12 +84,12 @@ const STEPS = [
         </div>
         <small>Someone in Pakistan</small>
         <div className="ob-note-rule" />
-        <p>“Please make dua that my mother recovers from her operation.”</p>
+        <p>“My Lord, have mercy upon them as they brought me up [when I was] small.”<small className="ob-ref">Quran 17:24</small></p>
       </div>
     ) },
   { eyebrow: 'Step 2 of 3', title: 'People pray for you at their iftar', text: 'As the sun sets city by city, Muslims see your dua in the minutes before they break their fast, and make dua for you.',
     art: () => <Skies /> },
-  { eyebrow: 'Step 3 of 3', title: 'You pray for others', text: 'Before your own iftar, read a few duas from strangers. Make dua for each in your own words, then press and hold.',
+  { eyebrow: 'Step 3 of 3', title: 'You pray for others', text: 'Before your own iftar, read a few duas from your Muslim brothers and sisters. Make the dua for each, then press and hold.',
     art: () => <MiniAmenDemo /> },
 ];
 

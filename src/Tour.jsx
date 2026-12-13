@@ -29,9 +29,9 @@ const STEPS = [
   },
   {
     id: 'write', go: ['share'], target: '.ak-write', usedTarget: '.ak-send', doneTarget: '[data-tour="sent"]', phoneTarget: '.pa-foot',
-    title: 'Write it in seconds',
-    text: 'Pick who it is for and what they need. Tazki writes the words.',
-    doLabel: 'Write it for me', doAgain: 'Send it', usedText: 'Read it over, then send it.',
+    title: 'Pick an authentic dua',
+    text: 'Pick who it is for and what they need. Tazki shows a dua from the Quran or the Sunnah, with its source.',
+    doLabel: 'Pick one for me', doAgain: 'Send it', usedText: 'Read it, then send it.',
     doIt: (_, again) => window.dispatchEvent(new CustomEvent('tazki:tour-autofill-ask', { detail: { send: again } })),
     listen: 'tazki:tour-dua-sent',
     doneTitle: 'Dua sent', doneText: 'Next, see what comes back.',

@@ -4,6 +4,7 @@ import { catLabel, Icon } from '../ui.jsx';
 import { short, CITIES } from '../geo.js';
 import { cityMaghrib } from '../cities.js';
 import { STAMP } from '../stamps.jsx';
+import { DuaWords } from '../DuaCard.jsx';
 import { StarMoteIcon, LanternBlessingIllus, TwilightHorizonIllus } from '../illustrations.jsx';
 import { sound } from '../sound.js';
 import '../carry.css';
@@ -51,7 +52,7 @@ function Note({ d, cls, z, sealed, from }) {
         {there(d.country)}
       </div>
       <div className="cy-rule" />
-      <div className="cy-words">“{d.text}”</div>
+      <DuaWords className="cy-words" text={d.text} />
       <div className="cy-rule" />
       <div className="cy-sig">
         <span>{d.created_at ? `Asked ${ago(d.created_at)}` : ''}</span>
@@ -98,7 +99,7 @@ export default function Carry({ moment, loc, onClose, say, onAsk }) {
 
   const d = duas?.[i];
   const done = duas && i >= duas.length;
-  const defaultHint = 'Make dua in your own words, then press and hold.';
+  const defaultHint = 'Read the dua for them, then press and hold.';
 
   function setP(p) {
     h.current.p = p;

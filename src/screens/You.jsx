@@ -249,7 +249,7 @@ export default function You({ loc, setLoc, theme, setTheme, say, onTour, onIntro
       {open === 'how' && (
         <Sheet title="How Tazki works" onClose={close}>
           <ol className="pr-steps">
-            <li><b>Ask for a dua.</b> Write what is on your heart. Your name is never shown publicly.</li>
+            <li><b>Ask for a dua.</b> Choose an authentic dua from the Quran or the Sunnah. Your name is never shown publicly.</li>
             <li><b>People pray for you.</b> Muslims see your dua before their iftar, as the sun sets in their city, and make dua for you.</li>
             <li><b>Pray for others.</b> Before your own iftar, make dua for a few people. Your circle’s duas come first.</li>
           </ol>

@@ -1,5 +1,5 @@
 const KEY = 'tazki.token';
-const DEMO_KEY = 'tazki.demo.v2';
+const DEMO_KEY = 'tazki.demo.v3';
 
 function readStore(k) { try { return localStorage.getItem(k); } catch { return null; } }
 function writeStore(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } }
@@ -28,7 +28,7 @@ function createDemoSeed() {
     mine: [
       {
         id: 'demo-mine-1',
-        text: 'Ya Allah, grant my mother complete shifa, peaceful nights, and fill our home with barakah this Ramadan.',
+        text: "I ask Almighty Allah, Lord of the Magnificent Throne, to make you well.",
         category: 'health',
         created_at: ago(195),
         carries: [
@@ -46,7 +46,7 @@ function createDemoSeed() {
       },
       {
         id: 'demo-mine-2',
-        text: 'Ya Allah, guide me toward clarity in my work and place khayr in the path ahead.',
+        text: "Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.",
         category: 'guidance',
         created_at: ago(540),
         carries: [
@@ -60,7 +60,7 @@ function createDemoSeed() {
     queue: [
       {
         id: 'demo-q-1',
-        text: 'Ya Allah, grant Dada strength after his surgery and keep our family united in mercy this Ramadan.',
+        text: "Indeed, adversity has touched me, and You are the most merciful of the merciful.",
         category: 'health',
         country: 'United Kingdom',
         circle_name: 'Khan family',
@@ -69,7 +69,7 @@ function createDemoSeed() {
       },
       {
         id: 'demo-q-2',
-        text: 'Ya Allah, ease the quiet heaviness in my parents’ hearts and bless them with restful sleep tonight.',
+        text: "O Allah, I hope for Your mercy. Do not leave me to myself even for the blinking of an eye (i.e. a moment). Correct all of my affairs for me. There is none worthy of worship but You.",
         category: 'family',
         country: 'Indonesia',
         carried: 11,
@@ -77,7 +77,7 @@ function createDemoSeed() {
       },
       {
         id: 'demo-q-3',
-        text: 'Ya Allah, open doors of halal provision for our small business and let us give more in charity.',
+        text: "My Lord, indeed I am, for whatever good You would send down to me, in need.",
         category: 'rizq',
         country: 'Morocco',
         carried: 7,
@@ -85,7 +85,7 @@ function createDemoSeed() {
       },
       {
         id: 'demo-q-4',
-        text: 'Ya Allah, bring safety, warmth, and relief to every family breaking their fast under hardship tonight.',
+        text: "Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire.",
         category: 'peace',
         country: 'Turkey',
         carried: 19,
@@ -93,7 +93,7 @@ function createDemoSeed() {
       },
       {
         id: 'demo-q-5',
-        text: 'Ya Allah, guide my younger brother back to peace of mind and surround him with good company.',
+        text: "Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower.",
         category: 'guidance',
         country: 'Malaysia',
         carried: 8,
@@ -101,7 +101,7 @@ function createDemoSeed() {
       },
       {
         id: 'demo-q-6',
-        text: 'Alhamdulillah for another Ramadan together — Ya Allah, accept our fasting and forgive our shortcomings.',
+        text: "O Allah, I ask You by Your mercy, which encompasses all things, that You forgive me.",
         category: 'gratitude',
         country: 'Pakistan',
         carried: 14,

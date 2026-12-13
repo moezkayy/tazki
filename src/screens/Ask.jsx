@@ -7,7 +7,8 @@ import { CITIES } from '../geo.js';
 import { cityMaghrib } from '../cities.js';
 import { dayState } from '../time.js';
 import { REGIONS, regionOf } from '../regions.js';
-import { WHO, IC, ASK, NAME_PH, whoOf, needOf, needsFor, compose, BLOCKED } from '../duaWriter.js';
+import { WHO, IC, ASK, NAME_PH, whoOf, needsFor, duasFor, pickDua, intention } from '../duaWriter.js';
+import DuaCard from '../DuaCard.jsx';
 import { STAMP } from '../stamps.jsx';
 import { sound } from '../sound.js';
 
@@ -50,38 +51,30 @@ export default function Share({ loc, say, onSent, onPray, onClose }) {
   const [sent, setSent] = useState(null);
   const [moreWho, setMoreWho] = useState(false);
   const now = useNow(60000);
-  const [mode, setMode] = useState('guided');
   const [who, setWho] = useState('mother');
   const [need, setNeed] = useState('health');
   const [name, setName] = useState('');
   const [variant, setVariant] = useState(0);
-  const [text, setText] = useState('');
-  const [edited, setEdited] = useState(false);
   const [circles, setCircles] = useState([]);
   const [where, setWhere] = useState({ kind: 'world' });
   const [custom, setCustom] = useState(null);
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState('');
-  const [listening, setListening] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
-  const rec = useRef(null);
-  const box = useRef(null);
 
   useEffect(() => { api.circles().then(setCircles).catch(() => {}); }, []);
 
-  const own = mode === 'own';
-  const needs = needsFor(who, own);
+  const needs = needsFor(who);
   const needRow = needs.find((n) => n[0] === need) || needs[0];
   useEffect(() => { if (needRow[0] !== need) { setNeed(needRow[0]); setVariant(0); } }, [needRow, need]);
 
-  // The written dua follows the choices until the person edits it.
-  useEffect(() => { if (!own && !edited) setText(compose(who, needRow[0], variant, name)); }, [own, edited, who, needRow, variant, name]);
-
-
-  const v = text.trim();
-  const bad = BLOCKED.some((r) => r.test(v));
-  const ready = !bad && v.length >= 12;
+  // Only authentic duas: the person picks who and what for, then one of the duas for that need.
+  const options = duasFor(needRow[0]);
+  const dua = pickDua(needRow[0], variant);
+  const intent = intention(who, name);
+  const v = dua.english;
+  const ready = true;
 
   // Where it can go.
   const region = regionOf(loc.lat, loc.lng, loc.country);
@@ -111,34 +104,10 @@ export default function Share({ loc, say, onSent, onPray, onClose }) {
     setCustom(p); setWhere(p); setSearching(false); setQuery('');
   }
 
-  function switchMode(m) {
-    setMode(m); setErr('');
-    if (m === 'own') { if (!edited) setText(''); setEdited(true); setTimeout(() => box.current?.focus(), 0); }
-    else setEdited(false);
-  }
-
-  function speak() {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { say('Speaking is not supported in this browser. Try Chrome or Safari.'); return; }
-    if (rec.current) { rec.current.stop(); return; }
-    const r = new SR(); rec.current = r;
-    r.lang = navigator.language || 'en-US'; r.interimResults = true;
-    const base = own && text.trim() ? text.trim() + ' ' : 'Ya Allah, ';
-    setEdited(true);
-    r.onresult = (e) => setText((base + [...e.results].map((x) => x[0].transcript).join(' ')).slice(0, 180));
-    r.onend = () => { rec.current = null; setListening(false); };
-    r.start(); setListening(true);
-  }
-
-  // Tour autofill hook: lets judges fill a heartfelt sample dua in one click (and optionally send it)
+  // Tour autofill hook: lets judges pick a sample dua in one click (and optionally send it)
   useEffect(() => {
     const onAuto = (e) => {
-      const sample = 'Ya Allah, grant my family health, peace, and ease in every home this Ramadan.';
-      setMode('own');
-      setNeed('health');
-      setEdited(true);
-      setText(sample);
-      setStep(3);
+      setWho('family'); setNeed('health'); setVariant(0); setStep(3);
       sound.tap();
       if (e.detail?.send) {
         setTimeout(() => { document.querySelector('.ak-send')?.click(); }, 180);
@@ -155,10 +124,10 @@ export default function Share({ loc, say, onSent, onPray, onClose }) {
     try {
       const circle = picked.kind === 'circle' ? picked.value : null;
       const reach = picked.kind === 'circle' ? null : { kind: picked.kind, value: picked.value, lat: picked.lat, lng: picked.lng };
-      const { id } = await api.ask({ text: v, category: needRow[2], circle, reach });
+      const { id } = await api.ask({ text: v, dua: dua.id, category: needRow[2], circle, reach });
       sound.send();
       window.dispatchEvent(new CustomEvent('tazki:tour-dua-sent', { detail: { id } }));
-      { setSent({ id, text: v, to: picked.kind === 'world' ? 'To the whole world' : `To ${picked.label}`, cat: needRow[1], circle: picked.kind === 'circle' }); return; }
+      { setSent({ id, text: v, dua, intent, to: picked.kind === 'world' ? 'To the whole world' : `To ${picked.label}`, cat: needRow[1], circle: picked.kind === 'circle' }); return; }
       say(picked.kind === 'world' ? 'Your dua has joined the wave' : `Your dua is on its way to ${picked.label}`);
       onSent(id);
     } catch (e) { setErr(e.message); } finally { setBusy(false); }
@@ -180,7 +149,7 @@ export default function Share({ loc, say, onSent, onPray, onClose }) {
             <span className="phh-seal" aria-hidden="true">Āmīn</span>
             <h2>Your dua is on its way</h2>
             <p>{sent.circle ? 'Your circle will see it before their iftar.' : `The next iftar is ${inWords(nextIn) || 'soon'}. Each person who prays for it will show in My duas.`}</p>
-            <div className="pa-quote">“{sent.text}”<small>{sent.to} · {sent.cat}</small></div>
+            <div className="pa-quote"><DuaCard dua={sent.dua} intent={sent.intent} compact /><small>{sent.to} · {sent.cat}</small></div>
           </div>
           <div className="pa-foot">
             <button className="pa-cta ph-amberbtn" onClick={() => onSent(sent.id)}>See my dua</button>
@@ -190,11 +159,11 @@ export default function Share({ loc, say, onSent, onPray, onClose }) {
       );
     }
 
-    const s = own ? Math.max(step, 3) : step;
+    const s = step;
     const title = s === 1 ? 'Who is the dua for?' : s === 2 ? ASK[who] : 'Your dua';
-    const sub = s === 2 ? 'Pick one. We’ll write a dua you can change.'
-      : s === 3 ? (own ? 'Write it in your own words, in any language.' : edited ? 'Edited by you.' : 'We wrote it for you. Change any word.') : null;
-    const back = () => { sound.tap(); if (own && s === 3) { switchMode('guided'); setStep(2); } else setStep(Math.max(1, s - 1)); };
+    const sub = s === 2 ? 'Pick one. We’ll show you an authentic dua for it.'
+      : s === 3 ? 'From the Quran or the Sunnah, word for word.' : null;
+    const back = () => { sound.tap(); setStep(Math.max(1, s - 1)); };
     const nameRow = whoOf(who)[4];
 
     return (
@@ -218,12 +187,12 @@ export default function Share({ loc, say, onSent, onPray, onClose }) {
               {WHO.filter((w) => moreWho || TOP_WHO.includes(w[0]) || w[0] === who).map((w) => (
                 <div key={w[0]}>
                   <button className={'pa-opt' + (w[0] === who ? ' on' : '')} aria-pressed={w[0] === who}
-                    onClick={() => { setWho(w[0]); setVariant(0); setEdited(false); }}>{w[1]}<span className="pa-radio" /></button>
+                    onClick={() => { setWho(w[0]); setVariant(0); }}>{w[1]}<span className="pa-radio" /></button>
                   {w[0] === who && nameRow && (
                     <div className="pa-name">
                       <label htmlFor="pa-name">{(NAME_PH[whoOf(who)[3]] || 'Their first name')} (optional)</label>
                       <input id="pa-name" value={name} maxLength={24} placeholder="Leave it out to keep it private"
-                        onChange={(e) => { setName(e.target.value); setEdited(false); }} />
+                        onChange={(e) => setName(e.target.value)} />
                     </div>
                   )}
                 </div>
@@ -238,29 +207,17 @@ export default function Share({ loc, say, onSent, onPray, onClose }) {
             <div className="pa-grid">
               {needs.map((n) => (
                 <button key={n[0]} className={'pa-tile' + (n[0] === needRow[0] ? ' on' : '')} aria-pressed={n[0] === needRow[0]}
-                  onClick={() => { setNeed(n[0]); setVariant(0); setEdited(false); }}>{svg(IC[n[0]] || IC.other)}{n[1]}</button>
+                  onClick={() => { setNeed(n[0]); setVariant(0); }}>{svg(IC[n[0]] || IC.other)}{n[1]}</button>
               ))}
-              <button className="pa-tile" onClick={() => { switchMode('own'); setStep(3); }}>{svg('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>')}I’ll write my own</button>
             </div>
           )}
 
           {s === 3 && (
             <>
               <div className="pa-dua">
-                <textarea ref={box} value={text} rows={4} maxLength={180} aria-label="Your dua"
-                  placeholder="Ya Allah, … (any language)"
-                  onChange={(e) => { setText(e.target.value.slice(0, 180)); setEdited(true); }} />
-                <div className="pa-tools">
-                  {!own && <button className="pa-pill" onClick={() => { setEdited(false); setVariant(variant + 1); }}>{svg('<path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/>')}Another wording</button>}
-                  <button className={'pa-pill' + (listening ? ' rec' : '')} onClick={speak}>{svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>')}{listening ? 'Listening… tap to stop' : 'Say it'}</button>
-                  <span className="pa-count">{text.length}/180</span>
-                </div>
+                <DuaCard dua={dua} intent={intent} count={options.length} index={variant} onNext={() => { sound.tap(); setVariant(variant + 1); }} />
               </div>
-              <p className={'pa-check' + (bad ? ' bad' : '')}>
-                {bad ? 'Please take out numbers, links or social handles. They could identify someone.'
-                  : v.length < 12 ? 'Write a few words from the heart.'
-                  : '✓ Safe to send. Only your country is shown.'}
-              </p>
+              <p className="pa-check">✓ Only your country is shown. Your name is never shown.</p>
               {err && <p className="pa-err">{err}</p>}
             </>
           )}
@@ -321,35 +278,22 @@ export default function Share({ loc, say, onSent, onPray, onClose }) {
   }
 
   const chip = (on, key, label, onClick, icon) => (
-    <button key={key} className={'ak-chip' + (on ? ' on' : '')} onClick={onClick} aria-pressed={on}>{icon && svg(IC[icon])}{label}</button>
+    <button key={key} className={'ak-chip' + (on ? ' on' : '')} onClick={onClick} aria-pressed={on}>{icon && svg(IC[icon] || IC.other)}{label}</button>
   );
-  // Step numbers: guided is who, need, dua, where; own words is dua, topic, where.
-  const N = own ? { dua: 1, need: 2, where: 3 } : { who: 1, need: 2, dua: 3, where: 4 };
+  const N = { who: 1, need: 2, dua: 3, where: 4 };
 
   const needBlock = (
     <div className="ak-block">
-      <p className="ak-step"><i>{N.need}</i>{own ? 'What is it about?' : ASK[who]}</p>
-      <div className="ak-chips">{needs.map((n) => chip(n[0] === needRow[0], n[0], n[1], () => { setNeed(n[0]); setVariant(0); setEdited(false); }, n[0]))}</div>
+      <p className="ak-step"><i>{N.need}</i>{ASK[who]}</p>
+      <div className="ak-chips">{needs.map((n) => chip(n[0] === needRow[0], n[0], n[1], () => { setNeed(n[0]); setVariant(0); }, n[0]))}</div>
     </div>
   );
   const duaBlock = (
     <div className="ak-block">
-      <p className="ak-step"><i>{N.dua}</i>Your dua <small>{own ? 'Name someone or leave it out. Any language.' : edited ? 'Edited by you.' : 'We wrote it for you. Change any word.'}</small></p>
+      <p className="ak-step"><i>{N.dua}</i>Your dua <small>From the Quran or the Sunnah, word for word.</small></p>
       <Card className="ak-write">
-        <textarea ref={box} value={text} rows={3} maxLength={180} aria-label="Your dua"
-          placeholder={own ? 'Ya Allah, … (write in any language)' : 'Ya Allah, …'}
-          onChange={(e) => { setText(e.target.value.slice(0, 180)); setEdited(true); }} />
-        <div className="ak-tools">
-          {!own && <button className="ak-tool" onClick={() => { setEdited(false); setVariant(variant + 1); }}>{svg('<path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/>')}Another wording</button>}
-          <button className={'ak-tool' + (listening ? ' rec' : '')} onClick={speak}>{svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>')}{listening ? 'Listening… tap to stop' : 'Say it instead'}</button>
-          <span className="ak-count">{text.length} / 180</span>
-        </div>
+        <DuaCard dua={dua} intent={intent} count={options.length} index={variant} onNext={() => { sound.tap(); setVariant(variant + 1); }} />
       </Card>
-      <p className={'ak-check' + (bad ? ' bad' : '')}>
-        {bad ? '✕ Please take out numbers, links or social handles. They could identify someone.'
-          : v.length < 12 ? (own ? 'Write a few words from the heart.' : 'Write a little more, or pick from the choices above.')
-          : '✓ Safe to send. First names are fine; no numbers, links or handles.'}
-      </p>
     </div>
   );
 
@@ -364,7 +308,7 @@ export default function Share({ loc, say, onSent, onPray, onClose }) {
         <span className="phh-seal" aria-hidden="true">Āmīn</span>
         <h2>Your dua is on its way</h2>
         <p>{sent.circle ? 'Your circle will see it before their iftar.' : `The next iftar is ${inWords(nextIn) || 'soon'}. Each person who prays for it will show in My duas.`}</p>
-        <div className="pa-quote">“{sent.text}”<small>{sent.to} · {sent.cat}</small></div>
+        <div className="pa-quote"><DuaCard dua={sent.dua} intent={sent.intent} compact /><small>{sent.to} · {sent.cat}</small></div>
         <div className="ak-sent-btns">
           <button className="pa-cta ph-amberbtn" onClick={() => onSent(sent.id)}>See my dua</button>
           {onPray && <button className="pa-ghost" onClick={onPray}>Pray for someone</button>}
@@ -377,27 +321,23 @@ export default function Share({ loc, say, onSent, onPray, onClose }) {
     <div className="ak">
       <section className="ak-left">
         <p className="eyebrow">Ask for a dua</p>
-        <h1>What’s on your heart?</h1>
-        <div className={'ak-mode' + (own ? ' own' : '')} role="tablist">
-          <span className="ak-lens" aria-hidden="true" />
-          <button role="tab" aria-selected={!own} className={own ? '' : 'on'} onClick={() => switchMode('guided')}><b>Help me write</b><small>Pick a few things, we word it</small></button>
-          <button role="tab" aria-selected={own} className={own ? 'on' : ''} onClick={() => switchMode('own')}><b>In my own words</b><small>Write or say it yourself</small></button>
-        </div>
+        <h1>Who should we pray for?</h1>
+        <p className="ak-src-note">Every dua in Tazki is from the Quran or the Sunnah, with its source.</p>
 
-        {!own && (
+        {(
           <div className="ak-block">
             <p className="ak-step"><i>{N.who}</i>Who is it for?</p>
-            <div className="ak-chips">{WHO.map((w) => chip(w[0] === who, w[0], w[1], () => { setWho(w[0]); setVariant(0); setEdited(false); }))}</div>
+            <div className="ak-chips">{WHO.map((w) => chip(w[0] === who, w[0], w[1], () => { setWho(w[0]); setVariant(0); }))}</div>
             {whoOf(who)[4] && (
               <div className="ak-name">
                 <input value={name} maxLength={24} placeholder={NAME_PH[whoOf(who)[3]] || 'Their first name'} aria-label="First name (optional)"
-                  onChange={(e) => { setName(e.target.value); setEdited(false); }} />
-                <small>Optional. Leave it out to keep it private.</small>
+                  onChange={(e) => setName(e.target.value)} />
+                <small>Optional. Only you see it.</small>
               </div>
             )}
           </div>
         )}
-        {own ? <>{duaBlock}{needBlock}</> : <>{needBlock}{duaBlock}</>}
+        {needBlock}{duaBlock}
       </section>
 
       <section className="ak-right">
@@ -439,7 +379,7 @@ export default function Share({ loc, say, onSent, onPray, onClose }) {
               <span>{picked.kind === 'circle' ? 'Private circle' : `Travelling to ${toLabel}`}</span>
             </div>
             <div className="ak-note-rule" />
-            <blockquote className={v.length > 9 ? '' : 'empty'}>{v.length > 9 ? `“${v}”` : 'Your words will appear here'}</blockquote>
+            <blockquote>“{v}”<small className="ak-note-ref">{dua.short}</small></blockquote>
             <div className="ak-note-rule" />
             <div className="ak-from">Anonymous · carried at their iftar</div>
           </div>

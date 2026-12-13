@@ -3,7 +3,10 @@ import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { initDb, q } from './db.js';
-import { checkDua, checkNote } from './moderate.js';
+import { checkNote } from './moderate.js';
+import { readFileSync } from 'node:fs';
+// Only authentic duas can be shared: the client sends a library id, the server takes the words from the library.
+const LIB = JSON.parse(readFileSync(new URL('../src/data/authentic.json', import.meta.url), 'utf8')).duas;
 import { startDemo } from './demo.js';
 
 import { REGIONS, regionOf } from '../src/regions.js';
@@ -89,8 +92,9 @@ app.get('/api/place', wrap(async (req, res) => {
 // Ask for a dua.
 app.post('/api/duas', wrap(async (req, res) => {
   const d = await device(req, res); if (!d) return;
-  const check = checkDua(req.body.text);
-  if (!check.ok) return res.status(400).json({ error: check.reason });
+  const lib = LIB[req.body.dua];
+  if (!lib) return res.status(400).json({ error: 'Please choose one of the duas from the Quran or the Sunnah.' });
+  const check = { text: lib.english };
   const category = CATEGORIES.includes(req.body.category) ? req.body.category : 'other';
   let circle = req.body.circle || null;
   if (circle) {

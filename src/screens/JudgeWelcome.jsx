@@ -88,7 +88,7 @@ export default function JudgeWelcome({ theme, setTheme, sfx, setSfx, onStartTour
           <article className="jg-card">
             <span className="jg-num">01</span>
             <h2>Ask anonymously</h2>
-            <p>Share what’s on your heart with guided prompts or your own words. Account-backed for safety, yet strangers only ever see your country.</p>
+            <p>Pick who it is for and what they need, then choose an authentic dua from the Quran or the Sunnah, with its source. Others only ever see your country.</p>
           </article>
           <article className="jg-card">
             <span className="jg-num">02</span>

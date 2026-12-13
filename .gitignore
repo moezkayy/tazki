@@ -1,6 +1,17 @@
 node_modules/
 dist/
-data/
+/data/
 .env*
 .DS_Store
 .claude/
+
+# Video work: large media and a downloaded reference film, kept local only
+video/reference/
+video/**/*.mp4
+video/**/*.webm
+video/**/*.wav
+video/**/*.m4a
+video/test/frames/
+video/test/.chrome/
+video/clips-src/
+.wrangler/

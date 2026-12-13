@@ -68,7 +68,7 @@ export default function Landing({ onStart, onDemo, theme = 'dark', setTheme }) {
         <h2>Three steps. That’s all.</h2>
         <div className="ld-steps">
           <div className="ld-card ld-step"><span className="ld-num">1</span><span className="ld-ic"><Ic k="write" /></span>
-            <h3>Ask for a dua</h3><p>Write what is on your heart, in your own words. No name, no account.</p></div>
+            <h3>Ask for a dua</h3><p>Choose an authentic dua from the Quran or the Sunnah. No name, no account.</p></div>
           <div className="ld-card ld-step"><span className="ld-num">2</span><span className="ld-ic"><Ic k="sun" /></span>
             <h3>People pray at their iftar</h3><p>As the sun sets city by city, Muslims see your dua in the minutes before they break their fast, and make dua for you.</p></div>
           <div className="ld-card ld-step"><span className="ld-num">3</span><span className="ld-ic"><Ic k="heart" /></span>

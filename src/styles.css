@@ -1531,3 +1531,34 @@ html[data-theme="light"] .la-banner { background: rgba(255, 252, 246, .6); box-s
   .ak { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 }
 @media (max-width: 600px) { .ak h1 { font-size: 36px; } .ak-write textarea { font-size: 23px; } .ak-when { display: none; } .ak-tick { margin-left: auto; } }
+
+/* Authentic dua card: Arabic first, then the meaning, then the source. */
+.dc { display: flex; flex-direction: column; gap: 10px; }
+.dc-for { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--brass); }
+.dc-ar { margin: 2px 0 0; font-family: 'Amiri Quran', 'Amiri', serif; font-size: 27px; line-height: 2; color: var(--ink); text-align: right; }
+.dc-tr { margin: 0; font-size: 15px; line-height: 1.5; font-style: italic; color: var(--muted); }
+.dc-en { margin: 0; font: 500 22px/1.36 'Cormorant Garamond', Georgia, serif; color: var(--ink); }
+.dc-src { display: flex; align-items: center; gap: 10px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--hair); }
+.dc-badge { flex: none; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 99px;
+  color: var(--brass); background: color-mix(in srgb, var(--brass) 12%, transparent); }
+.dc-ref { font-size: 15px; font-weight: 600; color: var(--ink); }
+.dc-ref small { display: block; font-weight: 400; font-size: 13px; color: var(--faint); margin-top: 1px; }
+.dc-next { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 2px; padding: 8px 14px; border-radius: 99px;
+  border: 1px solid var(--hair); background: none; color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
+.dc-next svg { width: 17px; height: 17px; }
+.dc-next span { color: var(--faint); font-size: 13px; }
+.dc-next:hover { border-color: color-mix(in srgb, var(--brass) 50%, transparent); }
+.dc-compact .dc-ar { font-size: 21px; line-height: 1.8; }
+.dc-compact .dc-en { font-size: 18px; }
+.ak-write .dc { padding: 18px 22px 16px; }
+.pa-dua .dc-ar { font-size: 24px; }
+.pa-dua .dc-en { font-size: 19px; }
+.ak-src-note { margin: 10px 2px 0; font-size: 14px; color: var(--faint); }
+.dw { display: flex; flex-direction: column; gap: 8px; }
+.dw p { margin: 0; }
+.dw-ar { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 22px; line-height: 1.9; text-align: right; font-style: normal; }
+.dw-ref { display: flex; align-items: center; gap: 8px; font: 600 13px/1.3 inherit; font-family: inherit; color: var(--faint); font-style: normal; }
+.ak-note-ref, .ob-ref { display: block; margin-top: 6px; font-size: 13px; font-style: normal; color: var(--faint); }
+.cy-words.dw .dw-ar { font-size: 26px; }
+.cy-words.dw .dw-ref, .my-words.dw .dw-ref { font-size: 14px; }
+.my-words.dw .dw-ar { font-size: 26px; }

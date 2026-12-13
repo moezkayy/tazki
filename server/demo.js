@@ -13,27 +13,27 @@ const place = (country) => PLACES.find((p) => p[0] === country) || PLACES[0];
 
 // Duas from other people that the visitor can pray for.
 const POOL = [
-  ['health', 'Egypt', 'My father has heart surgery on Thursday. Please make dua that it goes well and he recovers fully.'],
-  ['work', 'Nigeria', 'I lost my job last month. Please make dua that I find halal work soon so I can support my family.'],
-  ['family', 'United Kingdom', 'Please make dua that my brother and I make peace before Eid.'],
-  ['marriage', 'Malaysia', 'Please make dua that Allah blesses me with a righteous spouse.'],
-  ['deceased', 'Turkey', 'My grandmother passed away last week. Please make dua for her forgiveness and mercy.'],
-  ['guidance', 'United States', 'I took my shahada this Ramadan. Please make dua that Allah keeps me firm.'],
-  ['worry', 'Indonesia', 'My exams start next week and I feel very anxious. Please make dua for ease.'],
-  ['travel', 'Morocco', 'We are travelling for Umrah after Ramadan. Please make dua that Allah accepts it from us.'],
-  ['health', 'Bangladesh', 'My baby daughter is in hospital with a high fever. Please make dua for her shifa.'],
-  ['forgiveness', 'Canada', 'Please make dua that Allah forgives my sins and accepts my fasts.'],
-  ['family', 'Somalia', 'Please make dua that my parents stay healthy and that I can take good care of them.'],
-  ['debt', 'Jordan', 'Please make dua that Allah removes my debts this year.'],
+  ['health', 'Egypt', "I ask Almighty Allah, Lord of the Magnificent Throne, to make you well."],
+  ['work', 'Nigeria', "My Lord, indeed I am, for whatever good You would send down to me, in need."],
+  ['family', 'United Kingdom', "Our Lord, forgive us and our brothers who preceded us in faith and put not in our hearts [any] resentment toward those who have believed. Our Lord, indeed You are Kind and Merciful."],
+  ['marriage', 'Malaysia', "Our Lord, grant us from among our wives and offspring comfort to our eyes and make us a leader [i.e., example] for the righteous."],
+  ['deceased', 'Turkey', "O Allah, forgive him. O Allah, strengthen him."],
+  ['guidance', 'United States', "Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower."],
+  ['worry', 'Indonesia', "O Allah, I hope for Your mercy. Do not leave me to myself even for the blinking of an eye (i.e. a moment). Correct all of my affairs for me. There is none worthy of worship but You."],
+  ['travel', 'Morocco', "Our Lord, accept [this] from us. Indeed, You are the Hearing, the Knowing."],
+  ['health', 'Bangladesh', "I ask Almighty Allah, Lord of the Magnificent Throne, to make you well."],
+  ['forgiveness', 'Canada', "O Allah, I ask You by Your mercy, which encompasses all things, that You forgive me."],
+  ['family', 'Somalia', "My Lord, have mercy upon them as they brought me up [when I was] small."],
+  ['debt', 'Jordan', "O Allah, suffice me with what You have allowed instead of what You have forbidden, and make me independent of all others besides You."],
 ];
 // The visitor's own duas, already prayed for by people around the world.
 const MINE = [
-  ['health', 'Please make dua for my mother. She starts her treatment next week.', 30, 14],
-  ['work', 'Please make dua that I pass my exams and find good work after them.', 20, 5],
+  ['health', "I ask Almighty Allah, Lord of the Magnificent Throne, to make you well.", 30, 14],
+  ['work', "My Lord, increase me in knowledge.", 20, 5],
 ];
 // A family circle with one dua waiting.
 const CIRCLE = { name: 'Khan family', members: ['United Kingdom', 'Saudi Arabia', 'Canada', 'Pakistan'],
-  dua: ['family', 'United Kingdom', 'Please make dua that our whole family is together for Eid, in shaa Allah.'] };
+  dua: ['family', 'United Kingdom', "Our Lord, grant us from among our wives and offspring comfort to our eyes and make us a leader [i.e., example] for the righteous."] };
 
 export async function startDemo(q, d) {
   // 1. Keep the shared pool fresh: recent enough to be shown, and there at all.

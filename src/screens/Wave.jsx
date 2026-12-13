@@ -183,7 +183,7 @@ function DesktopHome({ loc, onCarry, go, theme, setTheme, sfx, setSfx }) {
           <div className="dh-actions">
             <button className="dh-action ask" data-tour="ask" onClick={() => go('share')}>
               <span className="dh-action-ic"><AskSpotIllus size={36} /></span>
-              <span className="dh-action-txt"><b>Ask for a dua</b><small>Share what is on your heart. Publicly anonymous.</small></span>
+              <span className="dh-action-txt"><b>Ask for a dua</b><small>Pick an authentic dua. Publicly anonymous.</small></span>
               <span className="dh-action-go"><Arrow /></span>
             </button>
             <button className="dh-action carry" onClick={() => onCarry(day.moment || 'any')}>

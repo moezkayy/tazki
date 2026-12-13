@@ -1,5 +1,6 @@
-// The dua writer: who it is for and what they need become a well-worded dua.
-// Wordings are plain English duas, not quotations. Sunnah duas come only from Hisn al-Muslim (data/duas.json).
+// The dua picker: who it is for and what they need lead to an authentic dua.
+// Only Quran (via Quran.com / Quran Foundation) and Hisn al-Muslim (via sunnah.com), built by scripts/build-duas.py.
+import LIB from './data/authentic.json';
 // WHO rows: [key, label, object, possessive, can carry a name, object pronoun]
 export const WHO = [
   ['me', 'Me', 'me', 'my', false, 'me'], ['mother', 'My mother', 'my mother', 'her', true, 'her'], ['father', 'My father', 'my father', 'his', true, 'him'],
@@ -33,88 +34,48 @@ export const IC = {
   ummahunity: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>',
   other: '<circle cx="12" cy="12" r="1"/><circle cx="7" cy="12" r="1"/><circle cx="17" cy="12" r="1"/>',
 };
-// [key, label, server category, sunnah key, wordings]
+// [key, label, server category, authentic duas (ids in data/authentic.json), most fitting first]
+// Tazki offers only authentic duas: words of the Quran, or duas of the Prophet ﷺ from Hisn al-Muslim. Nothing is reworded.
 export const NEED = [
-  ['health', 'Health', 'health', 'health', [
-    'Ya Allah, grant {O} a full and quick recovery, and reward {P} patience.',
-    'Ya Allah, You are the Healer. Heal {O} completely and ease {P} pain.',
-    'Ya Allah, remove the illness from {O}, give {O} strength, and return {O} to good health.']],
-  ['longlife', 'Good health & long life', 'health', null, [
-    'Ya Allah, grant {O} good health and a long life spent in Your obedience.',
-    'Ya Allah, keep {O} healthy and strong, and let me serve {O} well.']],
-  ['worry', 'Ease from worry', 'worry', 'worry', [
-    'Ya Allah, give {O} peace and lift the worry from {P} heart.',
-    'Ya Allah, ease what is weighing on {O} and open a way out for {O}.',
-    'Ya Allah, comfort {O}, calm {P} heart, and make what comes next easy.']],
-  ['forgiveness', 'Forgiveness', 'forgiveness', null, [
-    'Ya Allah, forgive {O}, accept {P} repentance, and purify {P} heart.',
-    'Ya Allah, forgive {O}, wipe away {P} mistakes, and bring {O} closer to You.']],
-  ['iman', 'Stronger iman', 'guidance', 'guidance', [
-    'Ya Allah, keep {O} close to You, strengthen {P} iman, and make prayer the coolness of {P} eyes.',
-    'Ya Allah, make {O} among the righteous, and keep {P} heart firm on Your deen.']],
-  ['guidance', 'Guidance', 'guidance', 'guidance', [
-    'Ya Allah, guide {O} to what is best and keep {O} firm on Your path.',
-    'Ya Allah, show {O} the right choice and put barakah in it.']],
-  ['work', 'Rizq & work', 'work', 'work', [
-    'Ya Allah, bless {O} with halal rizq and open the doors of good work.',
-    'Ya Allah, provide for {O} from where it is least expected, and put barakah in {P} work.']],
-  ['exams', 'Exams & study', 'work', 'work', [
-    'Ya Allah, grant {O} success in {P} exams, and make them easy.',
-    'Ya Allah, help {O} remember, open {P} mind, and bless {P} studies.']],
-  ['protection', 'Protection', 'family', 'family', [
-    'Ya Allah, protect {O} from every harm, and keep {O} in Your care.',
-    'Ya Allah, guard {O} from evil, from the evil eye, and from bad company.']],
-  ['friends', 'Good friends', 'guidance', null, [
-    'Ya Allah, bless {O} with righteous friends who bring {O} closer to You.']],
-  ['marriage', 'Marriage', 'marriage', 'marriage', [
-    'Ya Allah, bless {O} with a righteous spouse and a home full of mercy.',
-    'Ya Allah, make marriage easy for {O}, and bless it with love and mercy.']],
-  ['love', 'Love in our marriage', 'marriage', null, [
-    'Ya Allah, fill our marriage with love and mercy, and keep {O} close to my heart.',
-    'Ya Allah, make {O} the coolness of my eyes, and unite us in Jannah.']],
-  ['children', 'Children', 'family', null, [
-    'Ya Allah, bless {O} with righteous children who are the coolness of {P} eyes.',
-    'Ya Allah, grant {O} children, and make them a source of goodness.']],
-  ['unity', 'Love & unity', 'family', null, [
-    'Ya Allah, unite {O}, fill our home with love, and keep us together in this life and in Jannah.']],
-  ['debt', 'Debt', 'debt', 'debt', [
-    'Ya Allah, free {O} from debt and make {P} affairs easy.',
-    'Ya Allah, provide for {O}, help {O} repay what is owed, and remove this burden.']],
-  ['hajj', 'Hajj & Umrah', 'other', null, [
-    'Ya Allah, invite {O} to Your House, and accept {P} Hajj.']],
-  ['travel', 'Safe journey', 'travel', 'travel', [
-    'Ya Allah, keep {O} safe on {P} journey and bring {O} home in good health.']],
-  ['mercy', 'Mercy & light', 'deceased', 'deceased', [
-    'Ya Allah, have mercy on {O}, fill {P} grave with light, and make it wide.',
-    'Ya Allah, grant {O} peace, and make {P} grave a garden of Jannah.']],
-  ['dforgive', 'Forgiveness', 'deceased', 'deceased', [
-    'Ya Allah, forgive {O}, accept {P} good deeds, and overlook {P} mistakes.']],
-  ['jannah', 'Jannah', 'deceased', 'deceased', [
-    'Ya Allah, raise {O} to Jannat al-Firdaws, without account.',
-    'Ya Allah, admit {O} to Jannah and make it {P} home forever.']],
-  ['reunite', 'Reunite us', 'deceased', null, [
-    'Ya Allah, reunite us with {O} in Jannat al-Firdaws.']],
-  ['relief', 'Relief for the suffering', 'other', null, [
-    'Ya Allah, relieve {O} who are suffering, protect the oppressed, and feed the hungry.']],
-  ['ummahunity', 'Unity', 'guidance', null, [
-    'Ya Allah, unite the hearts of {O}, and guide {O} to what pleases You.']],
-  ['other', 'Something else', 'other', 'other', ['Ya Allah, ']],
+  ['health', 'Health', 'health', ['h148', 'q21-83']],
+  ['longlife', 'Mercy for my parents', 'health', ['q17-24', 'q14-41']],
+  ['worry', 'Ease from worry', 'worry', ['h123', 'h121', 'q21-87', 'h139']],
+  ['forgiveness', 'Forgiveness', 'forgiveness', ['h177', 'q7-23', 'q14-41']],
+  ['iman', 'Stronger iman', 'guidance', ['q3-8', 'q14-40']],
+  ['guidance', 'Guidance', 'guidance', ['q18-10', 'q20-25', 'q3-8']],
+  ['work', 'Rizq & work', 'work', ['q28-24', 'h136']],
+  ['exams', 'Exams & study', 'work', ['q20-114', 'q20-25']],
+  ['protection', 'Protection', 'family', ['h146', 'q2-201']],
+  ['friends', 'Good company', 'guidance', ['q12-101']],
+  ['marriage', 'Marriage', 'marriage', ['q25-74', 'q28-24', 'h190']],
+  ['love', 'Love in our marriage', 'marriage', ['q25-74']],
+  ['children', 'Children', 'family', ['q3-38', 'q25-74']],
+  ['unity', 'Love & unity', 'family', ['q25-74', 'q59-10']],
+  ['debt', 'Debt', 'debt', ['h136', 'h121']],
+  ['hajj', 'Hajj & Umrah', 'other', ['q2-127']],
+  ['travel', 'Safe journey', 'travel', ['h212', 'h213']],
+  ['calamity', 'A hardship', 'worry', ['h154', 'h139']],
+  ['mercy', 'Mercy & forgiveness', 'deceased', ['h164', 'h159', 'h156']],
+  ['reunite', 'All who passed', 'deceased', ['q59-10', 'h157']],
+  ['jannah', 'Jannah', 'other', ['q66-11', 'q2-201']],
+  ['relief', 'Relief for the suffering', 'other', ['h157', 'q2-201']],
+  ['ummahunity', 'Unity', 'guidance', ['q59-10', 'q14-41']],
+  ['other', 'Good in this life and the next', 'other', ['q2-201']],
 ];
 // What each person is likely to need, most common first
 export const NEEDS_FOR = {
-  me: ['health', 'worry', 'forgiveness', 'iman', 'work', 'exams', 'marriage', 'children', 'debt', 'hajj', 'travel', 'other'],
-  mother: ['health', 'longlife', 'forgiveness', 'worry', 'iman', 'hajj', 'travel', 'other'],
-  father: ['health', 'longlife', 'forgiveness', 'worry', 'iman', 'work', 'hajj', 'travel', 'other'],
+  me: ['health', 'worry', 'forgiveness', 'iman', 'guidance', 'work', 'exams', 'marriage', 'children', 'debt', 'calamity', 'hajj', 'travel', 'jannah', 'other'],
+  mother: ['longlife', 'health', 'forgiveness', 'worry', 'iman', 'travel', 'other'],
+  father: ['longlife', 'health', 'forgiveness', 'worry', 'iman', 'work', 'travel', 'other'],
   son: ['guidance', 'exams', 'health', 'protection', 'friends', 'iman', 'work', 'marriage', 'other'],
   daughter: ['guidance', 'exams', 'health', 'protection', 'friends', 'iman', 'marriage', 'other'],
-  husband: ['health', 'work', 'love', 'children', 'iman', 'worry', 'debt', 'hajj', 'travel', 'other'],
-  wife: ['health', 'love', 'children', 'worry', 'iman', 'work', 'hajj', 'travel', 'other'],
+  husband: ['health', 'work', 'love', 'children', 'iman', 'worry', 'debt', 'travel', 'other'],
+  wife: ['health', 'love', 'children', 'worry', 'iman', 'work', 'travel', 'other'],
   family: ['unity', 'health', 'protection', 'work', 'iman', 'worry', 'other'],
-  friend: ['health', 'worry', 'exams', 'work', 'marriage', 'guidance', 'debt', 'travel', 'other'],
-  passed: ['mercy', 'dforgive', 'jannah', 'reunite'],
-  ummah: ['relief', 'ummahunity', 'forgiveness', 'guidance', 'other'],
+  friend: ['health', 'worry', 'exams', 'work', 'marriage', 'guidance', 'debt', 'travel', 'calamity', 'other'],
+  passed: ['mercy', 'reunite'],
+  ummah: ['relief', 'ummahunity', 'forgiveness', 'other'],
 };
-export const OWN = ['health', 'worry', 'forgiveness', 'guidance', 'work', 'exams', 'marriage', 'children', 'debt', 'travel', 'jannah', 'other'];
 export const ASK = { me: 'What do you need?', mother: 'What does she need?', daughter: 'What does she need?', wife: 'What does she need?',
   father: 'What does he need?', son: 'What does he need?', husband: 'What does he need?', family: 'What does your family need?',
   friend: 'What do they need?', passed: 'What do you wish for them?', ummah: 'What do you ask for the Ummah?' };
@@ -122,22 +83,22 @@ export const NAME_PH = { her: 'Her first name', his: 'His first name', their: 'T
 
 export const whoOf = (k) => WHO.find((w) => w[0] === k);
 export const needOf = (k) => NEED.find((n) => n[0] === k);
-export const needsFor = (who, own) => (own ? OWN : NEEDS_FOR[who]).map(needOf);
+export const needsFor = (who) => NEEDS_FOR[who].map(needOf);
 
-// The name appears once, at first mention; after that the right pronoun.
-export function compose(who, need, variant, rawName) {
-  const [, , o, p, canName, obj] = whoOf(who);
-  const name = String(rawName || '').trim().replace(/[^\p{L}\s'-]/gu, '');
-  let first = o;
-  if (canName && name) first = who === 'passed' ? `${name}, who has passed away,` : `${o}, ${name},`;
-  const list = needOf(need)[4];
-  let used = false;
-  let out = list[variant % list.length]
-    .replace(/\{O\}/g, () => { const r = used ? obj : first; used = true; return r; })
-    .replaceAll('{P}', p);
-  if (who === 'ummah' || who === 'family') out = out.replace(/their heart\b/g, 'their hearts');
-  return out.replace(/,([.,])/g, '$1').replace(/ ,/g, ',');
+export const DUA = LIB.duas;
+// The authentic duas for a need, and the one shown for a given turn of "Another dua".
+export const duasFor = (need) => needOf(need)[3].map((k) => DUA[k]);
+export const pickDua = (need, variant) => { const l = duasFor(need); return l[variant % l.length]; };
+// Who it is for, shown above the dua (the dua itself is never changed).
+export function intention(who, rawName) {
+  const [, , o, , canName] = whoOf(who);
+  const name = String(rawName || '').trim().replace(/[^\p{L}\s'-]/gu, '').slice(0, 24);
+  if (who === 'me') return 'For me';
+  return 'For ' + o + (canName && name ? `, ${name}` : '');
 }
+// Find the library dua behind a stored text (older duas and sample data may not have one).
+const BY_TEXT = Object.fromEntries(Object.values(LIB.duas).map((d) => [d.english, d]));
+export const duaOfText = (t) => BY_TEXT[String(t || '').replace(/^For [^:]{1,60}:\s*/, '').trim()] || null;
 
 // Same rules as the server (server/moderate.js), checked while typing.
 export const BLOCKED = [/https?:\/\//i, /www\./i, /\b[a-z0-9-]+\.(com|net|org|io|co|me|app|xyz|ly)\b/i, /[\w.+-]+@[\w-]+\.[\w.]+/, /(^|\s)@\w{2,}/, /(\d[\s-]?){7,}/,

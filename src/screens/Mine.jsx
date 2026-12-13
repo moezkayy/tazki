@@ -4,6 +4,7 @@ import { catLabel, useNow, useIsPhone } from '../ui.jsx';
 import { short } from '../geo.js';
 import { nextStop } from '../cities.js';
 import { STAMP } from '../stamps.jsx';
+import { DuaWords } from '../DuaCard.jsx';
 import { EmptyDuaIllus, TwilightHorizonIllus } from '../illustrations.jsx';
 import '../mine.css';
 
@@ -44,7 +45,7 @@ function Open({ d, onBack }) {
         </div>
         <div className="my-from"><b>Your dua</b>Asked {day(d.created_at)} · {sentTo(d)}</div>
         <div className="my-rule" />
-        <div className="my-words">“{d.text}”</div>
+        <DuaWords className="my-words" text={d.text} />
       </div>
 
       {n > 0 ? (<>
@@ -103,7 +104,7 @@ export default function Mine({ say, openId, setOpenId, onShare }) {
         <div className="my-empty">
           <EmptyDuaIllus size={156} />
           <h2>You haven’t asked for a dua yet.</h2>
-          <p>Share what is on your heart. Muslims around the world will pray for you at their iftar.</p>
+          <p>Pick an authentic dua. Muslims around the world will pray for you at their iftar.</p>
           <button className="my-gold my-empty-cta" onClick={onShare}>Ask for your first dua</button>
         </div>
       )}
