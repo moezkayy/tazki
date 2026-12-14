@@ -16,7 +16,8 @@ OUT = os.path.join(os.path.dirname(__file__), '..', 'src', 'data', 'authentic.js
 QAPI = 'https://api.quran.com/api/v4/verses/by_key/{}?translations=20&words=true&word_fields=text_imlaei&fields=text_imlaei'
 HISN = 'https://datasets-server.huggingface.co/rows?dataset=M-AI-C/hisnulmuslim&config=default&split=train&offset={}&length=100'
 SURAH = {2: 'Al-Baqarah', 3: 'Al Imran', 7: 'Al-A‘raf', 12: 'Yusuf', 14: 'Ibrahim', 17: 'Al-Isra', 18: 'Al-Kahf', 20: 'Ta-Ha',
-         21: 'Al-Anbiya', 25: 'Al-Furqan', 28: 'Al-Qasas', 59: 'Al-Hashr', 66: 'At-Tahrim'}
+         21: 'Al-Anbiya', 25: 'Al-Furqan', 28: 'Al-Qasas', 59: 'Al-Hashr', 66: 'At-Tahrim', 10: 'Yunus', 23: 'Al-Mu’minun',
+         37: 'As-Saffat', 46: 'Al-Ahqaf', 54: 'Al-Qamar', 71: 'Nuh'}
 
 def env():
     f = os.path.join(os.path.dirname(__file__), '..', '.env')
@@ -71,14 +72,48 @@ QURAN = {
     'q28-24': ([('28:24', 7, 14)], 'My Lord, indeed I am, for whatever good You would send down to me, in need.', 'Musa'),
     'q59-10': ([('59:10', 5, 22)], 'Our Lord, forgive us and our brothers who preceded us in faith and put not in our hearts [any] resentment toward those who have believed. Our Lord, indeed You are Kind and Merciful.', None),
     'q66-11': ([('66:11', 9, 15)], 'My Lord, build for me near You a house in Paradise', 'The wife of Pharaoh'),
+    'q2-286': ([('2:286', 12, 44)], 'Our Lord, do not impose blame upon us if we have forgotten or erred. Our Lord, and lay not upon us a burden like that which You laid upon those before us. Our Lord, and burden us not with that which we have no ability to bear. And pardon us; and forgive us; and have mercy upon us. You are our protector.', None),
+    'q2-250': ([('2:250', 5, 10)], 'Our Lord, pour upon us patience and plant firmly our feet', 'The believers with Talut'),
+    'q3-16': ([('3:16', 2, 10)], 'Our Lord, indeed we have believed, so forgive us our sins and protect us from the punishment of the Fire', None),
+    'q3-147': ([('3:147', 6, 14)], 'Our Lord, forgive us our sins and the excess [committed] in our affairs and plant firmly our feet', None),
+    'q3-173': ([('3:173', 13, 16)], 'Sufficient for us is Allāh, and [He is] the best Disposer of affairs.', 'The Companions of the Prophet ﷺ'),
+    'q3-193': ([('3:193', 10, 19)], 'Our Lord, so forgive us our sins and remove from us our misdeeds and cause us to die among the righteous.', None),
+    'q7-126': ([('7:126', 10, 15)], 'Our Lord, pour upon us patience and let us die as Muslims [in submission to You].', 'The magicians who believed in Musa'),
+    'q10-85': ([('10:85', 4, 9), ('10:86', 0, 4)], 'Our Lord, make us not [objects of] trial for the wrongdoing people And save us by Your mercy from the disbelieving people.', 'The people of Musa'),
+    'q21-89': ([('21:89', 4, 10)], 'My Lord, do not leave me alone [with no heir], while You are the best of inheritors.', 'Zakariya'),
+    'q23-97': ([('23:97', 1, 6), ('23:98', 0, 4)], 'My Lord, I seek refuge in You from the incitements of the devils, And I seek refuge in You, my Lord, lest they be present with me.', None),
+    'q23-118': ([('23:118', 1, 6)], 'My Lord, forgive and have mercy, and You are the best of the merciful.', None),
+    'q37-100': ([('37:100', 0, 4)], 'My Lord, grant me [a child] from among the righteous.', 'Ibrahim'),
+    'q46-15': ([('46:15', 21, 44)], 'My Lord, enable me to be grateful for Your favor which You have bestowed upon me and upon my parents and to work righteousness of which You will approve and make righteous for me my offspring. Indeed, I have repented to You, and indeed, I am of the Muslims.', None),
+    'q54-10': ([('54:10', 2, 4)], 'Indeed, I am overpowered, so help.', 'Nuh'),
+    'q66-8': ([('66:8', 34, 44)], 'Our Lord, perfect for us our light and forgive us. Indeed, You are over all things competent.', 'The believers on the Day of Judgement'),
+    'q71-28': ([('71:28', 0, 9)], 'My Lord, forgive me and my parents and whoever enters my house a believer and the believing men and believing women.', 'Nuh'),
 }
 # Short citation shown on the card (the full reference stays in 'ref')
-SHORT = {'h121': 'Sahih al-Bukhari', 'h123': 'Abu Dawud · graded good', 'h136': 'At-Tirmidhi · graded good', 'h139': 'Ibn Hibban · authentic',
-         'h146': 'Sahih al-Bukhari', 'h148': 'At-Tirmidhi, Abu Dawud', 'h154': 'Sahih Muslim', 'h156': 'Sahih Muslim',
-         'h157': 'Ibn Majah, Ahmad', 'h159': 'Al-Hakim · authentic', 'h164': 'Abu Dawud, Al-Hakim · authentic', 'h177': 'Ibn Majah · graded good',
-         'h190': 'Abu Dawud, Ibn Majah, At-Tirmidhi', 'h212': 'Ahmad, At-Tirmidhi', 'h213': 'At-Tirmidhi'}
+SHORT = {'h121': 'Sahih al-Bukhari 6363', 'h123': 'Ahmad, Ibn Hibban 970 · graded good', 'h136': 'At-Tirmidhi 3563 · graded good',
+         'h139': 'Ibn Hibban 974 · authentic', 'h146': 'Sahih al-Bukhari 3371', 'h148': 'Abu Dawud 3106, At-Tirmidhi 2083',
+         'h154': 'Sahih Muslim 918', 'h156': 'Sahih Muslim 963', 'h157': 'Abu Dawud 3201, Ibn Majah 1498', 'h159': 'Al-Hakim · authentic',
+         'h164': 'Abu Dawud 3221 · authentic', 'h177': 'Ibn Majah · sound chain', 'h190': 'Abu Dawud 2130, At-Tirmidhi 1091',
+         'h212': 'At-Tirmidhi 3443, Ahmad', 'h213': 'At-Tirmidhi 3444 · graded good',
+         'h84': 'Ibn Majah 3871, Abu Dawud · authentic', 'h88': 'Al-Hakim, An-Nasa’i · authentic', 'h116': 'Abu Dawud, At-Tirmidhi · authentic',
+         'h120': 'Ahmad 3712, Ibn Hibban 972 · graded good', 'h122': 'Al-Bukhari and Muslim', 'h147': 'Sahih al-Bukhari',
+         'h182': 'Sahih Muslim', 'h216': 'Sahih Muslim'}
+# Where the words come from, shown behind the card's Context button. Checked in Qaf (see docs/dua-source-check.md).
+CONTEXT = {
+    'h177': 'These are the words of the Companion Abdullah ibn Amr at his iftar. The Prophet ﷺ said that the fasting person has a dua at iftar that is not turned away.',
+    'h164': 'After a burial the Prophet ﷺ said: “Ask forgiveness for your brother and ask that he be made firm, for he is being questioned now.” These words carry out that instruction.',
+    'h146': 'The Prophet ﷺ said this over his grandsons, al-Hasan and al-Husayn.',
+    'h88': 'The Prophet ﷺ taught this to his daughter Fatimah, to say morning and evening.',
+    'h116': 'The Prophet ﷺ taught this to his grandson al-Hasan, to say in the witr prayer.',
+    'h147': 'The Prophet ﷺ said this when he visited someone who was ill.',
+    'h182': 'The Prophet ﷺ said this for his host after eating at their home.',
+}
+# Corrected references (the dataset's text has a typo)
+REF = {'h146': 'Al-Bukhari 3371'}
+# Vowel typos in the dataset's Arabic, corrected to the wording in the hadith books (checked in Qaf)
+VOWEL = {'h88': ('بِـرَحْمَـتِكِ', 'بِـرَحْمَـتِكَ')}
 # id: Hisn al-Muslim row index (0-based in the dataset)
-HADITH = {'h121': 121, 'h123': 123, 'h136': 136, 'h139': 139, 'h146': 146, 'h148': 148, 'h154': 154,
+HADITH = {'h84': 84, 'h88': 88, 'h116': 116, 'h120': 120, 'h122': 122, 'h147': 147, 'h182': 182, 'h216': 216, 'h121': 121, 'h123': 123, 'h136': 136, 'h139': 139, 'h146': 146, 'h148': 148, 'h154': 154,
           'h156': 156, 'h157': 157, 'h159': 159, 'h164': 164, 'h177': 177, 'h190': 190, 'h212': 212, 'h213': 213}
 
 def plain(t): return re.sub(r'\s+', ' ', re.sub(r'<sup[^>]*>.*?</sup>', '', t)).strip()
@@ -122,8 +157,13 @@ def hadith():
         ref = re.sub(r'^.*?"\s*(?=[A-Z][a-z]+ [A-Z]?[a-z]* ?\d)', '', ' '.join(ref.split())) if did == 'h164' else ref
         out[did] = {'id': did, 'kind': 'hadith', 'arabic': arabic, 'short': SHORT[did],
                     'translit': re.sub(r'\s+', ' ', translit), 'english': re.sub(r'\s+', ' ', english).strip(),
-                    'ref': re.sub(r'\s+', ' ', ref).strip().rstrip('.'), 'source': 'Hisn al-Muslim ' + r['reference'].split()[-1],
+                    'ref': REF.get(did) or re.sub(r'\s+', ' ', ref).strip().rstrip('.'), 'source': 'Hisn al-Muslim ' + r['reference'].split()[-1],
                     'chapter': r['title'].replace('Chapter: ', ''), 'cite': 'Hisn al-Muslim, via sunnah.com'}
+        if did in CONTEXT: out[did]['context'] = CONTEXT[did]
+        if did in VOWEL:
+            a, b = VOWEL[did]
+            if a not in out[did]['arabic']: sys.exit(f'{did}: expected typo not found')
+            out[did]['arabic'] = out[did]['arabic'].replace(a, b)
     return out
 
 if __name__ == '__main__':

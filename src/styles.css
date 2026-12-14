@@ -1545,9 +1545,15 @@ html[data-theme="light"] .la-banner { background: rgba(255, 252, 246, .6); box-s
 .dc-ref small { display: block; font-weight: 400; font-size: 13px; color: var(--faint); margin-top: 1px; }
 .dc-next { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 2px; padding: 8px 14px; border-radius: 99px;
   border: 1px solid var(--hair); background: none; color: var(--ink); font: inherit; font-size: 15px; cursor: pointer; }
-.dc-next svg { width: 17px; height: 17px; }
+.dc-next svg { width: 15px; height: 15px; margin-left: -2px; }
 .dc-next span { color: var(--faint); font-size: 13px; }
 .dc-next:hover { border-color: color-mix(in srgb, var(--brass) 50%, transparent); }
+.dc-src, .dw-ref { flex-wrap: wrap; }
+.dc-ctx-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--hair);
+  background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; font-style: normal; cursor: pointer; }
+.dc-ctx-btn svg { width: 14px; height: 14px; }
+.dc-ctx-btn:hover, .dc-ctx-btn.on { color: var(--ink); border-color: color-mix(in srgb, var(--brass) 50%, transparent); }
+.dc-ctx { display: block; flex-basis: 100%; margin: 4px 0 0; font-size: 14px; font-weight: 400; font-style: normal; line-height: 1.5; color: var(--muted); }
 .dc-compact .dc-ar { font-size: 21px; line-height: 1.8; }
 .dc-compact .dc-en { font-size: 18px; }
 .ak-write .dc { padding: 18px 22px 16px; }

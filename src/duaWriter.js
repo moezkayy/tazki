@@ -37,30 +37,30 @@ export const IC = {
 // [key, label, server category, authentic duas (ids in data/authentic.json), most fitting first]
 // Tazki offers only authentic duas: words of the Quran, or duas of the Prophet ﷺ from Hisn al-Muslim. Nothing is reworded.
 export const NEED = [
-  ['health', 'Health', 'health', ['h148', 'q21-83']],
-  ['longlife', 'Mercy for my parents', 'health', ['q17-24', 'q14-41']],
-  ['worry', 'Ease from worry', 'worry', ['h123', 'h121', 'q21-87', 'h139']],
-  ['forgiveness', 'Forgiveness', 'forgiveness', ['h177', 'q7-23', 'q14-41']],
-  ['iman', 'Stronger iman', 'guidance', ['q3-8', 'q14-40']],
-  ['guidance', 'Guidance', 'guidance', ['q18-10', 'q20-25', 'q3-8']],
-  ['work', 'Rizq & work', 'work', ['q28-24', 'h136']],
+  ['health', 'Health', 'health', ['h148', 'h84', 'h147', 'q21-83']],
+  ['longlife', 'Mercy for my parents', 'health', ['q17-24', 'q14-41', 'q71-28', 'q46-15']],
+  ['worry', 'Ease from worry', 'worry', ['h123', 'h120', 'h121', 'q21-87', 'h122', 'h88', 'h139']],
+  ['forgiveness', 'Forgiveness', 'forgiveness', ['h177', 'q7-23', 'q23-118', 'q3-16', 'q3-193', 'q2-286', 'q14-41']],
+  ['iman', 'Stronger iman', 'guidance', ['q3-8', 'q14-40', 'q3-147', 'h116']],
+  ['guidance', 'Guidance', 'guidance', ['q18-10', 'h116', 'q20-25', 'q3-8']],
+  ['work', 'Rizq & work', 'work', ['q28-24', 'h136', 'h182']],
   ['exams', 'Exams & study', 'work', ['q20-114', 'q20-25']],
-  ['protection', 'Protection', 'family', ['h146', 'q2-201']],
+  ['protection', 'Protection', 'family', ['h146', 'h216', 'h84', 'q23-97', 'q2-201']],
   ['friends', 'Good company', 'guidance', ['q12-101']],
   ['marriage', 'Marriage', 'marriage', ['q25-74', 'q28-24', 'h190']],
   ['love', 'Love in our marriage', 'marriage', ['q25-74']],
-  ['children', 'Children', 'family', ['q3-38', 'q25-74']],
+  ['children', 'Children', 'family', ['q3-38', 'q37-100', 'q21-89', 'q46-15', 'q25-74']],
   ['unity', 'Love & unity', 'family', ['q25-74', 'q59-10']],
-  ['debt', 'Debt', 'debt', ['h136', 'h121']],
+  ['debt', 'Debt', 'debt', ['h136', 'h121', 'h88']],
   ['hajj', 'Hajj & Umrah', 'other', ['q2-127']],
   ['travel', 'Safe journey', 'travel', ['h212', 'h213']],
-  ['calamity', 'A hardship', 'worry', ['h154', 'h139']],
+  ['calamity', 'A hardship', 'worry', ['h154', 'q7-126', 'q2-250', 'q3-173', 'h122', 'q54-10', 'h139']],
   ['mercy', 'Mercy & forgiveness', 'deceased', ['h164', 'h159', 'h156']],
   ['reunite', 'All who passed', 'deceased', ['q59-10', 'h157']],
-  ['jannah', 'Jannah', 'other', ['q66-11', 'q2-201']],
-  ['relief', 'Relief for the suffering', 'other', ['h157', 'q2-201']],
-  ['ummahunity', 'Unity', 'guidance', ['q59-10', 'q14-41']],
-  ['other', 'Good in this life and the next', 'other', ['q2-201']],
+  ['jannah', 'Jannah', 'other', ['q66-11', 'q66-8', 'q3-193', 'q2-201']],
+  ['relief', 'Relief for the suffering', 'other', ['q10-85', 'h157', 'q2-201']],
+  ['ummahunity', 'Unity', 'guidance', ['q59-10', 'q71-28', 'q14-41']],
+  ['other', 'Good in this life and the next', 'other', ['q2-201', 'h84']],
 ];
 // What each person is likely to need, most common first
 export const NEEDS_FOR = {
@@ -86,7 +86,7 @@ export const needOf = (k) => NEED.find((n) => n[0] === k);
 export const needsFor = (who) => NEEDS_FOR[who].map(needOf);
 
 export const DUA = LIB.duas;
-// The authentic duas for a need, and the one shown for a given turn of "Another dua".
+// The authentic duas for a need, and the one shown for a given turn of "Next dua".
 export const duasFor = (need) => needOf(need)[3].map((k) => DUA[k]);
 export const pickDua = (need, variant) => { const l = duasFor(need); return l[variant % l.length]; };
 // Who it is for, shown above the dua (the dua itself is never changed).
